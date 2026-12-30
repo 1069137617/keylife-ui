@@ -1,0 +1,219 @@
+/* ============================================================================
+   KeyLife UI · 基础样式
+   reset / 字体 / 焦点 / 滚动条 / 全局动效降级
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kl-bg-app);
+  color: var(--kl-fg-1);
+  font: var(--kl-type-14);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--kl-accent-weak);
+  color: var(--kl-fg-1);
+}
+
+/* ------------------------------------------------------------------ 焦点 */
+/* 键盘焦点始终可见；指针点击由 :focus-visible 原生判定过滤 */
+:focus-visible {
+  outline: var(--kl-focus-ring) solid var(--kl-accent);
+  outline-offset: 2px;
+}
+
+/* 被裁切的容器内联使用负偏移 */
+.kl-focus-inset:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kl-scroll-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: var(--kl-scrollbar-size);
+  height: var(--kl-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: var(--kl-radius-round);
+  background: var(--kl-scroll-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kl-scroll-thumb-hover);
+}
+
+/* ------------------------------------------------------------------ 外形 */
+/* 只有在组件显式声明圆角处才启用超椭圆圆角，避免影响正圆与胶囊 */
+.kl-rounded {
+  corner-shape: var(--kl-corner, round);
+}
+
+.kl-circle {
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.kl-pill {
+  border-radius: var(--kl-radius-round);
+  corner-shape: round;
+}
+
+/* ------------------------------------------------------------------ 触屏 */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  [contenteditable] {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* ------------------------------------------------------------------ 动效降级 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ 工具类 */
+.kl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kl-no-select {
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ 点击弹性 */
+/* 可点击控件按下时轻微缩小，松开时沿过冲曲线回弹（轻微放大再归位） */
+:where(
+    button,
+    [role='button'],
+    [role='tab'],
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='radio']
+  ) {
+  transition: transform var(--kl-press-dur) var(--kl-press-ease);
+}
+
+:where(
+    button,
+    [role='button'],
+    [role='tab'],
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='radio']
+  ):not(:disabled):active {
+  transform: scale(var(--kl-press-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+      button,
+      [role='button'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemradio'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio']
+    ):not(:disabled):active {
+    transform: none;
+  }
+}

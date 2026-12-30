@@ -1,0 +1,162 @@
+/* ============================================================================
+   KeyLife UI · Markdown 排版
+   为富文本内容提供统一的标题、段落、列表、引用与代码样式；
+   只描述排版，不引入颜色字面量，所有取值来自语义令牌。
+   ============================================================================ */
+
+.kl-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--kl-type-body);
+  color: var(--kl-fg-1);
+}
+
+.kl-markdown > * + * {
+  margin-top: var(--kl-space-7);
+}
+
+.kl-markdown h1 {
+  font: 700 calc(21px + var(--kl-text-delta)) / calc(30px + var(--kl-text-delta)) var(--kl-font-sans);
+  margin: var(--kl-space-9) 0 var(--kl-space-7);
+}
+
+.kl-markdown h2 {
+  font: 700 calc(19px + var(--kl-text-delta)) / calc(28px + var(--kl-text-delta)) var(--kl-font-sans);
+  margin: var(--kl-space-9) 0 var(--kl-space-7);
+}
+
+.kl-markdown h3 {
+  font: 700 calc(18px + var(--kl-text-delta)) / calc(26px + var(--kl-text-delta)) var(--kl-font-sans);
+  margin: var(--kl-space-8) 0 var(--kl-space-6);
+}
+
+.kl-markdown h4 {
+  font: 600 var(--kl-text-size) / calc(24px + var(--kl-text-delta)) var(--kl-font-sans);
+  margin: var(--kl-space-7) 0 var(--kl-space-4);
+}
+
+.kl-markdown h1:first-child,
+.kl-markdown h2:first-child,
+.kl-markdown h3:first-child,
+.kl-markdown h4:first-child {
+  margin-top: 0;
+}
+
+.kl-markdown p {
+  margin: 0;
+}
+
+.kl-markdown strong {
+  font-weight: var(--kl-weight-strong);
+}
+
+.kl-markdown em {
+  font-style: italic;
+}
+
+.kl-markdown a {
+  color: var(--kl-fg-link);
+  font-weight: var(--kl-weight-medium);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .kl-markdown a:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+.kl-markdown ul,
+.kl-markdown ol {
+  padding-left: 1.5em;
+}
+
+.kl-markdown ul {
+  list-style: disc;
+}
+
+.kl-markdown ol {
+  list-style: decimal;
+}
+
+.kl-markdown li + li {
+  margin-top: var(--kl-space-2);
+}
+
+.kl-markdown li::marker {
+  color: var(--kl-fg-4);
+}
+
+.kl-markdown blockquote {
+  margin: var(--kl-space-7) 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--kl-fg-4);
+  color: var(--kl-fg-2);
+}
+
+.kl-markdown hr {
+  height: var(--kl-hairline);
+  margin: var(--kl-space-11) 0;
+  border: 0;
+  background: var(--kl-line-2);
+}
+
+.kl-markdown code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border: var(--kl-hairline) solid var(--kl-line-1);
+  border-radius: var(--kl-radius-sm);
+  background: var(--kl-inline-code-bg);
+  font-family: var(--kl-font-mono);
+  font-size: 0.875em;
+}
+
+.kl-markdown pre {
+  margin: var(--kl-space-7) 0;
+  padding: var(--kl-space-3) 22px var(--kl-space-8);
+  overflow-x: auto;
+  border-radius: var(--kl-radius-lg);
+  background: var(--kl-code-bg);
+  font-family: var(--kl-font-mono);
+  font-size: calc(11px + var(--kl-code-delta, 0px));
+  line-height: calc(19px + var(--kl-code-delta, 0px));
+  color: var(--kl-fg-1);
+}
+
+.kl-markdown pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+.kl-markdown table {
+  width: max-content;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kl-text-size-2);
+  line-height: calc(22px + var(--kl-text-delta-2));
+}
+
+.kl-markdown th {
+  font-weight: var(--kl-weight-medium);
+  text-align: left;
+}
+
+.kl-markdown th,
+.kl-markdown td {
+  padding: 6px 12px;
+  border-bottom: var(--kl-hairline) solid var(--kl-line-2);
+}
+
+.kl-markdown kbd {
+  padding: 0 var(--kl-space-2);
+  border: var(--kl-hairline) solid var(--kl-line-3);
+  border-radius: var(--kl-radius-xs);
+  background: var(--kl-bg-card);
+  font-family: var(--kl-font-mono);
+  font-size: var(--kl-type-11);
+}

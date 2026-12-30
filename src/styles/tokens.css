@@ -1,0 +1,460 @@
+/* ============================================================================
+   KeyLife UI · 设计令牌
+   ----------------------------------------------------------------------------
+   KeyLife UI 原创的视觉体系：克制的强调色、0.5px 发丝线、按角色分级的圆角、
+   柔和的分层阴影与清晰的交互状态。全部令牌使用 --kl-* 前缀。
+
+   分层：primitive(色阶) → semantic(语义) → component(组件局部变量)
+   组件只允许消费 semantic 层，不允许直接引用 primitive 色阶。
+   ============================================================================ */
+
+:root {
+  /* ------------------------------------------------------------------ 色阶 */
+  --kl-white: #ffffff;
+  --kl-black: #000000;
+
+  /* 蓝灰中性色（主要表面与文字） */
+  --kl-mist-25: #fafafa;
+  --kl-mist-50: #f9fafb;
+  --kl-mist-75: #f1f3f5;
+  --kl-mist-100: #ebeef2;
+  --kl-mist-150: #e9ecf2;
+  --kl-mist-200: #e1e5ee;
+  --kl-mist-300: #cfd3d6;
+  --kl-mist-400: #adb2b8;
+  --kl-mist-500: #979da6;
+  --kl-mist-600: #81858c;
+  --kl-mist-700: #61666b;
+  --kl-mist-750: #43454a;
+  --kl-mist-800: #353638;
+  --kl-mist-825: #2c2c2e;
+  --kl-mist-850: #262629;
+  --kl-mist-875: #232324;
+  --kl-mist-900: #1b1b1c;
+  --kl-mist-950: #151517;
+  --kl-mist-1000: #0f1115;
+
+  /* 暖灰中性色（卡片、滚动条） */
+  --kl-ash-50: #fafafa;
+  --kl-ash-100: #f5f5f5;
+  --kl-ash-150: #ededed;
+  --kl-ash-200: #e5e5e5;
+  --kl-ash-300: #d4d4d4;
+  --kl-ash-550: #545557;
+  --kl-ash-600: #3c3c3d;
+  --kl-ash-700: #292929;
+  --kl-ash-800: #212123;
+
+  /* 强调蓝 */
+  --kl-blue-50: #edf3fe;
+  --kl-blue-100: #e4edfd;
+  --kl-blue-200: #d3e2ff;
+  --kl-blue-300: #b7c8fe;
+  --kl-blue-400: #7aaaff;
+  --kl-blue-450: #5686fe;
+  --kl-blue-500: #4176e6;
+  --kl-blue-800: #34415b;
+
+  /* 状态色 */
+  --kl-green-100: #e6faed;
+  --kl-green-400: #4ed17e;
+  --kl-green-500: #22c55e;
+  --kl-green-900: #233c2c;
+  --kl-amber-100: #fef5e7;
+  --kl-amber-400: #f7ad31;
+  --kl-amber-500: #f59e0b;
+  --kl-amber-600: #dd8629;
+  --kl-amber-900: #27241f;
+  --kl-red-50: #fef2f2;
+  --kl-red-400: #f25a5a;
+  --kl-red-500: #ef4444;
+  --kl-red-600: #ec1313;
+  --kl-red-900: #570c0c;
+  --kl-violet-400: #a78bfa;
+  --kl-violet-600: #7c3aed;
+
+  /* ------------------------------------------------------------------ 排版 */
+  --kl-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* 刻意不以裸 monospace 结尾：避免 Windows 中文回退宋体 */
+  --kl-font-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono',
+    Menlo, Courier, 'PingFang SC', 'Microsoft YaHei';
+  --kl-font-brand: 'Montserrat', var(--kl-font-sans);
+
+  --kl-weight-regular: 400;
+  --kl-weight-medium: 500;
+  --kl-weight-strong: 600;
+  --kl-weight-heading: 700;
+
+  /* 字号缩放系数：14px 为 100%，由 useTextSize() 写到 <html>（10–22px） */
+  --kl-text-scale: 1;
+
+  /* 界面字号阶梯：全部随 --kl-text-scale 等比缩放（字号与行高同步） */
+  --kl-type-24: 600 calc(24px * var(--kl-text-scale)) / calc(32px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-20: 500 calc(20px * var(--kl-text-scale)) / calc(28px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-17: 500 calc(17px * var(--kl-text-scale)) / calc(26px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-16: 400 calc(16px * var(--kl-text-scale)) / calc(24px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-16-strong: 500 calc(16px * var(--kl-text-scale)) / calc(24px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-14: 400 calc(14px * var(--kl-text-scale)) / calc(22px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-14-strong: 500 calc(14px * var(--kl-text-scale)) / calc(22px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-13: 400 calc(13px * var(--kl-text-scale)) / calc(20px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-13-strong: 500 calc(13px * var(--kl-text-scale)) / calc(20px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-12: 400 calc(12px * var(--kl-text-scale)) / calc(18px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-12-strong: 500 calc(12px * var(--kl-text-scale)) / calc(18px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-11: 400 calc(11px * var(--kl-text-scale)) / calc(14px * var(--kl-text-scale))
+    var(--kl-font-sans);
+  --kl-type-11-strong: 500 calc(11px * var(--kl-text-scale)) / calc(14px * var(--kl-text-scale))
+    var(--kl-font-sans);
+
+  /* ------------------------------------------------------------------ 几何 */
+  /* 圆角缩放系数：100% 为默认，50% 减半，0% 为直角；由 useRadius() 写到 <html> */
+  --kl-radius-scale: 1;
+  --kl-radius-xs: calc(4px * var(--kl-radius-scale));
+  --kl-radius-sm: calc(8px * var(--kl-radius-scale));
+  --kl-radius-md: calc(12px * var(--kl-radius-scale));
+  --kl-radius-lg: calc(16px * var(--kl-radius-scale));
+  --kl-radius-xl: calc(20px * var(--kl-radius-scale));
+  --kl-radius-panel: calc(28px * var(--kl-radius-scale));
+  --kl-radius-round: calc(999px * var(--kl-radius-scale));
+
+  --kl-hairline: 0.5px;
+  --kl-focus-ring: 2px;
+  --kl-scrollbar-size: 5px;
+
+  /* ------------------------------------------------------------------ 间距 */
+  --kl-space-1: 2px;
+  --kl-space-2: 4px;
+  --kl-space-3: 6px;
+  --kl-space-4: 8px;
+  --kl-space-5: 10px;
+  --kl-space-6: 12px;
+  --kl-space-7: 16px;
+  --kl-space-8: 20px;
+  --kl-space-9: 24px;
+  --kl-space-10: 28px;
+  --kl-space-11: 32px;
+  --kl-space-12: 40px;
+  --kl-space-13: 48px;
+
+  /* ------------------------------------------------------------------ 动效 */
+  --kl-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --kl-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --kl-dur-fast: 0.1s;
+  --kl-dur: 0.2s;
+  --kl-dur-slow: 0.3s;
+  /* 点击弹性：按下轻微缩小，松开以过冲曲线回弹 */
+  --kl-press-scale: 0.96;
+  /* 复选框方框较小，按下时用更明显的收缩比例 */
+  --kl-check-press-scale: 0.86;
+  --kl-press-dur: 0.2s;
+  --kl-press-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ------------------------------------------------------------------ 层级 */
+  --kl-z-base: 0;
+  --kl-z-sticky: 9;
+  --kl-z-handle: 11;
+  --kl-z-overlay: 20;
+  --kl-z-drawer: 71;
+  --kl-z-menu: 70;
+  --kl-z-tooltip: 100;
+  --kl-z-modal: 1000;
+  --kl-z-toast: 1100;
+
+  /* ------------------------------------------------------------------ 布局 */
+  --kl-sidebar-w: 280px;
+  --kl-sidebar-min: 264px;
+  --kl-sidebar-max: 420px;
+  --kl-rail-w: 56px;
+  --kl-right-min: 300px;
+  --kl-center-min: 400px;
+  --kl-chat-width: clamp(680px, calc(var(--kl-column-w, 980px) * 0.64), 920px);
+
+  /* ------------------------------------------------------------------ 阴影 */
+  --kl-elev-stroke-color: var(--kl-line-4);
+  --kl-elev-stroke: 0 0 0 var(--kl-hairline) var(--kl-elev-stroke-color);
+  --kl-elev-low: var(--kl-elev-stroke), 0 3px 8px 0 rgba(0, 0, 0, 0.03),
+    0 0 16px 0 rgba(0, 0, 0, 0.02);
+  --kl-elev-high: var(--kl-elev-stroke), 0 3px 8px 0 rgba(0, 0, 0, 0.04),
+    0 0 20px 0 rgba(0, 0, 0, 0.05);
+  --kl-elev-soft: var(--kl-elev-stroke), 0 4px 16px 0 rgba(0, 0, 0, 0.03),
+    0 0 24px 0 rgba(0, 0, 0, 0.03);
+  --kl-elev-toast: 0 0 1px 0 rgba(0, 0, 0, 0.2), 0 0 4px 0 rgba(0, 0, 0, 0.02),
+    0 12px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================================
+   浅色主题
+   ============================================================================ */
+:root,
+:root[data-kl-theme='light'] {
+  color-scheme: light;
+
+  /* 表面 */
+  --kl-bg-app: var(--kl-white);
+  --kl-bg-sidebar: var(--kl-mist-50);
+  --kl-bg-surface: var(--kl-white);
+  --kl-bg-raised: var(--kl-white);
+  --kl-bg-sunken: var(--kl-white);
+  --kl-bg-input: var(--kl-white);
+  --kl-bg-card: var(--kl-ash-50);
+  --kl-bg-card-hover: var(--kl-ash-100);
+  --kl-bg-card-tile: color-mix(in srgb, var(--kl-white) 50%, transparent);
+  --kl-bg-mask: rgba(0, 0, 0, 0.24);
+  --kl-bg-mask-soft: rgba(0, 0, 0, 0.12);
+  --kl-bg-skeleton: rgba(0, 0, 0, 0.04);
+  --kl-bg-stage: var(--kl-black);
+  --kl-bg-selector: #f5f6f7;
+  --kl-bg-nav-active: var(--kl-mist-100);
+  --kl-bg-selected: var(--kl-mist-100);
+  --kl-bg-multi-select: #f5f6f7;
+
+  /* 交互 */
+  --kl-bg-hover: rgba(38, 49, 72, 0.06);
+  --kl-bg-hover-strong: rgba(38, 49, 72, 0.14);
+  --kl-bg-hover-solid: var(--kl-mist-75);
+  --kl-bg-active: rgba(38, 49, 72, 0.1);
+  --kl-bg-danger-hover: rgba(236, 19, 19, 0.05);
+
+  /* 文字 */
+  --kl-fg-1: var(--kl-mist-1000);
+  --kl-fg-2: var(--kl-mist-700);
+  --kl-fg-3: var(--kl-mist-600);
+  --kl-fg-4: var(--kl-mist-400);
+  --kl-fg-faint: var(--kl-mist-200);
+  --kl-fg-inverse: var(--kl-white);
+  --kl-fg-on-ink: var(--kl-white);
+  --kl-fg-link: var(--kl-blue-500);
+
+  /* 线条 */
+  --kl-line-1: rgba(0, 0, 0, 0.04);
+  --kl-line-2: rgba(0, 0, 0, 0.1);
+  --kl-line-3: rgba(0, 0, 0, 0.12);
+  --kl-line-4: rgba(0, 0, 0, 0.16);
+  --kl-line-selected: var(--kl-mist-400);
+
+  /* 强调 */
+  --kl-accent: var(--kl-blue-500);
+  --kl-accent-hover: var(--kl-blue-450);
+  --kl-accent-weak: var(--kl-blue-100);
+  --kl-accent-soft: var(--kl-blue-50);
+  --kl-ink: var(--kl-mist-1000);
+  --kl-ink-hover: var(--kl-mist-750);
+  --kl-ink-foreground: var(--kl-white);
+
+  /* 状态 */
+  --kl-ok: var(--kl-green-500);
+  --kl-ok-soft: var(--kl-green-100);
+  --kl-ok-strong: var(--kl-green-400);
+  --kl-warn: var(--kl-amber-500);
+  --kl-warn-text: var(--kl-amber-600);
+  --kl-warn-soft: var(--kl-amber-100);
+  --kl-danger: var(--kl-red-600);
+  --kl-danger-soft: var(--kl-red-400);
+  --kl-danger-wash: var(--kl-red-50);
+  --kl-done: var(--kl-violet-600);
+  --kl-idle: var(--kl-ash-300);
+
+  /* 材质与专项 */
+  --kl-menu-fill: rgba(252, 253, 254, 0.7);
+  --kl-menu-group-fill: rgba(248, 249, 250, 0.94);
+  --kl-menu-blur: blur(40px) saturate(150%);
+  --kl-tooltip-bg: var(--kl-mist-825);
+  --kl-tooltip-fg: var(--kl-white);
+  --kl-toast-bg: var(--kl-mist-800);
+  --kl-toast-fg: var(--kl-white);
+  --kl-bubble: var(--kl-blue-50);
+  --kl-bubble-strong: var(--kl-blue-200);
+  --kl-code-bg: var(--kl-mist-50);
+  --kl-code-banner: var(--kl-mist-50);
+  --kl-inline-code-bg: var(--kl-ash-50);
+  --kl-quote-bg: var(--kl-mist-100);
+  --kl-tag-bg: var(--kl-mist-75);
+  --kl-scroll-thumb: var(--kl-ash-200);
+  --kl-scroll-thumb-hover: var(--kl-ash-300);
+  --kl-switch-thumb: var(--kl-white);
+  --kl-appearance-fill: var(--kl-mist-100);
+  --kl-appearance-line: var(--kl-mist-700);
+  /* 外观缩略图：固定展示浅色 / 深色示意，不随当前主题反转 */
+  --kl-appearance-thumb-light: var(--kl-white);
+  --kl-appearance-thumb-dark: var(--kl-mist-900);
+  --kl-appearance-thumb-bar: #8b9199;
+  --kl-settings-card: var(--kl-white);
+  --kl-skeleton-line: rgba(0, 0, 0, 0.06);
+  /* 二维码：始终保持深码浅底，不随主题反转 */
+  --kl-qr-fg: var(--kl-mist-1000);
+  --kl-qr-bg: var(--kl-white);
+  /* 代码高亮：多色语法着色（浅色主题） */
+  --kl-code-keyword: var(--kl-violet-600);
+  --kl-code-string: color-mix(in srgb, var(--kl-green-500) 72%, var(--kl-mist-1000));
+  --kl-code-number: var(--kl-amber-600);
+  --kl-code-comment: var(--kl-mist-600);
+  --kl-code-tag: var(--kl-red-600);
+  --kl-code-attr: var(--kl-blue-500);
+  --kl-code-property: var(--kl-blue-500);
+  --kl-code-function: var(--kl-blue-500);
+  --kl-code-type: var(--kl-blue-800);
+  --kl-code-variable: var(--kl-mist-700);
+  --kl-code-operator: var(--kl-mist-700);
+  --kl-code-punctuation: var(--kl-fg-3);
+  --kl-code-regex: var(--kl-amber-600);
+  --kl-code-meta: var(--kl-blue-800);
+  /* 图片预览：查看器始终为深色遮罩与白色控件，不随主题反转 */
+  --kl-viewer-mask: rgba(12, 14, 18, 0.86);
+  --kl-viewer-fg: var(--kl-white);
+  --kl-viewer-fg-muted: rgba(255, 255, 255, 0.64);
+  --kl-viewer-control-bg: rgba(255, 255, 255, 0.12);
+  --kl-viewer-control-hover: rgba(255, 255, 255, 0.24);
+  --kl-viewer-divider: rgba(255, 255, 255, 0.16);
+  --kl-viewer-focus: var(--kl-blue-300);
+}
+
+/* ============================================================================
+   深色主题
+   ============================================================================ */
+:root[data-kl-theme='dark'] {
+  color-scheme: dark;
+
+  --kl-mist-60: var(--kl-mist-50);
+
+  --kl-bg-app: var(--kl-mist-950);
+  --kl-bg-sidebar: var(--kl-mist-900);
+  --kl-bg-surface: var(--kl-mist-875);
+  --kl-bg-raised: var(--kl-mist-825);
+  --kl-bg-sunken: var(--kl-mist-800);
+  --kl-bg-input: var(--kl-mist-825);
+  --kl-bg-card: var(--kl-ash-800);
+  --kl-bg-card-hover: var(--kl-ash-700);
+  --kl-bg-card-tile: color-mix(in srgb, var(--kl-white) 5%, transparent);
+  --kl-bg-mask: rgba(0, 0, 0, 0.5);
+  --kl-bg-mask-soft: rgba(0, 0, 0, 0.2);
+  --kl-bg-skeleton: rgba(255, 255, 255, 0.08);
+  --kl-bg-stage: var(--kl-black);
+  --kl-bg-selector: var(--kl-mist-800);
+  --kl-bg-nav-active: var(--kl-mist-750);
+  --kl-bg-selected: var(--kl-mist-750);
+  --kl-bg-multi-select: var(--kl-ash-800);
+
+  --kl-bg-hover: rgba(255, 255, 255, 0.08);
+  --kl-bg-hover-strong: rgba(255, 255, 255, 0.24);
+  --kl-bg-hover-solid: var(--kl-mist-800);
+  --kl-bg-active: rgba(255, 255, 255, 0.14);
+  --kl-bg-danger-hover: rgba(242, 90, 90, 0.15);
+
+  --kl-fg-1: var(--kl-mist-50);
+  --kl-fg-2: var(--kl-mist-300);
+  --kl-fg-3: var(--kl-mist-400);
+  --kl-fg-4: var(--kl-mist-600);
+  --kl-fg-faint: var(--kl-mist-750);
+  --kl-fg-inverse: var(--kl-mist-1000);
+  --kl-fg-on-ink: var(--kl-mist-1000);
+  --kl-fg-link: var(--kl-blue-400);
+
+  --kl-line-1: rgba(255, 255, 255, 0.06);
+  --kl-line-2: rgba(255, 255, 255, 0.12);
+  --kl-line-3: rgba(255, 255, 255, 0.16);
+  --kl-line-4: rgba(255, 255, 255, 0.2);
+  --kl-line-selected: var(--kl-mist-400);
+
+  --kl-accent: var(--kl-blue-400);
+  --kl-accent-hover: var(--kl-blue-500);
+  --kl-accent-weak: var(--kl-blue-800);
+  --kl-accent-soft: rgba(122, 170, 255, 0.1);
+  --kl-ink: var(--kl-mist-50);
+  --kl-ink-hover: var(--kl-mist-150);
+  --kl-ink-foreground: var(--kl-mist-1000);
+
+  --kl-ok: var(--kl-green-500);
+  --kl-ok-soft: var(--kl-green-900);
+  --kl-ok-strong: var(--kl-green-400);
+  --kl-warn: var(--kl-amber-500);
+  --kl-warn-text: var(--kl-amber-600);
+  --kl-warn-soft: var(--kl-amber-900);
+  --kl-danger: var(--kl-red-400);
+  --kl-danger-soft: var(--kl-red-500);
+  --kl-danger-wash: rgba(242, 90, 90, 0.08);
+  --kl-done: var(--kl-violet-400);
+  --kl-idle: var(--kl-ash-550);
+
+  --kl-menu-fill: rgba(48, 49, 54, 0.64);
+  --kl-menu-group-fill: rgba(48, 49, 54, 0.94);
+  --kl-menu-blur: blur(40px) saturate(150%);
+  --kl-tooltip-bg: var(--kl-mist-750);
+  --kl-tooltip-fg: var(--kl-white);
+  --kl-toast-bg: var(--kl-mist-750);
+  --kl-toast-fg: var(--kl-white);
+  --kl-bubble: var(--kl-mist-825);
+  --kl-bubble-strong: var(--kl-mist-750);
+  --kl-code-bg: var(--kl-mist-900);
+  --kl-code-banner: var(--kl-mist-825);
+  --kl-inline-code-bg: var(--kl-ash-700);
+  --kl-quote-bg: var(--kl-mist-800);
+  --kl-tag-bg: var(--kl-mist-825);
+  --kl-scroll-thumb: var(--kl-ash-600);
+  --kl-scroll-thumb-hover: var(--kl-ash-550);
+  --kl-switch-thumb: var(--kl-mist-400);
+  --kl-appearance-fill: var(--kl-mist-750);
+  --kl-appearance-line: var(--kl-mist-500);
+  --kl-settings-card: var(--kl-mist-825);
+  --kl-skeleton-line: rgba(255, 255, 255, 0.1);
+  /* 二维码：暗色主题下仍使用深码浅底，保证扫码可识别 */
+  --kl-qr-fg: var(--kl-mist-1000);
+  --kl-qr-bg: var(--kl-white);
+  /* 代码高亮：多色语法着色（深色主题） */
+  --kl-code-keyword: var(--kl-violet-400);
+  --kl-code-string: var(--kl-green-400);
+  --kl-code-number: var(--kl-amber-400);
+  --kl-code-comment: var(--kl-mist-500);
+  --kl-code-tag: var(--kl-red-400);
+  --kl-code-attr: var(--kl-blue-300);
+  --kl-code-property: var(--kl-blue-300);
+  --kl-code-function: var(--kl-blue-300);
+  --kl-code-type: var(--kl-blue-300);
+  --kl-code-variable: var(--kl-mist-300);
+  --kl-code-operator: var(--kl-mist-300);
+  --kl-code-punctuation: var(--kl-fg-3);
+  --kl-code-regex: var(--kl-amber-400);
+  --kl-code-meta: var(--kl-blue-300);
+  /* 图片预览：暗色主题下同样使用深色遮罩与白色控件 */
+  --kl-viewer-mask: rgba(12, 14, 18, 0.86);
+  --kl-viewer-fg: var(--kl-white);
+  --kl-viewer-fg-muted: rgba(255, 255, 255, 0.64);
+  --kl-viewer-control-bg: rgba(255, 255, 255, 0.12);
+  --kl-viewer-control-hover: rgba(255, 255, 255, 0.24);
+  --kl-viewer-divider: rgba(255, 255, 255, 0.16);
+  --kl-viewer-focus: var(--kl-blue-300);
+}
+
+/* ============================================================================
+   正文字号轴（用户可在 10–22px 间调整）
+   ============================================================================ */
+body {
+  --kl-text-size: 14px;
+  --kl-text-delta: calc(var(--kl-text-size) - 14px);
+
+  /* 次要字号：默认 -1；字号较大时 -2；不低于 13 */
+  --kl-text-size-2: min(calc(var(--kl-text-size) - 1px), max(13px, calc(var(--kl-text-size) - 2px)));
+  --kl-text-delta-2: calc(var(--kl-text-size-2) - 13px);
+
+  --kl-type-body: var(--kl-text-size) / calc(24px + var(--kl-text-delta)) var(--kl-font-sans);
+  --kl-type-body-strong: 600 var(--kl-text-size) / calc(24px + var(--kl-text-delta))
+    var(--kl-font-sans);
+  --kl-type-body-tight: var(--kl-text-size) / calc(22px + var(--kl-text-delta)) var(--kl-font-sans);
+}
+
+/* 支持超椭圆圆角的浏览器启用更柔和的过渡；正圆与胶囊在组件内显式使用 round */
+@supports (corner-shape: superellipse(1.5)) {
+  :root {
+    --kl-corner-shape: superellipse(1.5);
+  }
+}
