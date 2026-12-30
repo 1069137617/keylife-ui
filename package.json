@@ -4,6 +4,14 @@
   "license": "Apache-2.0",
   "type": "module",
   "description": "KeyLife UI — a Vue 3 component set in an ink-and-hairline design language",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1069137617/keylife-ui.git"
+  },
+  "homepage": "https://github.com/1069137617/keylife-ui#readme",
+  "bugs": {
+    "url": "https://github.com/1069137617/keylife-ui/issues"
+  },
   "keywords": [
     "vue",
     "vue3",
