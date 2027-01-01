@@ -16,6 +16,7 @@ import IconDemo from '@/playground/demos/IconDemo.vue'
 import ImagePreviewDemo from '@/playground/demos/ImagePreviewDemo.vue'
 import InputDemo from '@/playground/demos/InputDemo.vue'
 import LineChartDemo from '@/playground/demos/LineChartDemo.vue'
+import MarkdownDemo from '@/playground/demos/MarkdownDemo.vue'
 import MenuDemo from '@/playground/demos/MenuDemo.vue'
 import ModalDemo from '@/playground/demos/ModalDemo.vue'
 import OtpDemo from '@/playground/demos/OtpDemo.vue'
@@ -711,6 +712,61 @@ const code = [
     ],
   },
   {
+    id: 'markdown',
+    name: 'Markdown 编辑器',
+    title: 'Markdown',
+    subtitle: '编辑器',
+    group: 'base',
+    icon: 'file-text',
+    description:
+      'Markdown 编辑器：左侧写源文，右侧实时预览；工具栏按选区改写语法，支持编辑、分栏、预览三种视图。',
+    demo: MarkdownDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KMarkdown } from '@/components/base'
+
+const content = ref('# 项目周报\\n\\n- 完成登录页\\n- 修复导出问题')
+</script>
+
+<template>
+  <KMarkdown v-model="content" label="周报草稿" :height="320" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: 'Markdown 源文，支持 v-model' },
+      {
+        name: 'mode',
+        type: "'edit' | 'split' | 'preview'",
+        default: "'split'",
+        description: '视图模式：仅编辑 / 分栏 / 仅预览，支持 v-model:mode',
+      },
+      { name: 'label', type: 'string', default: "'Markdown 编辑器'", description: '无障碍名称，同时作为编辑区的隐藏标签' },
+      { name: 'placeholder', type: 'string', default: "'在这里写 Markdown…'", description: '编辑区为空时的占位提示' },
+      { name: 'height', type: 'number | string', default: '340', description: '编辑区高度，数字按 px 处理' },
+      { name: 'toolbar', type: 'boolean', default: 'true', description: '是否显示格式工具栏' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用编辑与工具栏' },
+      { name: 'readonly', type: 'boolean', default: 'false', description: '只读：可选中复制，工具栏不可用' },
+      {
+        name: 'emptyText',
+        type: 'string',
+        default: "'开始输入后，这里显示渲染结果'",
+        description: '内容为空时预览区的提示',
+      },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', description: '输入或工具栏改写后触发' },
+      { name: 'update:mode', payload: "'edit' | 'split' | 'preview'", description: '切换视图模式时触发' },
+      { name: 'change', payload: 'string', description: '内容发生变化时触发，携带最新文本' },
+      { name: 'focus', payload: 'FocusEvent', description: '编辑区获得焦点时触发' },
+      { name: 'blur', payload: 'FocusEvent', description: '编辑区失去焦点时触发' },
+    ],
+    notes: [
+      '左侧编辑 Markdown 源文，右侧实时显示排版结果，两栏可独立滚动。',
+      '工具栏按当前选区加粗、设标题或插入列表；再次点击同一格式可取消。',
+      '在列表或引用里回车会自动续上标记，空条目回车则退出；Tab 缩进两个空格。',
+      '原始 HTML 按文字显示，链接只放行常见协议；窄屏下分栏自动改为上下排列。',
+    ],
+  },
+  {
     id: 'preload',
     name: 'Preload 预加载',
     title: 'Preload',
@@ -1219,7 +1275,7 @@ const groups: SidebarGroup[] = [
 </script>
 
 <template>
-  <KSidebar :groups="groups" :active-id="active" logo="/logo.svg" @select="active = $event" />
+  <KSidebar :groups="groups" :active-id="active" logo="/logo-128.png" @select="active = $event" />
 </template>`,
     props: [
       { name: 'brand', type: 'string', default: "'KeyLife'", description: '品牌名称' },

@@ -23,6 +23,9 @@ const START_ENTRIES: SidebarEntry[] = [
   { id: 'tokens', label: '设计令牌', icon: 'palette' },
 ]
 
+// 品牌图标使用转换后的 PNG，并按部署基路径拼接（本地 / 为根，GitHub Pages 为 /keylife-ui/）
+const brandLogo = `${import.meta.env.BASE_URL}logo-128.png`
+
 const groups = computed<SidebarGroup[]>(() => [
   { label: '开始', collapsible: false, entries: START_ENTRIES },
   ...DOC_GROUPS.map((group) => ({
@@ -109,7 +112,7 @@ function selectPage(id: string) {
         :groups="groups"
         :active-id="activeId"
         :rail="rail"
-        logo="/logo.svg"
+        :logo="brandLogo"
         @select="selectPage"
         @settings="rightbarOpen = !rightbarOpen"
         @toggle="toggle(!sidebarCollapsed)"

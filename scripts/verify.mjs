@@ -43,7 +43,7 @@ try {
   check('页面标题', (await page.title()).includes('KeyLife UI'))
   check('默认浅色主题', (await page.getAttribute('html', 'data-kl-theme')) === 'light')
   check('宣传页首页渲染', (await title()) === '首页' && (await page.locator('.landing').count()) === 1)
-  check('组件目录包含 33 个入口', (await page.locator('.category__link').count()) === 33)
+  check('组件目录包含 34 个入口', (await page.locator('.category__link').count()) === 34)
   const iconLinks = await page.evaluate(() =>
     Array.from(
       document.querySelectorAll('head link[rel="icon"], head link[rel="apple-touch-icon"]'),
@@ -53,8 +53,8 @@ try {
     '站点图标已替换为新 LOGO',
     iconLinks.includes('/favicon.ico') &&
       iconLinks.includes('/logo-128.png') &&
-      iconLinks.includes('/logo.svg') &&
-      !iconLinks.includes('/favicon.svg'),
+      !iconLinks.includes('/favicon.svg') &&
+      !iconLinks.some((href) => (href || '').endsWith('.svg')),
     iconLinks.join(' / '),
   )
   const brandLogo = await page.locator('.k-sidebar__logo-img').evaluate((el) => ({
@@ -65,7 +65,7 @@ try {
   }))
   check(
     '侧栏品牌行显示新 LOGO',
-    brandLogo.src === '/logo.svg' &&
+    brandLogo.src === '/logo-128.png' &&
       brandLogo.complete &&
       brandLogo.naturalWidth > 0 &&
       brandLogo.width === 26,
@@ -447,6 +447,83 @@ try {
     (await page.locator('.doc__demo').innerText()).includes('81%') &&
       (await page.locator('.doc__demo .k-progress').first().getAttribute('aria-valuenow')) === '81',
   )
+
+  // 5.0.4 Markdown 编辑器
+  await page.goto(`${BASE}/?page=markdown&theme=light`, { waitUntil: 'networkidle' })
+  check('Markdown 编辑器独立页面', (await title()) === 'Markdown 编辑器')
+  const editor = page.locator('.doc__demo .k-md')
+  check(
+    'Markdown 演示渲染编辑器与实时预览',
+    (await editor.count()) === 1 && (await editor.locator('.k-md__preview h1').innerText()) === '项目周报',
+  )
+  check(
+    '预览渲染表格与带高亮的代码块',
+    (await editor.locator('.k-md__preview table').count()) === 1 &&
+      (await editor.locator('.k-md__preview pre .k-md-tok--keyword').count()) >= 1,
+  )
+  const markdownInput = editor.locator('.k-md__input')
+  const selectMarkdown = (start, end) =>
+    markdownInput.evaluate(
+      (el, [from, to]) => {
+        el.focus()
+        el.setSelectionRange(from, to)
+      },
+      [start, end],
+    )
+  await markdownInput.fill('加粗测试')
+  await selectMarkdown(0, 4)
+  await editor.getByRole('button', { name: '加粗' }).click()
+  await page.waitForTimeout(120)
+  check('工具栏加粗选中文字', (await markdownInput.inputValue()) === '**加粗测试**')
+  check('加粗后预览同步为粗体', (await editor.locator('.k-md__preview strong').innerText()) === '加粗测试')
+  await selectMarkdown(2, 6)
+  await editor.getByRole('button', { name: '加粗' }).click()
+  await page.waitForTimeout(120)
+  check('再次点击加粗取消标记', (await markdownInput.inputValue()) === '加粗测试')
+
+  await markdownInput.fill('第一行\n第二行')
+  await selectMarkdown(0, '第一行\n第二行'.length)
+  await editor.getByRole('button', { name: '无序列表' }).click()
+  await page.waitForTimeout(120)
+  check(
+    '工具栏为选中行添加列表标记',
+    (await markdownInput.inputValue()) === '- 第一行\n- 第二行' &&
+      (await editor.locator('.k-md__preview ul li').count()) === 2,
+  )
+
+  await markdownInput.fill('快捷键')
+  await selectMarkdown(0, 3)
+  await page.keyboard.press('Control+b')
+  await page.waitForTimeout(120)
+  check('Ctrl+B 加粗选中文字', (await markdownInput.inputValue()) === '**快捷键**')
+
+  await editor.getByRole('tab', { name: '预览' }).click()
+  await page.waitForTimeout(150)
+  check(
+    '切到预览模式隐藏编辑区',
+    (await editor.locator('.k-md__input').count()) === 0 &&
+      (await editor.locator('.k-md__preview strong').innerText()) === '快捷键',
+  )
+  await editor.getByRole('tab', { name: '分栏' }).click()
+  await page.waitForTimeout(150)
+  check('切回分栏模式恢复编辑区', (await editor.locator('.k-md__input').count()) === 1)
+
+  await markdownInput.fill('<script>window.__mdXss = 1</script>')
+  await page.waitForTimeout(150)
+  check(
+    '原始 HTML 按文字显示而不执行',
+    (await editor.locator('.k-md__preview script').count()) === 0 &&
+      (await editor.locator('.k-md__preview').innerText()).includes('<script>') &&
+      (await page.evaluate(() => window.__mdXss)) === undefined,
+  )
+
+  await markdownInput.fill('```ts\nconst count = 1\n```')
+  await page.waitForTimeout(150)
+  check(
+    '围栏代码块按语言着色',
+    (await editor.locator('.k-md__preview pre[data-language="ts"] .k-md-tok--keyword').count()) >= 1,
+  )
+  await page.screenshot({ path: `${OUT}/verify-doc-markdown.png` })
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })

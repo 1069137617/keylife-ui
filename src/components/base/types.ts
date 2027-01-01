@@ -27,3 +27,6 @@ export interface PreviewImage {
   alt?: string
   caption?: string
 }
+
+/** Markdown 编辑器的视图模式 */
+export type MarkdownEditorMode = 'edit' | 'split' | 'preview'

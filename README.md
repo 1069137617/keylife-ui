@@ -30,7 +30,7 @@
 
 KeyLife UI 是一套面向内容、工具与数据界面的 **Vue 3 组件库**，同时附带一个可交互的 **组件文档站**。
 
-- **34 个组件**：基础 27（卡片、按钮、输入框、验证码、二维码、开关、复选框、标签、分段控制、标签页、选择器、提示条、空状态、头像、徽标、分割线、进度、菜单、弹窗、提示、轻提示、图标、状态点、代码块、加载占位、图片预览等）、布局 3（AppFrame、Sidebar、SidebarItem）、图表 4（LineChart、BarChart、DonutChart、Sparkline）。
+- **35 个组件**：基础 28（卡片、按钮、输入框、验证码、二维码、开关、复选框、标签、分段控制、标签页、选择器、提示条、空状态、头像、徽标、分割线、进度、菜单、弹窗、提示、轻提示、图标、状态点、代码块、加载占位、图片预览等）、布局 3（AppFrame、Sidebar、SidebarItem）、图表 4（LineChart、BarChart、DonutChart、Sparkline）。
 - **一套 `--kl-*` 设计令牌**：色阶 → 语义别名 → 明暗主题覆盖；组件只消费语义令牌，不写颜色字面量。
 - **零第三方 UI 依赖**：图表用原生 SVG 自绘，二维码编码、语法高亮、图片查看器都在仓库内实现；图标只通过官方 `@lucide/vue` 引入（2229 个条目）。
 - **主题与可访问性**：浅色 / 深色 / 跟随系统，正文字号 10–22px 与圆角 100% / 50% / 0% 可调；焦点环常驻，浮层支持 Esc 关闭与焦点还原，动效在 `prefers-reduced-motion` 下降级。
@@ -139,7 +139,7 @@ const { radius, setRadius } = useRadius()
 npm run dev        # http://127.0.0.1:5173
 ```
 
-- 站点结构：宣传首页 `overview`、快速开始 `start`、设计令牌 `tokens`，以及 33 个组件文档页（`?page=card`、`?page=button` 等）。
+- 站点结构：宣传首页 `overview`、快速开始 `start`、设计令牌 `tokens`，以及 34 个组件文档页（`?page=card`、`?page=button` 等）。
 - 支持深链：`?page=<页面 id>` 与 `?theme=light|dark|system`（`theme` 只影响本次加载，不覆盖本地存储偏好）。
 - 侧栏是可折叠的分组导航，`< 1024px` 自动收起到 56px 图标栏，`< 768px` 变为带遮罩的抽屉；右上角「调色盘」可实时切换主题、字号与圆角。
 - 文档数据只在 `src/playground/docs/registry.ts` 维护一份：侧栏、首页组件目录与底部翻页都从它生成。
@@ -152,7 +152,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build` | 类型检查 + 构建文档站 |
 | `npm run build:lib` | 构建组件库产物到 `dist/`（`index.js` / `style.css` / 类型声明） |
 | `npm run typecheck` | 仅类型检查（`vue-tsc --noEmit`） |
-| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 178 项） |
+| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 190 项） |
 | `npm run icons:sync` | 重新读取 `@lucide/vue`，生成全量图标目录 `icons.generated.ts` |
 
 目录速览：
