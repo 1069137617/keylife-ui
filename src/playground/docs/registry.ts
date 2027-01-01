@@ -22,6 +22,7 @@ import OtpDemo from '@/playground/demos/OtpDemo.vue'
 import PreloadDemo from '@/playground/demos/PreloadDemo.vue'
 import ProgressDemo from '@/playground/demos/ProgressDemo.vue'
 import QrCodeDemo from '@/playground/demos/QrCodeDemo.vue'
+import RichTextDemo from '@/playground/demos/RichTextDemo.vue'
 import SegmentDemo from '@/playground/demos/SegmentDemo.vue'
 import SelectDemo from '@/playground/demos/SelectDemo.vue'
 import SidebarDemo from '@/playground/demos/SidebarDemo.vue'
@@ -54,6 +55,11 @@ export interface DocSlot {
   description: string
 }
 
+export interface DocMethod {
+  name: string
+  description: string
+}
+
 export interface ComponentDoc {
   id: string
   /** 侧栏与页面标题，例如「Button 按钮」 */
@@ -70,6 +76,7 @@ export interface ComponentDoc {
   props?: DocProp[]
   events?: DocEvent[]
   slots?: DocSlot[]
+  methods?: DocMethod[]
   notes?: string[]
 }
 
@@ -1138,6 +1145,62 @@ import { KProgress } from '@/components/base'
       '色调取语义状态色；不确定进度时隐藏数值并改为循环动画。',
       '圆环的百分比显示在中心，横条的百分比显示在右上方。',
       'label 同时作为无障碍名称；减弱动效时关闭过渡与动画。',
+    ],
+  },
+  {
+    id: 'richtext',
+    name: 'RichText 富文本',
+    title: 'RichText',
+    subtitle: '富文本',
+    group: 'base',
+    icon: 'square-pen',
+    description:
+      '富文本编辑器：contenteditable 编辑区加一条工具栏，v-model 为 HTML，编辑与只读预览共用一套 Markdown 排版。',
+    demo: RichTextDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KRichText } from '@/components/base'
+
+const content = ref('')
+</script>
+
+<template>
+  <KRichText v-model="content" label="内容" placeholder="写点什么…" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: 'HTML 内容，支持 v-model' },
+      { name: 'preview', type: 'boolean', default: 'false', description: '是否处于只读预览，支持 v-model:preview' },
+      { name: 'label', type: 'string', default: "''", description: '字段标签' },
+      { name: 'placeholder', type: 'string', default: "'请输入内容…'", description: '空内容时的占位提示' },
+      { name: 'hint', type: 'string', default: "''", description: '提示文案，error 存在时不显示' },
+      { name: 'error', type: 'string', default: "''", description: '错误文案' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '校验失败样式' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用：不可编辑也不可聚焦' },
+      { name: 'readonly', type: 'boolean', default: 'false', description: '只读：可选中复制，不可编辑' },
+      { name: 'minHeight', type: 'number', default: '160', description: '编辑区最小高度（px）' },
+      { name: 'toolbar', type: 'boolean', default: 'true', description: '是否显示工具栏' },
+      { name: 'id', type: 'string', default: "''", description: '标签与编辑区的 id 关联，不传自动生成' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', description: '编辑内容变化时触发，值为 HTML' },
+      { name: 'update:preview', payload: 'boolean', description: '预览开关切换时触发' },
+      { name: 'focus', description: '编辑区获得焦点时触发' },
+      { name: 'blur', description: '编辑区失去焦点时触发' },
+    ],
+    methods: [
+      { name: 'focus()', description: '聚焦编辑区' },
+      { name: 'blur()', description: '让编辑区失去焦点' },
+      { name: 'clear()', description: '清空内容并把 v-model 置空' },
+      { name: 'getHTML()', description: '读取当前 HTML，空内容返回空字符串' },
+      { name: 'getText()', description: '读取当前纯文本' },
+      { name: 'togglePreview()', description: '在编辑与只读预览之间切换' },
+    ],
+    notes: [
+      '编辑区是 contenteditable，挂 Markdown 排版类：编辑与预览共用一套样式。',
+      '工具栏按钮按下时不抢焦点，选区不会丢；不可编辑时按钮全部禁用。',
+      '粘贴只保留纯文本，外部的字体、颜色与结构不会带进编辑器。',
+      '链接用弹窗输入地址；预览是只读渲染，切换后不能编辑。',
+      '命令用浏览器原生 execCommand，不引入第三方编辑器库。',
     ],
   },
   {

@@ -60,7 +60,7 @@ const features = [
 ]
 
 const stats = [
-  { value: '33', label: '组件文档' },
+  { value: '34', label: '组件文档' },
   { value: '4', label: '图表组件' },
   { value: '2', label: '内置主题' },
   { value: '10–22', label: '正文字号范围' },

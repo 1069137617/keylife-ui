@@ -9,7 +9,7 @@ KeyLife UI 是一套面向内容与工具场景的 **Vue 3 组件库**，同时�
 - **设计语言**：克制的主色、只用于表达状态的强调色、0.5px 发丝线、按角色分级的圆角与柔和分层阴影。
 - **独立实现**：全部设计令牌以 `--kl-*` 命名，全部组件以 `K*` 命名；不依赖、不隶属任何外部设计体系。
 - **技术栈**：Vue 3 + Vite + TypeScript，零第三方 UI / 图表 / 高亮 / 图片查看器依赖。
-- **当前规模**：34 个组件（基础 27 / 布局 3 / 图表 4），33 条组件文档。
+- **当前规模**：35 个组件（基础 28 / 布局 3 / 图表 4），34 条组件文档。
 
 ## 特性一览
 
@@ -18,7 +18,7 @@ KeyLife UI 是一套面向内容与工具场景的 **Vue 3 组件库**，同时�
 | 设计令牌 | 唯一来源 `src/styles/tokens.css`：色阶 → 语义别名 → 明暗主题覆盖；组件只消费语义令牌 |
 | 主题 | 浅色 / 深色 / 跟随系统；首屏防闪烁，存储键 `keylife.theme` |
 | 字号与圆角 | 调色盘实时调节 10–22px 正文字号与 100% / 50% / 0% 圆角，真实作用到页面组件 |
-| 基础组件 | Card、Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview、Divider、Alert、Avatar、Badge、Empty、Tabs、Select、Progress |
+| 基础组件 | Card、Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview、Divider、Alert、Avatar、Badge、Empty、Tabs、Select、Progress、RichText |
 | 布局组件 | AppFrame、Sidebar、SidebarItem |
 | 图表组件 | LineChart、BarChart、DonutChart、Sparkline，全部原生 SVG 自绘 |
 | 图标 | 通过官方 `@lucide/vue` 全量收录 2212 个规范图标，另加项目语义别名，共 2229 个可搜索条目 |
@@ -48,7 +48,7 @@ npm run verify       # Playwright Core + 本机 Edge 交互验收（需先启动
 | 宣传首页 `overview` | `?page=overview` | Hero、核心卖点、组件目录、设计原则、CTA |
 | 快速开始 `start` | `?page=start` | 安装、样式初始化、组件使用、主题与字号四步指南 |
 | 设计令牌 `tokens` | `?page=tokens` | 表面 / 文本 / 状态色、发丝线、圆角、字号阶梯、阴影 |
-| 基础组件（26 页） | `?page=button` 等 | Card、Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview、Divider、Alert、Avatar、Badge、Empty、Tabs、Select、Progress |
+| 基础组件（27 页） | `?page=button` 等 | Card、Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview、Divider、Alert、Avatar、Badge、Empty、Tabs、Select、Progress、RichText |
 | 布局组件（3 页） | `?page=appframe` 等 | AppFrame、Sidebar、SidebarItem |
 | 图表组件（4 页） | `?page=linechart` 等 | LineChart、BarChart、DonutChart、Sparkline |
 
@@ -63,13 +63,13 @@ src/
 ├── components/
 │   ├── base/        # KCard KButton KInput KOtpInput KPreload KQrCode KSwitch KCheckbox KTag KSegment
 │   │                # KMenu KMenuItem KModal KTooltip KToast KIcon KStateDot KCodeBlock KImagePreview
-│   │                # KDivider KAlert KAvatar KBadge KEmpty KTabs KSelect KProgress
+│   │                # KDivider KAlert KAvatar KBadge KEmpty KTabs KSelect KProgress KRichText
 │   │                # qr.ts、highlight.ts、icons.ts、icons.generated.ts、types.ts、index.ts
 │   ├── layout/      # KAppFrame KSidebar KSidebarItem + types.ts
 │   ├── charts/      # KLineChart KBarChart KDonutChart KSparkline + chart.ts
 │   └── index.ts
 ├── playground/
-│   ├── docs/        # registry.ts（33 条文档数据，唯一数据源）、ComponentDoc.vue
+│   ├── docs/        # registry.ts（34 条文档数据，唯一数据源）、ComponentDoc.vue
 │   ├── demos/       # 每个组件一个实时演示组件
 │   ├── pages/       # OverviewPage、StartPage、TokensPage
 │   └── demos.css

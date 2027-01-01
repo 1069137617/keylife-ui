@@ -43,7 +43,7 @@ try {
   check('页面标题', (await page.title()).includes('KeyLife UI'))
   check('默认浅色主题', (await page.getAttribute('html', 'data-kl-theme')) === 'light')
   check('宣传页首页渲染', (await title()) === '首页' && (await page.locator('.landing').count()) === 1)
-  check('组件目录包含 33 个入口', (await page.locator('.category__link').count()) === 33)
+  check('组件目录包含 34 个入口', (await page.locator('.category__link').count()) === 34)
   const iconLinks = await page.evaluate(() =>
     Array.from(
       document.querySelectorAll('head link[rel="icon"], head link[rel="apple-touch-icon"]'),
@@ -446,6 +446,57 @@ try {
     '进度值变化后同步到文案与无障碍属性',
     (await page.locator('.doc__demo').innerText()).includes('81%') &&
       (await page.locator('.doc__demo .k-progress').first().getAttribute('aria-valuenow')) === '81',
+  )
+
+  // 5.0.4 富文本
+  await page.goto(`${BASE}/?page=richtext&theme=light`, { waitUntil: 'networkidle' })
+  check('RichText 独立页面', (await title()) === 'RichText 富文本')
+  const rt = page.locator('.doc__demo .k-richtext').first()
+  const rtArea = rt.locator('.k-richtext__area')
+  check('富文本编辑区可编辑', (await rtArea.getAttribute('contenteditable')) === 'true')
+  check('初始显示占位提示', (await rt.locator('.k-richtext__placeholder').count()) === 1)
+  await rtArea.click()
+  await page.keyboard.type('hello world')
+  await page.waitForTimeout(120)
+  check('输入后占位提示消失', (await rt.locator('.k-richtext__placeholder').count()) === 0)
+  await page.keyboard.press('Control+A')
+  await rt.locator('.k-richtext__btn[aria-label="加粗"]').click()
+  await page.waitForTimeout(120)
+  check('加粗命令生效', await rtArea.evaluate((el) => /<(b|strong)>/i.test(el.innerHTML)))
+  check(
+    '加粗按钮回显选中态',
+    (await rt.locator('.k-richtext__btn[aria-label="加粗"]').getAttribute('aria-pressed')) === 'true',
+  )
+  await rt.locator('.k-richtext__btn[aria-haspopup="menu"]').click()
+  await page.locator('.k-menu .k-menu-item').filter({ hasText: '标题 1' }).click()
+  await page.waitForTimeout(120)
+  check('段落样式切换为标题 1', await rtArea.evaluate((el) => /<h1/i.test(el.innerHTML)))
+  await rt.locator('.k-richtext__btn[aria-label="预览"]').click()
+  await page.waitForTimeout(120)
+  check('预览模式渲染内容', (await rt.locator('.k-richtext__preview h1').count()) === 1)
+  await rt.locator('.k-richtext__btn[aria-label="返回编辑"]').click()
+  await page.waitForTimeout(120)
+  check('返回编辑显示编辑区', (await rtArea.isVisible()) === true)
+  await rtArea.click()
+  await page.keyboard.press('Control+A')
+  await rt.locator('.k-richtext__btn[aria-label="插入链接"]').click()
+  await page.locator('.k-modal').waitFor({ state: 'visible' })
+  await page.locator('.k-modal input').fill('https://example.com')
+  await page.locator('.k-modal').getByRole('button', { name: '确定' }).click()
+  await page.waitForTimeout(200)
+  check(
+    '插入链接后 HTML 带 a 标签',
+    await rtArea.evaluate((el) => /<a[^>]+href="https:\/\/example\.com"/i.test(el.innerHTML)),
+  )
+  await rt.locator('.k-richtext__btn[aria-label="插入表格"]').click()
+  await page.waitForTimeout(120)
+  check('插入表格生成 table', await rtArea.evaluate((el) => /<table/i.test(el.innerHTML)))
+  const rtLocked = page.locator('.doc__demo .k-richtext').nth(1)
+  check(
+    '只读编辑器渲染 v-model 初始内容',
+    await rtLocked
+      .locator('.k-richtext__area')
+      .evaluate((el) => /只读内容/.test(el.innerHTML) && el.getAttribute('contenteditable') === 'false'),
   )
 
   // 5.1 验证码输入组件

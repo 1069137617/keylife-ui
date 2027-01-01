@@ -61,10 +61,10 @@ function go(id: string) {
       <KCodeBlock :code="doc.usage" language="vue" :filename="`${doc.title} 示例`" />
     </section>
 
-    <section v-if="doc.props?.length || doc.events?.length || doc.slots?.length" class="doc__section">
+    <section v-if="doc.props?.length || doc.events?.length || doc.slots?.length || doc.methods?.length" class="doc__section">
       <div class="doc__section-head">
         <h3 class="doc__section-title">API</h3>
-        <span class="doc__section-hint">属性 · 事件 · 插槽</span>
+        <span class="doc__section-hint">属性 · 事件 · 插槽 · 方法</span>
       </div>
 
       <div v-if="doc.props?.length" class="doc__api-block">
@@ -127,6 +127,26 @@ function go(id: string) {
               <tr v-for="slot in doc.slots" :key="slot.name">
                 <td><code class="doc__code">{{ slot.name }}</code></td>
                 <td>{{ slot.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div v-if="doc.methods?.length" class="doc__api-block">
+        <h4 class="doc__api-title">Methods</h4>
+        <div class="doc__table-wrap">
+          <table class="doc__table">
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="method in doc.methods" :key="method.name">
+                <td><code class="doc__code">{{ method.name }}</code></td>
+                <td>{{ method.description }}</td>
               </tr>
             </tbody>
           </table>
