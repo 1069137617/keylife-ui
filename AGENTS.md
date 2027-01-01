@@ -43,6 +43,9 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 
 □ 7. 不确定的地方
      回想这次有没有猜过什么。猜过就说明该问而没问
+
+□ 8. 发版与推送
+     只有在用户明确确认之后才打 tag、push、建 GitHub Release 或发布 npm
 ```
 
 **[必须]** 自检结果如实汇报。跳过了哪一条、为什么跳过，要说出来，不要含糊带过。
@@ -182,6 +185,8 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 **[禁止]** 用「我先按最常见的做法处理，有问题再改」绕过提问。
 
 **[禁止]** 在未获同意前删除任何既有功能实现。
+
+**[禁止]** 未经用户确认就发版：打 tag、推送远程、创建 GitHub Release、发布 npm 都不行。先把改动和效果（截图）拿给用户看过，等用户明确点头再执行。
 
 **[必须]** 改动前先说清分析和方案，等确认再动手；除非用户明确要求直接执行。
 
@@ -455,7 +460,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
   - `KPreload`：`variant`（`skeleton | spinner | bar`，默认 `skeleton`）、`loading`（默认 `true`，为 false 时渲染默认插槽）、`label`（默认 `'正在加载'`，同时作为无障碍名称与可见文案）、`rows`（1–10，默认 3）、`avatar`、`size`（旋转指示尺寸，默认 20）、`progress`（0–100 或 `null` 不确定进度）、`overlay`。结构：外层 `.k-preload__content`（`display: contents`）或 `.k-preload-host`（`position: relative`），指示器 `.k-preload.k-preload--<variant>`，骨架行 `.k-preload__line`、头像 `.k-preload__avatar`、旋转 `.k-preload__spinner`、进度条 `.k-preload__bar`（内层 `role="progressbar"`）。插槽 `default` 为加载完成后的内容；overlay 模式下始终保留在遮罩下方。
   - `KImagePreview`：`src`、`alt`、`caption`、`images`（`PreviewImage[]`，类型在 `base/types.ts`）、`initialIndex`、`preview`（默认 `true`）、`v-model:open`；事件 `update:open`、`change`（index）；暴露 `open(index?)` 与 `close()`。缩略图 `.k-image-preview`（button，`preview=false` 时为 span），查看器 `.k-image-preview__viewer`（Teleport 到 body）→ `__mask` / `__dialog` / `__stage` / `__img` / `__nav` / `__tool` / `__zoom` / `__caption` / `__error`；缩放 50%–400%、旋转 90°、放大后拖拽平移；Esc / ←→ / +/- / 0 快捷键与 Tab 焦点陷阱，打开锁定 body 滚动、关闭还原焦点。加载中复用 `KPreload` 旋转指示（`__loading` 内用 `:deep()` 改为查看器配色）。演示图（`public/gallery/`）全部为真实风景照片：`lake-helen.jpg`、`yosemite-sunset.jpg`、`moke-lake-milky-way.jpg`，不得替换为自绘插画。
   - `KDivider`：`orientation`（`horizontal | vertical`，默认 `horizontal`）、`align`（`start | center | end`，默认 `center`）；默认插槽为水平文案；根元素 `role="separator"` + `aria-orientation`；线条用 `--kl-hairline` 高 + `--kl-line-2` 底色，垂直方向 `align-self: stretch`。
-  - `KAlert`：`tone`（`info | success | warn | danger`，默认 `info`）、`title`、`closable`、`showIcon`、`icon`；事件 `close`；默认插槽为正文；`danger` 档带 `role="alert"`；底色取 `--kl-accent-soft / --kl-ok-soft / --kl-warn-soft / --kl-danger-wash`，图标取 `--kl-accent / --kl-ok / --kl-warn-text / --kl-danger`。
+  - `KAlert`：`tone`（`info | success | warn | danger`，默认 `info`）、`title`、`closable`、`showIcon`、`icon`；事件 `close`；默认插槽为正文；`danger` 档带 `role="alert"`。色调只由图标与染色表达（局部变量 `--k-alert-tone` / `--k-alert-icon`）：底色 `color-mix(in srgb, tone 10%, --kl-bg-surface)`、描边 30% 色调的 `--kl-hairline`；标题（14-strong 600）与正文保持中性。图标不加圆形底托（会盖住图标本身的形状），也不要加左侧色条（会闪眼），不要改成整块实色底。
   - `KAvatar`：`src`、`alt`、`name`、`size`（默认 32，直径 px）；`@error` 或没有 `src` 时回退到 `name` 缩写（两个英文单词取首字母，否则前两个字符），再无则显示 `user` 图标；根元素 `role="img"` + `aria-label`；正圆 50% + `corner-shape: round`。
   - `KBadge`：`value`（`number | string`）、`max`（默认 99）、`dot`、`hidden`、`tone`（`danger | accent`）；默认插槽是被贴角的目标；绝对定位右上角 `translate(50%, -50%)`、`pointer-events: none`；`dot` 只显示 8px 圆点且 `aria-hidden`。
   - `KEmpty`：`title`（默认 `'暂无内容'`）、`description`、`icon`（默认 `inbox`）；插槽 `default`（操作区）与 `icon`；图标容器 48px、`--kl-radius-xl`、`--kl-bg-hover`。
@@ -493,6 +498,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 - [ ] hover / active / selected / focus-visible / disabled / expanded 可区分；键盘可达；Esc 与焦点还原正常。
 - [ ] `prefers-reduced-motion` 下无动画；窄屏（900px rail、700px 抽屉）未破坏布局。
 - [ ] 更新了 registry / demo / README / RANDME / AGENTS / verify 中受影响的部分。
+- [ ] 发版（打 tag、push、GitHub Release、npm publish）已获得用户明确确认。
 
 ---
 
