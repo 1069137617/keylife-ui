@@ -23,7 +23,7 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
      npm.cmd run build          # vue-tsc --noEmit && vite build
 
 □ 2. 交互验收
-     npm.cmd run dev 运行中 → npm.cmd run verify → 151/151 全绿
+     npm.cmd run dev 运行中 → npm.cmd run verify → 178/178 全绿
 
 □ 3. 计数与文档同步
      组件数 / 文档条数 / verify 条数
@@ -56,7 +56,7 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 - **KeyLife UI**：Vue 3 + Vite + TypeScript 的原创组件库（`src/components/`），同时带一个组件文档 / 宣传站（`src/playground/` + `src/App.vue`）。
 - **视觉语言**：克制的主色、只用于表达状态的强调色、0.5px 发丝线、按角色分级的圆角、柔和分层阴影。
 - **独立实现**：全部设计令牌以 `--kl-*` 命名，组件以 `K*` 命名；设计令牌、组件与文档代码均在仓库内独立维护，不引用外部设计体系或风格指南的名义，不使用其专有命名。
-- **当前规模**：`src/components/` 下 26 个组件（base 19 / layout 3 / charts 4），`src/playground/docs/registry.ts` 中 25 条文档数据（`KMenuItem` 合并在 Menu 文档中说明）。
+- **当前规模**：`src/components/` 下 34 个组件（base 27 / layout 3 / charts 4），`src/playground/docs/registry.ts` 中 33 条文档数据（`KMenuItem` 合并在 Menu 文档中说明）。
 - **协作约定：有问题先问用户。** 需求不明确、设计取舍有分歧、可能影响既有约定或需要拍板的问题，先停下来向用户确认，不要自行假设；得到答复后再继续，并把结论落实到代码与文档。
 
 ---
@@ -148,12 +148,12 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 
 **[必须]** 读者是正在做事的人，不是评审者。每句话先问：对面看了这句话能做什么？答不出就删。
 
-**[必须]** 具体到事、具体到文件。说「改了 `KCard` 的悬停规则，`verify` 151/151 通过」，而不是「已完成相关修改」。
+**[必须]** 具体到事、具体到文件。说「改了 `KCard` 的悬停规则，`verify` 178/178 通过」，而不是「已完成相关修改」。
 
 ```
 ✗ 相关改动已按规范完成，请查收。
 ✗ 本次优化了卡片组件的实现，提升了整体体验。
-✓ 新增 KCard（卡片）组件：`src/components/base/KCard.vue`，并补了文档页演示卡与 6 项 verify 检查，151/151 通过。
+✓ 新增 KCard（卡片）组件：`src/components/base/KCard.vue`，并补了文档页演示卡与 6 项 verify 检查，178/178 通过。
 ```
 
 **[必须]** 不确定就说不确定，并说清缺什么。不要装懂，不要用猜测填空。
@@ -309,7 +309,7 @@ KCard 提供封面、标题区、正文、底部操作区与描边 / 悬停 / �
 
 **[必须]** 提交前跑 `npm.cmd run build` 与 `npm.cmd run verify`，全部通过。
 
-- `npm.cmd run verify` 当前为 **151 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
+- `npm.cmd run verify` 当前为 **178 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
 - 验收脚本 `scripts/verify.mjs` 使用本机 Edge（可用 `KL_EDGE_PATH` 覆盖，`KL_BASE_URL` 覆盖地址），视口 1440×1000。
 
 **[必须]** 修复缺陷时补一个能复现原缺陷的检查（`scripts/verify.mjs` 的一条 `check`）。不补的话，这个缺陷迟早回来。
@@ -391,7 +391,7 @@ src/
 │   ├── charts/             # KLineChart KBarChart KDonutChart KSparkline、chart.ts、index.ts
 │   └── index.ts            # 库入口：再导出 base / layout / charts 与 composables
 ├── playground/
-│   ├── docs/registry.ts    # 25 条组件文档数据（唯一数据源）
+│   ├── docs/registry.ts    # 33 条组件文档数据（唯一数据源）
 │   ├── docs/ComponentDoc.vue # 文档页模板：预览 / 使用方法 / API / 设计要点 / 翻页
 │   ├── demos/*.vue         # 每个组件一个实时演示组件
 │   ├── demos.css           # 演示区通用布局类（.demo-row / .demo-stack / .demo-grid / .demo-frame）
@@ -406,7 +406,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 
 - 路由是轻量查询参数，无 vue-router：`?page=<id>`、`?theme=light|dark|system`（`theme` 只影响本次加载，不覆盖本地存储偏好）。
 - 静态页 id：`overview`（宣传首页）、`start`（快速开始）、`tokens`（设计令牌）。
-- 组件页 id 即 `registry.ts` 中每条 `doc.id`：`card` `button` `input` `otp` `qrcode` `switch` `checkbox` `tag` `segment` `menu` `modal` `tooltip` `toast` `icon` `statedot` `codeblock` `preload` `imagepreview` `appframe` `sidebar` `sidebaritem` `linechart` `barchart` `donutchart` `sparkline`。
+- 组件页 id 即 `registry.ts` 中每条 `doc.id`：`card` `button` `input` `otp` `qrcode` `switch` `checkbox` `tag` `segment` `menu` `modal` `tooltip` `toast` `icon` `statedot` `codeblock` `preload` `imagepreview` `divider` `alert` `avatar` `badge` `empty` `tabs` `select` `progress` `appframe` `sidebar` `sidebaritem` `linechart` `barchart` `donutchart` `sparkline`。
 - 无效或已移除的 id（如旧的 `chat`、`controls`、`forms`、`charts`）回退到 `overview`。
 - Icon 图标页（`IconDemo.vue`）按每页 60 个分页渲染，可切换 120 / 240 个；搜索即时过滤并回到第一页，结果不足一页时隐藏分页；翻页后滚动回图标区顶部，末页禁用「下一页」并把焦点交给当前页码。点击任意图标用 `KModal` 打开详情弹窗：放大预览、预设（默认 / 强调 / 成功 / 警告 / 危险 / 紫色，全部取语义令牌）或原生取色器自定义颜色实时改色，底部「复制 SVG」按当前颜色重建一份干净的 24×24 SVG（默认色写 `currentColor`，其余写入当前主题下解析出的十六进制；剥离组件内部属性），复制成功后用 `useToast` 提示；剪贴板 API 不可用时回退到 `execCommand('copy')`。弹窗关闭（关闭按钮、遮罩或 Esc）后焦点回到触发图标。
 - `App.vue` 中 `selectPage(id)` 负责校验 id 并在 `nextTick` 后把 `.pg__scroll` 滚回顶部。
@@ -454,6 +454,14 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
   - `KCodeBlock`：`code`、`language`（默认 `'auto'`，支持 `vue / ts / js / html / css / json / bash / powershell / python / sql / yaml / markdown / text` 及别名 `shell / pwsh / md` 等）、`filename`、`showLineNumbers`。高亮引擎在 `base/highlight.ts`：`highlightCode(code, language)` 返回每行 `CodeToken[]`（`{ type, text }`），`detectLanguage(code)`、`resolveLanguage(language, code)`、`getLanguageLabel(language)`、`normalizeLanguage(language)`、`CODE_LANGUAGES`、`AUTO_LANGUAGE`；`KCodeBlock` 根元素带 `data-language` 与 `data-language-detected`。新增语言时同时补 `CODE_LANGUAGES`、检测规则与 `TOKENIZERS`。
   - `KPreload`：`variant`（`skeleton | spinner | bar`，默认 `skeleton`）、`loading`（默认 `true`，为 false 时渲染默认插槽）、`label`（默认 `'正在加载'`，同时作为无障碍名称与可见文案）、`rows`（1–10，默认 3）、`avatar`、`size`（旋转指示尺寸，默认 20）、`progress`（0–100 或 `null` 不确定进度）、`overlay`。结构：外层 `.k-preload__content`（`display: contents`）或 `.k-preload-host`（`position: relative`），指示器 `.k-preload.k-preload--<variant>`，骨架行 `.k-preload__line`、头像 `.k-preload__avatar`、旋转 `.k-preload__spinner`、进度条 `.k-preload__bar`（内层 `role="progressbar"`）。插槽 `default` 为加载完成后的内容；overlay 模式下始终保留在遮罩下方。
   - `KImagePreview`：`src`、`alt`、`caption`、`images`（`PreviewImage[]`，类型在 `base/types.ts`）、`initialIndex`、`preview`（默认 `true`）、`v-model:open`；事件 `update:open`、`change`（index）；暴露 `open(index?)` 与 `close()`。缩略图 `.k-image-preview`（button，`preview=false` 时为 span），查看器 `.k-image-preview__viewer`（Teleport 到 body）→ `__mask` / `__dialog` / `__stage` / `__img` / `__nav` / `__tool` / `__zoom` / `__caption` / `__error`；缩放 50%–400%、旋转 90°、放大后拖拽平移；Esc / ←→ / +/- / 0 快捷键与 Tab 焦点陷阱，打开锁定 body 滚动、关闭还原焦点。加载中复用 `KPreload` 旋转指示（`__loading` 内用 `:deep()` 改为查看器配色）。演示图（`public/gallery/`）全部为真实风景照片：`lake-helen.jpg`、`yosemite-sunset.jpg`、`moke-lake-milky-way.jpg`，不得替换为自绘插画。
+  - `KDivider`：`orientation`（`horizontal | vertical`，默认 `horizontal`）、`align`（`start | center | end`，默认 `center`）；默认插槽为水平文案；根元素 `role="separator"` + `aria-orientation`；线条用 `--kl-hairline` 高 + `--kl-line-2` 底色，垂直方向 `align-self: stretch`。
+  - `KAlert`：`tone`（`info | success | warn | danger`，默认 `info`）、`title`、`closable`、`showIcon`、`icon`；事件 `close`；默认插槽为正文；`danger` 档带 `role="alert"`；底色取 `--kl-accent-soft / --kl-ok-soft / --kl-warn-soft / --kl-danger-wash`，图标取 `--kl-accent / --kl-ok / --kl-warn-text / --kl-danger`。
+  - `KAvatar`：`src`、`alt`、`name`、`size`（默认 32，直径 px）；`@error` 或没有 `src` 时回退到 `name` 缩写（两个英文单词取首字母，否则前两个字符），再无则显示 `user` 图标；根元素 `role="img"` + `aria-label`；正圆 50% + `corner-shape: round`。
+  - `KBadge`：`value`（`number | string`）、`max`（默认 99）、`dot`、`hidden`、`tone`（`danger | accent`）；默认插槽是被贴角的目标；绝对定位右上角 `translate(50%, -50%)`、`pointer-events: none`；`dot` 只显示 8px 圆点且 `aria-hidden`。
+  - `KEmpty`：`title`（默认 `'暂无内容'`）、`description`、`icon`（默认 `inbox`）；插槽 `default`（操作区）与 `icon`；图标容器 48px、`--kl-radius-xl`、`--kl-bg-hover`。
+  - `KTabs`：`tabs: KTabItem[]`、`size`（`md | sm`）、`ariaLabel`、`v-model`；指示条由 `ResizeObserver` 测量选中项 `offsetLeft / offsetWidth` 写入 `translateX` 与 `width`（做法同 KSegment）；键盘 ← → Home End 跳过禁用项；`tabbableValue` 在没有有效选中时把首个可用标签放回 Tab 顺序；标签栏可横向滚动并隐藏滚动条。
+  - `KSelect`：`options: KSelectOption[]`、`label`、`placeholder`（默认 `'请选择'`）、`disabled`、`clearable`、`invalid`、`error`、`hint`、`id`、`v-model`；弹层复用 `KMenu` + `KMenuItem`（`placement="bottom-start"`，宽度取触发区实测宽度）；触发按钮 `aria-haspopup="menu"` + `aria-expanded`；Esc 由 KMenu 还原焦点，选中 / 清空后手动 `nextTick` 把焦点送回触发按钮；暴露 `focus()`。
+  - `KProgress`：`value`（0）、`max`（100）、`variant`（`bar | ring`）、`tone`（`accent | ok | warn | danger`）、`label`、`showValue`、`indeterminate`、`size`（圆环直径 64）、`thickness`（6）；根元素 `role="progressbar"` + `aria-valuemin/max/now`；横条填充宽度用百分比，圆环用 `stroke-dasharray/offset`；`indeterminate` 时无 `aria-valuenow`，横条往返、圆环旋转；reduced-motion 下关闭。
   - 图表：`KLineChart`（`data: ChartPoint[]`、`height`、`tone`、`showArea`、`showDots`、`label`、`valueFormatter`）、`KBarChart`、`KDonutChart`（`size`、`thickness`、`centerLabel`）、`KSparkline`（`data: number[]`、`height`、`tone`、`filled`、`label`）；色调 `ChartTone = 'accent' | 'ok' | 'warn' | 'danger' | 'done' | 'neutral'`。
 - 类型不要从 `<script setup>` 里 `export interface`；公共类型放到同目录 `types.ts` 或 `chart.ts`，再从 `index.ts` 导出（见 `KSegmentOption`、`SidebarGroup`）。
 
@@ -468,7 +476,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 5. 在 `src/playground/docs/registry.ts` 追加一条 `ComponentDoc`：`id`、`name`（如 `Card 卡片`）、`title`、`subtitle`、`group`、`icon`、`description`、`demo`、`usage`（可复制的完整 Vue 代码）、`props`、`events`、`slots`、`notes`。侧栏、首页目录、翻页会自动生效。
    - 命名：`title` 为 PascalCase 组件名；`subtitle` 为简短中文名（2–5 字，如「按钮」「卡片」「分段选择器」「文字提示」「消息提示」「迷你趋势图」）；`name` 为 `Title 中文名`。避免使用「工具提示」「轻提示」「侧栏行」这类生硬或缩写式叫法。
    - `notes`（设计要点）统一写成 3–5 条短句，每条聚焦一个维度，按「外观与结构 → 交互与反馈 → 可访问性 → 边界与降级」的顺序排列；使用用户能理解的中文描述，不写内部类名、CSS 属性名或 `--kl-*` 令牌名；单条不超过约 50 字，不重复 `description` 的原文。
-6. 若组件总数变化，更新 `src/playground/pages/OverviewPage.vue` 的 `stats`（当前「25 组件文档」），并同步 `README.md`、`RANDME.md`、本文件的组件数 / 文档条数 / verify 条数。
+6. 若组件总数变化，更新 `src/playground/pages/OverviewPage.vue` 的 `stats`（当前「33 组件文档」），并同步 `README.md`、`RANDME.md`、本文件的组件数 / 文档条数 / verify 条数。
 7. 同步更新 `README.md` 的页面表 / 目录结构 / 验收说明。
 8. 在 `scripts/verify.mjs` 为重要交互补检查；运行 `npm.cmd run build` 与 `npm.cmd run verify`，确保全绿。
 
@@ -479,7 +487,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 ## 十三、验收清单（提交前）
 
 - [ ] `npm.cmd run build` 通过（`vue-tsc` 无错误、Vite 构建成功）。
-- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 151 项）。
+- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 178 项）。
 - [ ] 浅色与深色主题下都检查过新界面（可加 `?theme=dark` 或点顶栏调色盘按钮切换）。
 - [ ] 无硬编码颜色、无组件内主题选择器、无 `!important`、无 1px 中性边框。
 - [ ] hover / active / selected / focus-visible / disabled / expanded 可区分；键盘可达；Esc 与焦点还原正常。
@@ -494,7 +502,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 - 演示风景照片来自 Wikimedia Commons：`lake-helen.jpg`（Frank Schulenburg，CC BY-SA 4.0）、`yosemite-sunset.jpg`（Rennett Stowe，CC BY 2.0）、`moke-lake-milky-way.jpg`（Paul Stewart，CC0）；作者、来源与许可详见 `THIRD-PARTY-NOTICES.md`。
 - 设计与实现均为 KeyLife UI 独立完成，不依赖、不隶属任何外部设计体系。
 - 本项目以 **Apache License 2.0** 发布（[LICENSE](./LICENSE)，Copyright 2026 yinuoya）；项目介绍见 [RANDME.md](./RANDME.md)。第三方图标与照片仍遵循各自许可。
-- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.2.0`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
+- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.2.1`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
 
 ---
 

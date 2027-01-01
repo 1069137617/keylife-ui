@@ -1,12 +1,17 @@
 import type { Component } from 'vue'
 import type { IconName } from '@/components/base'
+import AlertDemo from '@/playground/demos/AlertDemo.vue'
 import AppFrameDemo from '@/playground/demos/AppFrameDemo.vue'
+import AvatarDemo from '@/playground/demos/AvatarDemo.vue'
+import BadgeDemo from '@/playground/demos/BadgeDemo.vue'
 import BarChartDemo from '@/playground/demos/BarChartDemo.vue'
 import ButtonDemo from '@/playground/demos/ButtonDemo.vue'
 import CardDemo from '@/playground/demos/CardDemo.vue'
 import CheckboxDemo from '@/playground/demos/CheckboxDemo.vue'
 import CodeBlockDemo from '@/playground/demos/CodeBlockDemo.vue'
+import DividerDemo from '@/playground/demos/DividerDemo.vue'
 import DonutChartDemo from '@/playground/demos/DonutChartDemo.vue'
+import EmptyDemo from '@/playground/demos/EmptyDemo.vue'
 import IconDemo from '@/playground/demos/IconDemo.vue'
 import ImagePreviewDemo from '@/playground/demos/ImagePreviewDemo.vue'
 import InputDemo from '@/playground/demos/InputDemo.vue'
@@ -15,13 +20,16 @@ import MenuDemo from '@/playground/demos/MenuDemo.vue'
 import ModalDemo from '@/playground/demos/ModalDemo.vue'
 import OtpDemo from '@/playground/demos/OtpDemo.vue'
 import PreloadDemo from '@/playground/demos/PreloadDemo.vue'
+import ProgressDemo from '@/playground/demos/ProgressDemo.vue'
 import QrCodeDemo from '@/playground/demos/QrCodeDemo.vue'
 import SegmentDemo from '@/playground/demos/SegmentDemo.vue'
+import SelectDemo from '@/playground/demos/SelectDemo.vue'
 import SidebarDemo from '@/playground/demos/SidebarDemo.vue'
 import SidebarItemDemo from '@/playground/demos/SidebarItemDemo.vue'
 import SparklineDemo from '@/playground/demos/SparklineDemo.vue'
 import StateDotDemo from '@/playground/demos/StateDotDemo.vue'
 import SwitchDemo from '@/playground/demos/SwitchDemo.vue'
+import TabsDemo from '@/playground/demos/TabsDemo.vue'
 import TagDemo from '@/playground/demos/TagDemo.vue'
 import ToastDemo from '@/playground/demos/ToastDemo.vue'
 import TooltipDemo from '@/playground/demos/TooltipDemo.vue'
@@ -852,6 +860,284 @@ const open = ref(false)
       '打开时锁定页面滚动，关闭后还原焦点与滚动位置；加载失败时显示重试按钮。',
       '查看器始终保持深色遮罩与白色控件，不随明暗主题反转。',
       '演示图片均为真实摄影作品并附署名；照片类素材不得用自绘插画替代，许可见 THIRD-PARTY-NOTICES.md。',
+    ],
+  },
+  {
+    id: 'divider',
+    name: 'Divider 分割线',
+    title: 'Divider',
+    subtitle: '分割线',
+    group: 'base',
+    icon: 'minus',
+    description: '水平或垂直的分隔线，水平方向可带一段文案；线条统一 0.5px 发丝线。',
+    demo: DividerDemo,
+    usage: `<script setup lang="ts">
+import { KDivider } from '@/components/base'
+</script>
+
+<template>
+  <KDivider />
+  <KDivider>或</KDivider>
+  <KDivider align="start">左对齐文案</KDivider>
+  <KDivider orientation="vertical" />
+</template>`,
+    props: [
+      { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: '方向' },
+      { name: 'align', type: "'start' | 'center' | 'end'", default: "'center'", description: '文案位置，仅水平方向且带文案时生效' },
+    ],
+    slots: [{ name: 'default', description: '水平方向可选的文案内容' }],
+    notes: [
+      '水平分割线铺满容器，垂直分割线自适应父容器高度。',
+      '文案只出现在水平方向，可左对齐、居中或右对齐。',
+      '线条使用发丝线，明暗主题自动跟随，不写死颜色。',
+    ],
+  },
+  {
+    id: 'alert',
+    name: 'Alert 提示条',
+    title: 'Alert',
+    subtitle: '提示条',
+    group: 'base',
+    icon: 'info',
+    description: '内联提示条，用于在当前页面说明状态；四档色调，可带关闭按钮。',
+    demo: AlertDemo,
+    usage: `<script setup lang="ts">
+import { KAlert } from '@/components/base'
+</script>
+
+<template>
+  <KAlert tone="info" title="提示">这是一条内联提示。</KAlert>
+  <KAlert tone="success" title="保存成功">修改已经同步。</KAlert>
+  <KAlert tone="warn" title="配额不足" closable>剩余 10%，请及时续费。</KAlert>
+  <KAlert tone="danger" title="连接失败">请检查网络后重试。</KAlert>
+</template>`,
+    props: [
+      { name: 'tone', type: "'info' | 'success' | 'warn' | 'danger'", default: "'info'", description: '色调' },
+      { name: 'title', type: 'string', default: "''", description: '标题文字' },
+      { name: 'closable', type: 'boolean', default: 'false', description: '显示右上角关闭按钮' },
+      { name: 'showIcon', type: 'boolean', default: 'true', description: '是否显示左侧图标' },
+      { name: 'icon', type: 'IconName', description: '自定义图标，缺省按 tone 取' },
+    ],
+    events: [{ name: 'close', description: '点击关闭按钮时触发' }],
+    slots: [{ name: 'default', description: '提示正文' }],
+    notes: [
+      '左侧图标、标题与正文；四档色调只改变底色与图标色。',
+      '可关闭时右上角出现关闭按钮，点击只触发 close 事件。',
+      '危险档带 alert 语义，出现时读屏会立刻播报。',
+    ],
+  },
+  {
+    id: 'avatar',
+    name: 'Avatar 头像',
+    title: 'Avatar',
+    subtitle: '头像',
+    group: 'base',
+    icon: 'user',
+    description: '用户或对象的头像，支持图片与文字缩写，图片加载失败时自动回退。',
+    demo: AvatarDemo,
+    usage: `<script setup lang="ts">
+import { KAvatar } from '@/components/base'
+</script>
+
+<template>
+  <KAvatar src="/gallery/lake-helen.jpg" alt="海伦湖" :size="40" />
+  <KAvatar name="Ada Lovelace" />
+  <KAvatar name="听雨" :size="24" />
+</template>`,
+    props: [
+      { name: 'src', type: 'string', default: "''", description: '图片地址' },
+      { name: 'alt', type: 'string', default: "''", description: '图片替代文本，同时作为无障碍名称' },
+      { name: 'name', type: 'string', default: "''", description: '名称：无图片时取缩写，两个英文单词取首字母' },
+      { name: 'size', type: 'number', default: '32', description: '直径（像素）' },
+    ],
+    notes: [
+      '有图片显示图片，没有图片或加载失败时回退为姓名缩写。',
+      '地址失效会自动切到回退状态；更换地址后会重新尝试加载图片。',
+      '正圆不随圆角设置变形；连名称也没有时显示默认人物图标。',
+    ],
+  },
+  {
+    id: 'badge',
+    name: 'Badge 徽标',
+    title: 'Badge',
+    subtitle: '徽标',
+    group: 'base',
+    icon: 'badge',
+    description: '贴在图标或头像右上角的数字徽标与红点。',
+    demo: BadgeDemo,
+    usage: `<script setup lang="ts">
+import { KBadge, KIcon } from '@/components/base'
+</script>
+
+<template>
+  <KBadge :value="3"><KIcon name="bell" :size="20" /></KBadge>
+  <KBadge :value="128" :max="99"><KIcon name="bell" :size="20" /></KBadge>
+  <KBadge dot><KIcon name="bell" :size="20" /></KBadge>
+  <KBadge tone="accent" value="新"><KIcon name="bell" :size="20" /></KBadge>
+</template>`,
+    props: [
+      { name: 'value', type: 'number | string', default: "''", description: '徽标内容；数字超出 max 时显示 max+' },
+      { name: 'max', type: 'number', default: '99', description: '数字上限' },
+      { name: 'dot', type: 'boolean', default: 'false', description: '红点模式，只显示圆点' },
+      { name: 'hidden', type: 'boolean', default: 'false', description: '隐藏徽标' },
+      { name: 'tone', type: "'danger' | 'accent'", default: "'danger'", description: '色调' },
+    ],
+    slots: [{ name: 'default', description: '被徽标贴角的图标、头像等目标' }],
+    notes: [
+      '贴在目标右上角，不占用布局空间。',
+      '数字超过上限时显示上限加号，例如 99+。',
+      '红点模式只显示圆点不显示文字，读屏不朗读；文字徽标按普通文本朗读。',
+      '数量为 0 需要隐藏时，由使用方通过 hidden 控制。',
+    ],
+  },
+  {
+    id: 'empty',
+    name: 'Empty 空状态',
+    title: 'Empty',
+    subtitle: '空状态',
+    group: 'base',
+    icon: 'inbox',
+    description: '空状态：图标、标题、说明与操作区，告诉用户现在没有什么、可以做什么。',
+    demo: EmptyDemo,
+    usage: `<script setup lang="ts">
+import { KButton, KEmpty } from '@/components/base'
+</script>
+
+<template>
+  <KEmpty title="还没有任务" description="创建第一个任务，开始跟踪进度。">
+    <KButton variant="primary" size="sm">新建任务</KButton>
+  </KEmpty>
+</template>`,
+    props: [
+      { name: 'title', type: 'string', default: "'暂无内容'", description: '标题' },
+      { name: 'description', type: 'string', default: "''", description: '补充说明' },
+      { name: 'icon', type: 'IconName', default: "'inbox'", description: '图标' },
+    ],
+    slots: [
+      { name: 'default', description: '操作区，通常放一个或两个按钮' },
+      { name: 'icon', description: '替换默认图标' },
+    ],
+    notes: [
+      '图标、标题、说明与操作区垂直居中排布。',
+      '空状态只说现在没有什么、可以做什么，不解释原因。',
+      'icon 插槽可替换默认图标，默认插槽放操作按钮。',
+    ],
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs 标签页',
+    title: 'Tabs',
+    subtitle: '标签页',
+    group: 'base',
+    icon: 'panel-top',
+    description: '标签页：在同一区域内切换多个视图，选中指示条随标签位置平滑移动。',
+    demo: TabsDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KTabs } from '@/components/base'
+import type { KTabItem } from '@/components/base'
+
+const active = ref('overview')
+const tabs: KTabItem[] = [
+  { label: '概览', value: 'overview' },
+  { label: '成员', value: 'members' },
+  { label: '设置', value: 'settings' },
+]
+</script>
+
+<template>
+  <KTabs v-model="active" :tabs="tabs" aria-label="项目分区" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '当前标签值，支持 v-model' },
+      { name: 'tabs', type: 'KTabItem[]', description: '标签数据：label / value / icon? / disabled?' },
+      { name: 'size', type: "'md' | 'sm'", default: "'md'", description: '高度 36px / 30px' },
+      { name: 'ariaLabel', type: 'string', default: "'标签页'", description: '标签栏的无障碍名称' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '切换标签时触发' }],
+    notes: [
+      '选中指示条随标签位置平滑移动，没有选中项时隐藏。',
+      '键盘支持左右切换、Home / End 跳到首尾，禁用标签会被跳过。',
+      '组件只负责标签栏，内容面板由使用方按当前值渲染。',
+      '标签较多时可横向滚动，不撑破容器。',
+    ],
+  },
+  {
+    id: 'select',
+    name: 'Select 选择器',
+    title: 'Select',
+    subtitle: '选择器',
+    group: 'base',
+    icon: 'chevrons-up-down',
+    description: '单选下拉选择器：选项弹层、清空、禁用、错误与提示文案。',
+    demo: SelectDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KSelect } from '@/components/base'
+
+const region = ref('east-1')
+const options = [
+  { label: '华东一区', value: 'east-1' },
+  { label: '华北一区', value: 'north-1' },
+]
+</script>
+
+<template>
+  <KSelect v-model="region" :options="options" label="部署区域" clearable />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '选中项的 value，支持 v-model' },
+      { name: 'options', type: 'KSelectOption[]', description: '选项数据：label / value / disabled?' },
+      { name: 'label', type: 'string', default: "''", description: '常驻字段标签' },
+      { name: 'placeholder', type: 'string', default: "'请选择'", description: '未选择时的占位提示' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用，不响应点击' },
+      { name: 'clearable', type: 'boolean', default: 'false', description: '已选择时显示清空按钮' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '校验失败样式' },
+      { name: 'error', type: 'string', default: "''", description: '错误文案' },
+      { name: 'hint', type: 'string', default: "''", description: '提示文案，error 存在时不显示' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '选择或清空时触发' }],
+    notes: [
+      '弹层与菜单共用一套浮层：点外部或按 Esc 收起，禁用项不可选。',
+      '弹层宽度跟随触发区，长选项不会被挤压。',
+      '清空按钮只在已选择且开启可清空时出现。',
+      '选中或清空后焦点回到触发按钮，键盘可以继续操作。',
+    ],
+  },
+  {
+    id: 'progress',
+    name: 'Progress 进度条',
+    title: 'Progress',
+    subtitle: '进度条',
+    group: 'base',
+    icon: 'gauge',
+    description: '进度展示：横条或圆环，支持确定进度与不确定进度两种状态。',
+    demo: ProgressDemo,
+    usage: `<script setup lang="ts">
+import { KProgress } from '@/components/base'
+</script>
+
+<template>
+  <KProgress :value="64" label="正在上传" show-value />
+  <KProgress variant="ring" :value="64" :size="72" label="圆环进度" show-value />
+  <KProgress indeterminate label="正在同步" />
+</template>`,
+    props: [
+      { name: 'value', type: 'number', default: '0', description: '当前进度值（0–max）' },
+      { name: 'max', type: 'number', default: '100', description: '进度上限' },
+      { name: 'variant', type: "'bar' | 'ring'", default: "'bar'", description: '形态：横条 / 圆环' },
+      { name: 'tone', type: "'accent' | 'ok' | 'warn' | 'danger'", default: "'accent'", description: '色调' },
+      { name: 'label', type: 'string', default: "''", description: '可见文案，同时作为无障碍名称' },
+      { name: 'showValue', type: 'boolean', default: 'false', description: '是否显示百分比数字' },
+      { name: 'indeterminate', type: 'boolean', default: 'false', description: '不确定进度：忽略 value' },
+      { name: 'size', type: 'number', default: '64', description: '圆环直径（px）' },
+      { name: 'thickness', type: 'number', default: '6', description: '圆环线宽 / 横条高度（px）' },
+    ],
+    notes: [
+      '横条与圆环两种形态；数值超出范围会自动夹到 0–100%。',
+      '色调取语义状态色；不确定进度时隐藏数值并改为循环动画。',
+      '圆环的百分比显示在中心，横条的百分比显示在右上方。',
+      'label 同时作为无障碍名称；减弱动效时关闭过渡与动画。',
     ],
   },
   {

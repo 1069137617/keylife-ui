@@ -43,7 +43,7 @@ try {
   check('页面标题', (await page.title()).includes('KeyLife UI'))
   check('默认浅色主题', (await page.getAttribute('html', 'data-kl-theme')) === 'light')
   check('宣传页首页渲染', (await title()) === '首页' && (await page.locator('.landing').count()) === 1)
-  check('组件目录包含 25 个入口', (await page.locator('.category__link').count()) === 25)
+  check('组件目录包含 33 个入口', (await page.locator('.category__link').count()) === 33)
   const iconLinks = await page.evaluate(() =>
     Array.from(
       document.querySelectorAll('head link[rel="icon"], head link[rel="apple-touch-icon"]'),
@@ -358,6 +358,95 @@ try {
   await page.waitForTimeout(150)
   check('提示卡可重新显示', (await page.locator('.doc__demo .k-card__close').count()) === 1)
   await page.screenshot({ path: `${OUT}/verify-doc-card.png` })
+
+  // 5.0.2 分割线、提示条、头像、徽标、空状态
+  await page.goto(`${BASE}/?page=divider&theme=light`, { waitUntil: 'networkidle' })
+  check('Divider 独立页面', (await title()) === 'Divider 分割线')
+  check('分割线渲染水平与垂直两种方向', (await page.locator('.doc__demo .k-divider').count()) >= 6)
+
+  await page.goto(`${BASE}/?page=alert&theme=light`, { waitUntil: 'networkidle' })
+  check('Alert 独立页面', (await title()) === 'Alert 提示条')
+  check('提示条渲染四档色调', (await page.locator('.doc__demo .k-alert').count()) >= 5)
+  await page.locator('.doc__demo .k-alert__close').click()
+  await page.waitForTimeout(120)
+  check(
+    '提示条关闭触发 close 事件',
+    (await page.locator('.doc__demo .k-alert__close').count()) === 0 &&
+      (await page.locator('.doc__demo').innerText()).includes('提示已关闭'),
+  )
+
+  await page.goto(`${BASE}/?page=avatar&theme=light`, { waitUntil: 'networkidle' })
+  check('Avatar 独立页面', (await title()) === 'Avatar 头像')
+  check('头像渲染姓名缩写', (await page.locator('.doc__demo').innerText()).includes('AL'))
+  await page.waitForTimeout(250)
+  check(
+    '头像图片加载失败时回退为文字',
+    (await page.locator('.doc__demo .k-avatar__initials').filter({ hasText: '回退' }).count()) === 1,
+  )
+
+  await page.goto(`${BASE}/?page=badge&theme=light`, { waitUntil: 'networkidle' })
+  check('Badge 独立页面', (await title()) === 'Badge 徽标')
+  check(
+    '徽标超出上限显示 99+',
+    (await page.locator('.doc__demo .k-badge').allInnerTexts()).some((text) => text.trim() === '99+'),
+  )
+  check('红点徽标不带文字', (await page.locator('.doc__demo .k-badge.is-dot').count()) === 1)
+
+  await page.goto(`${BASE}/?page=empty&theme=light`, { waitUntil: 'networkidle' })
+  check('Empty 独立页面', (await title()) === 'Empty 空状态')
+  check('空状态渲染标题与说明', (await page.locator('.doc__demo').innerText()).includes('还没有任务'))
+  await page.locator('.doc__demo').getByRole('button', { name: '新建任务' }).click()
+  await page.waitForTimeout(120)
+  check('空状态操作按钮可点击', (await page.locator('.doc__demo').innerText()).includes('已点击新建任务 1 次'))
+
+  // 5.0.3 标签页、选择器、进度
+  await page.goto(`${BASE}/?page=tabs&theme=light`, { waitUntil: 'networkidle' })
+  check('Tabs 独立页面', (await title()) === 'Tabs 标签页')
+  check(
+    '标签页渲染 4 个标签',
+    (await page.locator('.doc__demo .k-tabs').first().locator('.k-tabs__item').count()) === 4,
+  )
+  await page.locator('.doc__demo .k-tabs__item').filter({ hasText: '成员' }).click()
+  await page.waitForTimeout(120)
+  check('点击标签切换当前值', (await page.locator('.tabs-demo__panel').innerText()).includes('成员'))
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(120)
+  check('方向键切换到下一个可用标签', (await page.locator('.tabs-demo__panel').innerText()).includes('设置'))
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(120)
+  check('方向键跳过禁用标签', (await page.locator('.tabs-demo__panel').innerText()).includes('概览'))
+
+  await page.goto(`${BASE}/?page=select&theme=light`, { waitUntil: 'networkidle' })
+  check('Select 独立页面', (await title()) === 'Select 选择器')
+  await page.locator('.doc__demo .k-select__trigger').first().click()
+  await page.locator('.k-menu').waitFor({ state: 'visible' })
+  check('选择器展开选项弹层', (await page.locator('.k-menu .k-menu-item').count()) >= 4)
+  await page.locator('.k-menu .k-menu-item').filter({ hasText: '华北一区' }).click()
+  await page.waitForTimeout(150)
+  check('选中选项后更新当前值', (await page.locator('.doc__demo').innerText()).includes('当前选择：north-1'))
+  await page.locator('.doc__demo .k-select__clear').first().click()
+  await page.waitForTimeout(120)
+  check('清空按钮清空当前值', (await page.locator('.doc__demo').innerText()).includes('当前选择：（未选择）'))
+  await page.locator('.doc__demo .k-select__trigger').first().click()
+  await page.locator('.k-menu').waitFor({ state: 'visible' })
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(150)
+  check(
+    'Esc 收起选择器并还原焦点',
+    (await page.locator('.k-menu').count()) === 0 &&
+      (await page.evaluate(() => document.activeElement?.classList.contains('k-select__trigger'))),
+  )
+
+  await page.goto(`${BASE}/?page=progress&theme=light`, { waitUntil: 'networkidle' })
+  check('Progress 独立页面', (await title()) === 'Progress 进度条')
+  check('进度条显示百分比文本', (await page.locator('.doc__demo').innerText()).includes('64%'))
+  await page.locator('.doc__demo').getByRole('button', { name: '进度 +17%' }).click()
+  await page.waitForTimeout(120)
+  check(
+    '进度值变化后同步到文案与无障碍属性',
+    (await page.locator('.doc__demo').innerText()).includes('81%') &&
+      (await page.locator('.doc__demo .k-progress').first().getAttribute('aria-valuenow')) === '81',
+  )
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })

@@ -1,4 +1,21 @@
+import type { IconName } from './icons'
+
 export interface KSegmentOption {
+  label: string
+  value: string
+  disabled?: boolean
+}
+
+/** 标签页中的单个标签 */
+export interface KTabItem {
+  label: string
+  value: string
+  icon?: IconName
+  disabled?: boolean
+}
+
+/** 下拉选择中的单个选项 */
+export interface KSelectOption {
   label: string
   value: string
   disabled?: boolean
