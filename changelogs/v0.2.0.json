@@ -1,0 +1,6 @@
+{
+	"version": "0.2.0",
+	"date": "2027-01-01",
+	"en": "## New Features\n\n- Add the `KCard` card component: cover, header, body and footer slots; `sm | md | lg` sizes; `bordered`, `hoverable`, `embedded`, `segmented` and `closable` states.\n- Add a documentation site for the library: overview, quick start, design tokens, and one page per component with a live demo, usage snippet, API tables and design notes.\n- Add `scripts/verify.mjs` interaction checks for the documentation site and key component behavior (151 checks).\n\n## Improvements\n\n- Add the `dev` script and `vite.config.ts` to run the documentation site locally.\n- Add `AGENTS.md` with the project development guide, including interface copy rules and plain-language communication rules for AI assistants.",
+	"zh-CN": "## 新功能\n\n- 新增 `KCard` 卡片组件：支持封面、标题区、正文与底部操作区插槽，`sm | md | lg` 三档尺寸，以及描边、悬停、嵌套、分段、可关闭等状态。\n- 新增组件文档站：宣传首页、快速开始、设计令牌，以及每个组件的独立文档页（实时预览、使用方法、API 表格与设计要点）。\n- 新增 `scripts/verify.mjs` 交互验收脚本，覆盖文档站与关键组件交互，当前 151 项检查。\n\n## 改进\n\n- 新增 `dev` 脚本与 `vite.config.ts`，本地一键启动文档站。\n- 新增 `AGENTS.md` 项目开发指南，包含界面文案规范与 AI 助手说人话规范。"
+}

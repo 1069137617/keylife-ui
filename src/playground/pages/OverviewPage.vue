@@ -71,7 +71,7 @@ const stats = [
   <div class="landing">
     <section class="hero">
       <div class="hero__main">
-        <KTag tone="accent">KeyLife UI · v0.1 · Vue 3 组件库</KTag>
+        <KTag tone="accent">KeyLife UI · v0.2 · Vue 3 组件库</KTag>
         <h2 class="hero__title">克制而清晰的界面语言</h2>
         <p class="hero__lead">
           一套面向内容、工具与数据可视化的 Vue 3 组件集：清爽的表面层级、克制的强调色、

@@ -110,9 +110,16 @@ scripts/generate-icons.mjs  # 同步 @lucide/vue 全量图标目录
 ## 发布
 
 - **GitHub**：<https://github.com/1069137617/keylife-ui>（完整项目源码：组件库 + 预览宣传站；LOGO 源文件 `public/logo.svg` 不入库）
-- **npm**：<https://www.npmjs.com/package/keylife-ui>（keylife-ui@0.1.0）
+- **npm**：<https://www.npmjs.com/package/keylife-ui>（keylife-ui@0.2.0）
 - 组件库构建：`npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`，产物 `dist/index.js` / `dist/style.css` / 类型声明）；`prepublishOnly` 会在发布前自动构建。
 - 发布仓库由 D:\code\keylife-ui 维护（完整项目源码；`public/logo.svg` 源文件与 `dist/`、`node_modules/`、`.preview/` 等构建与依赖目录已在 `.gitignore` 忽略；LOGO 只提交转换后的 `public/logo-128.png` 与 `public/favicon.ico`）。
+
+## 更新日志
+
+按版本记录在 [`changelogs/`](./changelogs/) 目录，每个版本一个 JSON 文件（字段为 `version` / `date` / `en` / `zh-CN`）。
+
+- [`v0.2.0`](./changelogs/v0.2.0.json)：新增 `KCard` 卡片组件、组件文档站、交互验收脚本
+- [`v0.1.0`](./changelogs/v0.1.0.json)：首版 25 个 Vue 3 组件与设计令牌
 
 ## 许可
 

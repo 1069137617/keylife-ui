@@ -1,0 +1,6 @@
+{
+	"version": "0.1.0",
+	"date": "2026-12-30",
+	"en": "## New Features\n\n- 25 Vue 3 components: 18 base (Button, Input, OtpInput, QrCode, Switch, Checkbox, Tag, Segment, Menu, MenuItem, Modal, Tooltip, Toast, Icon, StateDot, CodeBlock, Preload, ImagePreview), 3 layout (AppFrame, Sidebar, SidebarItem) and 4 charts (LineChart, BarChart, DonutChart, Sparkline).\n- Design tokens `--kl-*`: light / dark / system themes, adjustable text size (10–22px) and corner radius (100% / 50% / 0%).\n- Zero third-party UI dependencies: native QR encoder, syntax highlighting and image viewer; charts drawn in SVG.\n- 2229 icon entries through `@lucide/vue`, including project semantic aliases.\n- Accessibility: visible focus ring, Esc to close overlays, focus restoration.",
+	"zh-CN": "## 新功能\n\n- 25 个 Vue 3 组件：基础 18（Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、MenuItem、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview）、布局 3（AppFrame、Sidebar、SidebarItem）、图表 4（LineChart、BarChart、DonutChart、Sparkline）。\n- 设计令牌 `--kl-*`：浅色 / 深色 / 跟随系统主题，正文字号 10–22px 与圆角 100% / 50% / 0% 可调。\n- 零第三方 UI 依赖：二维码编码、语法高亮与图片查看器均为原生实现，图表用 SVG 自绘。\n- 通过 `@lucide/vue` 引入 2229 个图标条目，并带项目语义别名。\n- 可访问性：焦点环常驻，浮层支持 Esc 关闭与焦点还原。"
+}

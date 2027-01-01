@@ -39,7 +39,7 @@ function go(id: string) {
           </h2>
           <p class="doc__desc">{{ doc.description }}</p>
         </div>
-        <KTag tone="accent">v0.1</KTag>
+        <KTag tone="accent">v0.2</KTag>
       </div>
     </header>
 

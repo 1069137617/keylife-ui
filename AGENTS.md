@@ -494,7 +494,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 - 演示风景照片来自 Wikimedia Commons：`lake-helen.jpg`（Frank Schulenburg，CC BY-SA 4.0）、`yosemite-sunset.jpg`（Rennett Stowe，CC BY 2.0）、`moke-lake-milky-way.jpg`（Paul Stewart，CC0）；作者、来源与许可详见 `THIRD-PARTY-NOTICES.md`。
 - 设计与实现均为 KeyLife UI 独立完成，不依赖、不隶属任何外部设计体系。
 - 本项目以 **Apache License 2.0** 发布（[LICENSE](./LICENSE)，Copyright 2026 yinuoya）；项目介绍见 [RANDME.md](./RANDME.md)。第三方图标与照片仍遵循各自许可。
-- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.1.0`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
+- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.2.0`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
 
 ---
 

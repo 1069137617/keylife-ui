@@ -71,7 +71,7 @@ export function summarize(points: ChartPoint[], days = 7): number {
     filename: 'keylife.json',
     code: `{
   "name": "KeyLife UI",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "theme": { "default": "light", "accent": "#4176e6" },
   "features": ["components", "charts", "qrcode"]
 }`,
