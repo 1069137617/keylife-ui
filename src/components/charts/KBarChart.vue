@@ -155,7 +155,7 @@ const ariaLabel = computed(() => {
       </g>
     </svg>
 
-    <p v-else class="k-chart-empty">暂无数据</p>
+    <p v-else class="k-chart-empty" role="status">还没有数据</p>
 
     <div
       v-if="hoverBar"

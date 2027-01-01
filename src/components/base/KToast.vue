@@ -63,7 +63,7 @@ const { toasts, dismiss } = useToast()
 
 .k-toast__action {
   flex: none;
-  color: var(--kl-blue-400);
+  color: var(--kl-toast-action);
   font: var(--kl-type-14-strong);
   cursor: pointer;
 }

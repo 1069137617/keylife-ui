@@ -100,7 +100,7 @@ function percentText(value: number) {
           @pointerleave="hoverIndex = null"
         />
       </svg>
-      <div v-else class="k-donut-chart__empty">暂无数据</div>
+      <div v-else class="k-donut-chart__empty" role="status">还没有数据</div>
 
       <div class="k-donut-chart__center" aria-hidden="true">
         <strong class="k-donut-chart__total">{{ format(total) }}</strong>

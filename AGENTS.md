@@ -23,7 +23,7 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
      npm.cmd run build          # vue-tsc --noEmit && vite build
 
 □ 2. 交互验收
-     npm.cmd run dev 运行中 → npm.cmd run verify → 190/190 全绿
+     npm.cmd run dev 运行中 → npm.cmd run verify → 192/192 全绿
 
 □ 3. 计数与文档同步
      组件数 / 文档条数 / verify 条数
@@ -151,12 +151,12 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 
 **[必须]** 读者是正在做事的人，不是评审者。每句话先问：对面看了这句话能做什么？答不出就删。
 
-**[必须]** 具体到事、具体到文件。说「改了 `KCard` 的悬停规则，`verify` 189/189 通过」，而不是「已完成相关修改」。
+**[必须]** 具体到事、具体到文件。说「改了 `KCard` 的悬停规则，`verify` 192/192 通过」，而不是「已完成相关修改」。
 
 ```
 ✗ 相关改动已按规范完成，请查收。
 ✗ 本次优化了卡片组件的实现，提升了整体体验。
-✓ 新增 KCard（卡片）组件：`src/components/base/KCard.vue`，并补了文档页演示卡与 6 项 verify 检查，189/189 通过。
+✓ 新增 KCard（卡片）组件：`src/components/base/KCard.vue`，并补了文档页演示卡与 6 项 verify 检查，192/192 通过。
 ```
 
 **[必须]** 不确定就说不确定，并说清缺什么。不要装懂，不要用猜测填空。
@@ -314,7 +314,7 @@ KCard 提供封面、标题区、正文、底部操作区与描边 / 悬停 / �
 
 **[必须]** 提交前跑 `npm.cmd run build` 与 `npm.cmd run verify`，全部通过。
 
-- `npm.cmd run verify` 当前为 **190 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
+- `npm.cmd run verify` 当前为 **192 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
 - 验收脚本 `scripts/verify.mjs` 使用本机 Edge（可用 `KL_EDGE_PATH` 覆盖，`KL_BASE_URL` 覆盖地址），视口 1440×1000。
 
 **[必须]** 修复缺陷时补一个能复现原缺陷的检查（`scripts/verify.mjs` 的一条 `check`）。不补的话，这个缺陷迟早回来。
@@ -467,7 +467,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
   - `KTabs`：`tabs: KTabItem[]`、`size`（`md | sm`）、`ariaLabel`、`v-model`；指示条由 `ResizeObserver` 测量选中项 `offsetLeft / offsetWidth` 写入 `translateX` 与 `width`（做法同 KSegment）；键盘 ← → Home End 跳过禁用项；`tabbableValue` 在没有有效选中时把首个可用标签放回 Tab 顺序；标签栏可横向滚动并隐藏滚动条。
   - `KSelect`：`options: KSelectOption[]`、`label`、`placeholder`（默认 `'请选择'`）、`disabled`、`clearable`、`invalid`、`error`、`hint`、`id`、`v-model`；弹层复用 `KMenu` + `KMenuItem`（`placement="bottom-start"`，宽度取触发区实测宽度）；触发按钮 `aria-haspopup="menu"` + `aria-expanded`；Esc 由 KMenu 还原焦点，选中 / 清空后手动 `nextTick` 把焦点送回触发按钮；暴露 `focus()`。
   - `KProgress`：`value`（0）、`max`（100）、`variant`（`bar | ring`）、`tone`（`accent | ok | warn | danger`）、`label`、`showValue`、`indeterminate`、`size`（圆环直径 64）、`thickness`（6）；根元素 `role="progressbar"` + `aria-valuemin/max/now`；横条填充宽度用百分比，圆环用 `stroke-dasharray/offset`；`indeterminate` 时无 `aria-valuenow`，横条往返、圆环旋转；reduced-motion 下关闭。
-  - `KRichText`：`v-model` 为 HTML 字符串，`preview` 支持 `v-model:preview`；props `label / placeholder / hint / error / invalid / disabled / readonly / minHeight / toolbar / id`；事件 `update:modelValue`、`update:preview`、`focus`、`blur`；暴露 `focus / blur / clear / getHTML / getText / togglePreview`。编辑区 `.k-richtext__area`（contenteditable，挂 `.kl-markdown`），工具栏 `.k-richtext__toolbar` 内按钮 `.k-richtext__btn`（`is-active` + `aria-pressed` 回显）；段落样式用 `KMenu`，链接用 `KModal` + `KInput`；预览用 `.k-richtext__preview`（`v-html`）；粘贴拦成纯文本 `insertText`；空内容用 `.k-richtext__placeholder` 叠加层；选区先存 `savedRange`，执行命令前用 `restoreSelection` 还回编辑区。工具栏按钮全部 `@mousedown.prevent`，不抢焦点。lucide 没有 bold 图标，加粗按钮用字母 B。
+  - `KRichText`：`v-model` 为 HTML 字符串，`preview` 支持 `v-model:preview`；props `label / placeholder / hint / error / invalid / disabled / readonly / minHeight / toolbar / id`；事件 `update:modelValue`、`update:preview`、`focus`、`blur`；暴露 `focus / blur / clear / getHTML / getText / togglePreview`。编辑区 `.k-richtext__area`（contenteditable，挂 `.kl-markdown`），工具栏 `.k-richtext__toolbar` 内按钮 `.k-richtext__btn`（`is-active` + `aria-pressed` 回显）；段落样式用 `KMenu`，链接用 `KModal` + `KInput`；预览用 `.k-richtext__preview`（`v-html`）；粘贴与拖入都拦成纯文本 `insertText`；空内容用 `.k-richtext__placeholder` 叠加层；选区先存 `savedRange`，执行命令前用 `restoreSelection` 还回编辑区。工具栏按钮全部 `@mousedown.prevent`，不抢焦点。lucide 没有 bold 图标，加粗按钮用字母 B。
   - 图表：`KLineChart`（`data: ChartPoint[]`、`height`、`tone`、`showArea`、`showDots`、`label`、`valueFormatter`）、`KBarChart`、`KDonutChart`（`size`、`thickness`、`centerLabel`）、`KSparkline`（`data: number[]`、`height`、`tone`、`filled`、`label`）；色调 `ChartTone = 'accent' | 'ok' | 'warn' | 'danger' | 'done' | 'neutral'`。
 - 类型不要从 `<script setup>` 里 `export interface`；公共类型放到同目录 `types.ts` 或 `chart.ts`，再从 `index.ts` 导出（见 `KSegmentOption`、`SidebarGroup`）。
 
@@ -493,7 +493,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 ## 十三、验收清单（提交前）
 
 - [ ] `npm.cmd run build` 通过（`vue-tsc` 无错误、Vite 构建成功）。
-- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 190 项）。
+- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 192 项）。
 - [ ] 浅色与深色主题下都检查过新界面（可加 `?theme=dark` 或点顶栏调色盘按钮切换）。
 - [ ] 无硬编码颜色、无组件内主题选择器、无 `!important`、无 1px 中性边框。
 - [ ] hover / active / selected / focus-visible / disabled / expanded 可区分；键盘可达；Esc 与焦点还原正常。

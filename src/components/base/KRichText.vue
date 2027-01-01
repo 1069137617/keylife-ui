@@ -102,7 +102,8 @@ const blockLabel = computed(() => BLOCK_LABELS[state.block])
 let savedRange: Range | null = null
 
 function isDomEmpty(el: HTMLElement) {
-  return el.textContent?.trim() === '' && !el.querySelector('img, table, hr')
+  /* 折叠选区插行内代码会留下 U+200B，trim() 去不掉，不剥掉的话空编辑器会被当成有内容 */
+  return (el.textContent ?? '').replace(/\u200b/g, '').trim() === '' && !el.querySelector('img, table, hr')
 }
 
 function domHtml() {
@@ -187,6 +188,24 @@ function onPaste(event: ClipboardEvent) {
   if (!canEdit.value) return
   event.preventDefault()
   const text = event.clipboardData?.getData('text/plain') ?? ''
+  document.execCommand('insertText', false, text)
+  syncFromDom()
+  refreshState()
+}
+
+/** 拖入同样只取纯文本；光标尽量落在松手的位置，落不进去就按当前选区插入 */
+function onDrop(event: DragEvent) {
+  if (!canEdit.value) return
+  const text = event.dataTransfer?.getData('text/plain') ?? ''
+  const el = area.value
+  if (!text || !el) return
+  el.focus()
+  const sel = window.getSelection()
+  const caret = document.caretRangeFromPoint?.(event.clientX, event.clientY)
+  if (caret && sel && el.contains(caret.startContainer)) {
+    sel.removeAllRanges()
+    sel.addRange(caret)
+  }
   document.execCommand('insertText', false, text)
   syncFromDom()
   refreshState()
@@ -296,6 +315,7 @@ function blur() {
 function clear() {
   model.value = ''
   if (area.value) area.value.innerHTML = ''
+  savedRange = null
   isEmpty.value = true
 }
 
@@ -340,7 +360,7 @@ onBeforeUnmount(() => {
       class="k-richtext__frame"
       :class="{ 'is-invalid': invalid || Boolean(error), 'is-disabled': disabled }"
     >
-      <div v-if="toolbar" class="k-richtext__toolbar" role="toolbar" aria-label="文字格式">
+      <div v-if="toolbar" class="k-richtext__toolbar" role="group" aria-label="文字格式">
         <button type="button" class="k-richtext__btn" :disabled="!canEdit" aria-label="撤销" @mousedown.prevent @click="exec('undo')">
           <KIcon name="undo-2" :size="15" />
         </button>
@@ -594,7 +614,6 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="k-richtext__btn k-richtext__btn--wide"
-          :aria-pressed="preview"
           :class="{ 'is-active': preview }"
           :aria-label="preview ? '返回编辑' : '预览'"
           @click="togglePreview"
@@ -618,6 +637,8 @@ onBeforeUnmount(() => {
           :aria-readonly="readonly || undefined"
           @input="onInput"
           @paste="onPaste"
+          @dragover.prevent
+          @drop.prevent="onDrop"
           @focus="emit('focus')"
           @blur="emit('blur')"
         />
@@ -670,7 +691,7 @@ onBeforeUnmount(() => {
   transition: border-color var(--kl-dur-fast) ease;
 }
 
-.k-richtext__frame:focus-within {
+.k-richtext__frame:has(.k-richtext__area:focus) {
   border-color: var(--kl-accent);
 }
 
@@ -718,7 +739,7 @@ onBeforeUnmount(() => {
 }
 
 .k-richtext__btn.is-active {
-  background: var(--kl-bg-nav-active);
+  background: var(--kl-bg-active);
   color: var(--kl-fg-1);
 }
 

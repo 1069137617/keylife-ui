@@ -273,6 +273,7 @@
   --kl-tooltip-fg: var(--kl-white);
   --kl-toast-bg: var(--kl-mist-800);
   --kl-toast-fg: var(--kl-white);
+  --kl-toast-action: var(--kl-blue-400);
   --kl-bubble: var(--kl-blue-50);
   --kl-bubble-strong: var(--kl-blue-200);
   --kl-code-bg: var(--kl-mist-50);
@@ -393,6 +394,7 @@
   --kl-tooltip-fg: var(--kl-white);
   --kl-toast-bg: var(--kl-mist-750);
   --kl-toast-fg: var(--kl-white);
+  --kl-toast-action: var(--kl-blue-400);
   --kl-bubble: var(--kl-mist-825);
   --kl-bubble-strong: var(--kl-mist-750);
   --kl-code-bg: var(--kl-mist-900);

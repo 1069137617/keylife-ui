@@ -210,8 +210,10 @@ function go(id: string) {
   border-radius: var(--kl-radius-xs);
 }
 
-.doc__crumb:hover {
-  color: var(--kl-fg-1);
+@media (hover: hover) {
+  .doc__crumb:hover {
+    color: var(--kl-fg-1);
+  }
 }
 
 .doc__crumb:focus-visible {

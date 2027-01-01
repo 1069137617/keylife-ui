@@ -46,7 +46,7 @@ const areaPath = computed(() => {
 })
 
 const ariaLabel = computed(() => {
-  if (!props.data.length) return `${props.label}，暂无数据`
+  if (!props.data.length) return `${props.label}，还没有数据`
   return `${props.label}，共 ${props.data.length} 个数据点，最低 ${formatNumber(Math.min(...props.data))}，最高 ${formatNumber(Math.max(...props.data))}`
 })
 </script>
@@ -78,7 +78,7 @@ const ariaLabel = computed(() => {
         vector-effect="non-scaling-stroke"
       />
     </svg>
-    <span v-else class="k-sparkline__empty">暂无数据</span>
+    <span v-else class="k-sparkline__empty" role="status">还没有数据</span>
   </div>
 </template>
 

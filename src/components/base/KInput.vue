@@ -129,7 +129,7 @@ defineExpose({ focus })
   height: 22px;
   border-radius: var(--kl-radius-sm);
   color: var(--kl-fg-3);
-  font-size: 16px;
+  font-size: calc(16px * var(--kl-text-scale));
   line-height: 1;
   cursor: pointer;
 }

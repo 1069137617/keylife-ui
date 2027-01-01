@@ -498,6 +498,32 @@ try {
       .locator('.k-richtext__area')
       .evaluate((el) => /只读内容/.test(el.innerHTML) && el.getAttribute('contenteditable') === 'false'),
   )
+  await rtArea.click()
+  await page.keyboard.press('Control+A')
+  await page.keyboard.press('Backspace')
+  await page.waitForTimeout(120)
+  await rtArea.evaluate((el) => {
+    const data = new DataTransfer()
+    data.setData('text/html', '<b>拖入</b>')
+    data.setData('text/plain', '拖入文本')
+    el.dispatchEvent(
+      new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data, clientX: 0, clientY: 0 }),
+    )
+  })
+  await page.waitForTimeout(120)
+  check(
+    '拖入富文本只保留纯文本',
+    await rtArea.evaluate(
+      (el) => el.innerHTML.includes('拖入文本') && !/<(b|strong|i|em)>/i.test(el.innerHTML),
+    ),
+  )
+  await rtArea.click()
+  await page.keyboard.press('Control+A')
+  await page.keyboard.press('Backspace')
+  await page.waitForTimeout(120)
+  await rt.locator('.k-richtext__btn[aria-label="行内代码"]').click()
+  await page.waitForTimeout(120)
+  check('空编辑器插入行内代码后仍算空', (await rt.locator('.k-richtext__placeholder').count()) === 1)
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })

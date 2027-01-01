@@ -244,7 +244,7 @@ defineExpose({ focus, clear })
 .k-otp__caret {
   width: 2px;
   height: 22px;
-  border-radius: 1px;
+  border-radius: var(--kl-radius-xs);
   background: var(--kl-accent);
   animation: k-otp-blink 1.1s steps(1, end) infinite;
 }
@@ -270,7 +270,6 @@ defineExpose({ focus, clear })
   caret-color: transparent;
   opacity: 0;
   cursor: text;
-  font-size: 16px;
 }
 
 .k-otp.is-disabled .k-otp__native {

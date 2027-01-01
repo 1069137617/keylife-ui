@@ -1155,7 +1155,7 @@ import { KProgress } from '@/components/base'
     group: 'base',
     icon: 'square-pen',
     description:
-      '富文本编辑器：contenteditable 编辑区加一条工具栏，v-model 为 HTML，编辑与只读预览共用一套 Markdown 排版。',
+      '富文本编辑器：带工具栏的编辑区加只读预览，v-model 为 HTML，编辑与预览共用一套 Markdown 排版。',
     demo: RichTextDemo,
     usage: `<script setup lang="ts">
 import { ref } from 'vue'
@@ -1168,7 +1168,7 @@ const content = ref('')
   <KRichText v-model="content" label="内容" placeholder="写点什么…" />
 </template>`,
     props: [
-      { name: 'modelValue', type: 'string', default: "''", description: 'HTML 内容，支持 v-model' },
+      { name: 'modelValue', type: 'string', default: "''", description: 'HTML 内容，支持 v-model；按原样渲染，不要传入不可信来源的内容' },
       { name: 'preview', type: 'boolean', default: 'false', description: '是否处于只读预览，支持 v-model:preview' },
       { name: 'label', type: 'string', default: "''", description: '字段标签' },
       { name: 'placeholder', type: 'string', default: "'请输入内容…'", description: '空内容时的占位提示' },
@@ -1196,11 +1196,11 @@ const content = ref('')
       { name: 'togglePreview()', description: '在编辑与只读预览之间切换' },
     ],
     notes: [
-      '编辑区是 contenteditable，挂 Markdown 排版类：编辑与预览共用一套样式。',
+      '编辑和预览共用一套排版，写的时候看到的样子就是最终效果。',
       '工具栏按钮按下时不抢焦点，选区不会丢；不可编辑时按钮全部禁用。',
-      '粘贴只保留纯文本，外部的字体、颜色与结构不会带进编辑器。',
+      '粘贴和拖入只保留纯文本，外部的字体、颜色与结构不会带进编辑器。',
       '链接用弹窗输入地址；预览是只读渲染，切换后不能编辑。',
-      '命令用浏览器原生 execCommand，不引入第三方编辑器库。',
+      '撤销、重做沿用浏览器的 Ctrl+Z / Ctrl+Shift+Z。',
     ],
   },
   {
@@ -1419,7 +1419,7 @@ const data: ChartPoint[] = [
       '柱体宽度随分类数量自适应，顶部使用统一圆角。',
       '悬停时高亮当前柱并淡化其余柱，同时显示数值与分类提示。',
       '分类较多时自动减少 X 轴标签，首尾标签始终显示。',
-      '无数据时显示「暂无数据」占位。',
+      '无数据时显示「还没有数据」占位。',
     ],
   },
   {
@@ -1455,7 +1455,7 @@ const data: ChartPoint[] = [
     notes: [
       '环形图展示占比，扇区之间保留 2px 间隙，中心可显示总计与说明。',
       '右侧图例与扇区双向联动：悬停任一侧时对应扇区突出显示。',
-      '未指定色调时按固定顺序循环取色；无数据时显示「暂无数据」。',
+      '未指定色调时按固定顺序循环取色；无数据时显示「还没有数据」。',
     ],
   },
   {
@@ -1486,7 +1486,7 @@ const trend = [42, 50, 46, 58, 54, 70, 66]
     notes: [
       '无坐标轴的轻量趋势线，适合放入指标卡或列表行。',
       '自适应容器宽度，线宽不随缩放变形；支持填充底色、指定高度与色调。',
-      '数据全等时自动绘制水平线；空数组显示「暂无数据」。',
+      '数据全等时自动绘制水平线；空数组显示「还没有数据」。',
     ],
   },
 ]

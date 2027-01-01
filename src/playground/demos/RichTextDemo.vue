@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { KRichText } from '@/components/base'
 
 const content = ref('')
-const locked = ref('<p>只读内容：可以由外部通过 <code>v-model</code> 更新。</p>')
+const locked = ref('<p>只读内容：外部改了内容，这里跟着变。</p>')
 </script>
 
 <template>
