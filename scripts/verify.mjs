@@ -43,7 +43,7 @@ try {
   check('页面标题', (await page.title()).includes('KeyLife UI'))
   check('默认浅色主题', (await page.getAttribute('html', 'data-kl-theme')) === 'light')
   check('宣传页首页渲染', (await title()) === '首页' && (await page.locator('.landing').count()) === 1)
-  check('组件目录包含 24 个入口', (await page.locator('.category__link').count()) === 24)
+  check('组件目录包含 25 个入口', (await page.locator('.category__link').count()) === 25)
   const iconLinks = await page.evaluate(() =>
     Array.from(
       document.querySelectorAll('head link[rel="icon"], head link[rel="apple-touch-icon"]'),
@@ -334,6 +334,30 @@ try {
     const el = document.querySelector('.pg__scroll')
     return el ? el.scrollTop === 0 : false
   }))
+
+  // 5.0 卡片文档页
+  await page.goto(`${BASE}/?page=card&theme=light`, { waitUntil: 'networkidle' })
+  check('Card 独立页面', (await title()) === 'Card 卡片')
+  check('卡片预览区渲染', (await page.locator('.doc__demo .k-card').count()) >= 12)
+  check(
+    '分段卡片绘制分隔线',
+    await page
+      .locator('.doc__demo .k-card.is-segmented .k-card__header')
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).borderBottomWidth) > 0),
+  )
+  check('可关闭卡片有且只有一个关闭按钮', (await page.locator('.doc__demo .k-card__close').count()) === 1)
+  await page.locator('.doc__demo .k-card__close').click()
+  await page.waitForTimeout(150)
+  check(
+    '关闭按钮触发 close 事件',
+    (await page.locator('.doc__demo .k-card__close').count()) === 0 &&
+      (await page.locator('.doc__demo').innerText()).includes('提示卡已关闭'),
+  )
+  await page.getByRole('button', { name: '重新显示提示卡' }).click()
+  await page.waitForTimeout(150)
+  check('提示卡可重新显示', (await page.locator('.doc__demo .k-card__close').count()) === 1)
+  await page.screenshot({ path: `${OUT}/verify-doc-card.png` })
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })

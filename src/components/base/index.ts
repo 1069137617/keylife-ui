@@ -1,4 +1,5 @@
 export { default as KButton } from './KButton.vue'
+export { default as KCard } from './KCard.vue'
 export { default as KCheckbox } from './KCheckbox.vue'
 export { default as KCodeBlock } from './KCodeBlock.vue'
 export { default as KIcon } from './KIcon.vue'

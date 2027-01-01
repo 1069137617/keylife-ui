@@ -3,6 +3,7 @@ import type { IconName } from '@/components/base'
 import AppFrameDemo from '@/playground/demos/AppFrameDemo.vue'
 import BarChartDemo from '@/playground/demos/BarChartDemo.vue'
 import ButtonDemo from '@/playground/demos/ButtonDemo.vue'
+import CardDemo from '@/playground/demos/CardDemo.vue'
 import CheckboxDemo from '@/playground/demos/CheckboxDemo.vue'
 import CodeBlockDemo from '@/playground/demos/CodeBlockDemo.vue'
 import DonutChartDemo from '@/playground/demos/DonutChartDemo.vue'
@@ -71,6 +72,57 @@ export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
 ]
 
 export const DOCS: ComponentDoc[] = [
+  {
+    id: 'card',
+    name: 'Card 卡片',
+    title: 'Card',
+    subtitle: '卡片',
+    group: 'base',
+    icon: 'layers',
+    description:
+      '内容容器：封面、标题区、正文与底部操作区一应俱全，可嵌套、可分段，也可开关描边与悬停反馈。',
+    demo: CardDemo,
+    usage: `<script setup lang="ts">
+import { KButton, KCard, KTag } from '@/components/base'
+</script>
+
+<template>
+  <KCard title="发布新版本" description="修改会立即生效，可随时回滚。" closable>
+    <template #extra>
+      <KTag tone="accent" size="md">新</KTag>
+    </template>
+    <p>卡片正文。</p>
+    <template #footer>
+      <KButton variant="ghost" size="sm">取消</KButton>
+      <KButton variant="primary" size="sm">发布</KButton>
+    </template>
+  </KCard>
+</template>`,
+    props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: '尺寸档位：内边距 12 / 16 / 24px' },
+      { name: 'bordered', type: 'boolean', default: 'true', description: '是否显示发丝描边' },
+      { name: 'hoverable', type: 'boolean', default: 'false', description: '悬停时切换底色（仅支持悬停的设备生效）' },
+      { name: 'embedded', type: 'boolean', default: 'false', description: '嵌套卡片：改用半透明底并去掉描边' },
+      { name: 'segmented', type: 'boolean', default: 'false', description: '标题区、正文与操作区之间加发丝分隔线' },
+      { name: 'closable', type: 'boolean', default: 'false', description: '显示右上角关闭按钮' },
+      { name: 'title', type: 'string', default: "''", description: '标题文字' },
+      { name: 'description', type: 'string', default: "''", description: '标题下方的说明文字' },
+    ],
+    events: [{ name: 'close', description: '点击右上角关闭按钮时触发' }],
+    slots: [
+      { name: 'cover', description: '封面区，贴顶铺满，圆角由卡片统一裁剪' },
+      { name: 'header', description: '自定义标题区，替换默认的标题与描述结构' },
+      { name: 'extra', description: '标题行右侧的附加内容' },
+      { name: 'default', description: '卡片正文' },
+      { name: 'footer', description: '底部操作区，按钮右对齐' },
+    ],
+    notes: [
+      '卡片用细描边和略深一档的底色定界，圆角与字号跟随全局设置。',
+      '悬停只换底色，不位移不加阴影；它只是视觉反馈，不代表整张卡片可点击。',
+      '有标题时会按分组朗读标题；关闭按钮始终可以获得键盘焦点。',
+      '嵌套卡片改用半透明底并去掉描边；开启分段后在各区块之间加通栏细分隔线。',
+    ],
+  },
   {
     id: 'button',
     name: 'Button 按钮',

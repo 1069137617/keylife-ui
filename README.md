@@ -24,10 +24,10 @@ npm run verify       # Playwright Core + 本机 Edge 交互验收（需先启动
 
 | 页面 | 地址 | 内容 |
 | --- | --- | --- |
-| 宣传首页 `overview` | `?page=overview` | Hero、核心卖点、组件目录（24 个入口）、设计原则、CTA |
+| 宣传首页 `overview` | `?page=overview` | Hero、核心卖点、组件目录（25 个入口）、设计原则、CTA |
 | 快速开始 `start` | `?page=start` | 安装、样式初始化、组件使用、主题与字号四步指南 |
 | 设计令牌 `tokens` | `?page=tokens` | 表面/文本/状态色、发丝线、圆角、字号阶梯、阴影 |
-| 基础组件（17 页） | `?page=button` 等 | Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview |
+| 基础组件（18 页） | `?page=button` 等 | Card、Button、Input、OtpInput、QrCode、Switch、Checkbox、Tag、Segment、Menu、Modal、Tooltip、Toast、Icon、StateDot、CodeBlock、Preload、ImagePreview |
 | 布局组件（3 页） | `?page=appframe` 等 | AppFrame、Sidebar、SidebarItem |
 | 图表组件（4 页） | `?page=linechart` 等 | LineChart、BarChart、DonutChart、Sparkline |
 
@@ -64,7 +64,7 @@ src/
 │   ├── layout/             # KAppFrame KSidebar KSidebarItem + types.ts
 │   └── index.ts（各目录 barrel，供按需引入）
 ├── playground/
-│   ├── docs/registry.ts    # 24 个组件文档的数据：描述、用法代码、Props/Events/Slots、设计要点
+│   ├── docs/registry.ts    # 25 个组件文档的数据：描述、用法代码、Props/Events/Slots、设计要点
 │   ├── docs/ComponentDoc.vue # 文档页模板
 │   ├── demos/              # 每个组件一个实时演示组件
 │   └── pages/              # OverviewPage（宣传页）、StartPage、TokensPage
@@ -120,4 +120,4 @@ scripts/generate-icons.mjs  # 同步 @lucide/vue 全量图标目录
 
 ## 验收
 
-`npm run verify` 覆盖：宣传首页与 24 个组件目录入口、站点图标已替换为新 LOGO（favicon.ico / logo-128.png / logo.svg 且不再引用 favicon.svg）、侧栏品牌行显示新 LOGO、侧栏已去除新建会话、首页 CTA 进入快速开始、页面切换淡入淡出过渡、调色盘开关与调色盘图标、顶栏两个圆形纯图标按钮与悬停无提示、调色盘只保留外观 / 内容字号 / 圆角三个分区（不再含「当前状态」与「提示」）、「跟随系统」缩略图保持 105° 斜向分割且渐变按边框盒定位（无黑边）、调色盘打开 / 收起伸缩动画与收起后卸载、明暗切换、字号步进与真实缩放（标题字号按 15/14 变化、缩放系数写入 html、恢复默认）、圆角调节（默认 16px、50% 减半为 8px、0% 为直角 0px、恢复 100%）、分组折叠/展开、侧栏收起/展开 rail、Button 独立文档页（预览/代码/API/设计要点/复制反馈/翻页/回顶）、按钮点击弹性（按下轻微缩小、松开回弹归位、reduced-motion 下无缩放）、OtpInput 验证码页（默认 6 框、complete 回调、隐藏为圆点、眼睛显示、4 位切换与截断）、QrCode 二维码页（SVG 渲染、版本元信息、默认尺寸、纠错等级切换、内容变化重新编码、尺寸切换、导出 SVG 反馈、深色主题下仍为深码浅底）、CodeBlock 代码块（默认自动识别 Vue、多色高亮 token、至少 4 种实际颜色、切换示例自动识别 TypeScript、手动指定语言覆盖识别、恢复自动识别）、Preload 预加载（骨架屏 3 行带头像、旋转指示 SVG 弧线、进度条初始 35% 与推进到 55%、不确定进度条无 aria-valuenow、加载中不渲染插槽、完成后展示插槽、覆盖层显示与关闭后保留内容、深色主题渲染）、ImagePreview 图片预览（缩略图 5 个、图库全部使用真实照片、preview=false 非按钮、点击打开查看器、图片加载完成、锁定 body 滚动、单图计数 1 / 1、Esc 关闭并还原焦点、图库定位、下一张切换、方向键翻页、放大到 125%、拖拽平移、旋转 90°、重置视图、点击舞台空白关闭、open(2) 程序化打开、关闭按钮、深色主题深色遮罩）、菜单焦点与 Esc 还原、弹窗焦点与 Esc 还原、Toast、开关、分段控件（滑块对齐选中项、切换时左右移动、可选中）、复选框（按下只收缩方框本体、勾选时方框弹性回弹、回弹归位且无位移、取消勾选同样回弹、reduced-motion 下无缩放动画）、Icon 图标页（全量 2229 个条目、默认每页 60 个并显示第 1 / 38 页、上一页在首页禁用、翻到下一页内容不重叠、跳转末页只剩 9 个并含语义别名、翻回上一页、搜索 command 只剩 1 个并隐藏分页、清空搜索回到第一页、空状态、切换每页 120 个为 19 页并可切回 60 个；点击图标打开详情弹窗、112px 放大预览、切换到强调蓝实时改色、一键复制 SVG 且描边为当前颜色并剥离内部属性、复制后 Toast 提示、自定义颜色 #ff00aa 生效、Esc 关闭并还原焦点到触发图标）、四类图表文档页交互、旧深链回退首页、900px 收起到 rail、700px 变抽屉、遮罩关闭、控制台零错误。
+`npm run verify` 覆盖：宣传首页与 25 个组件目录入口、站点图标已替换为新 LOGO（favicon.ico / logo-128.png / logo.svg 且不再引用 favicon.svg）、侧栏品牌行显示新 LOGO、侧栏已去除新建会话、首页 CTA 进入快速开始、页面切换淡入淡出过渡、调色盘开关与调色盘图标、顶栏两个圆形纯图标按钮与悬停无提示、调色盘只保留外观 / 内容字号 / 圆角三个分区（不再含「当前状态」与「提示」）、「跟随系统」缩略图保持 105° 斜向分割且渐变按边框盒定位（无黑边）、调色盘打开 / 收起伸缩动画与收起后卸载、明暗切换、字号步进与真实缩放（标题字号按 15/14 变化、缩放系数写入 html、恢复默认）、圆角调节（默认 16px、50% 减半为 8px、0% 为直角 0px、恢复 100%）、分组折叠/展开、侧栏收起/展开 rail、Button 独立文档页（预览/代码/API/设计要点/复制反馈/翻页/回顶）、按钮点击弹性（按下轻微缩小、松开回弹归位、reduced-motion 下无缩放）、OtpInput 验证码页（默认 6 框、complete 回调、隐藏为圆点、眼睛显示、4 位切换与截断）、QrCode 二维码页（SVG 渲染、版本元信息、默认尺寸、纠错等级切换、内容变化重新编码、尺寸切换、导出 SVG 反馈、深色主题下仍为深码浅底）、CodeBlock 代码块（默认自动识别 Vue、多色高亮 token、至少 4 种实际颜色、切换示例自动识别 TypeScript、手动指定语言覆盖识别、恢复自动识别）、Preload 预加载（骨架屏 3 行带头像、旋转指示 SVG 弧线、进度条初始 35% 与推进到 55%、不确定进度条无 aria-valuenow、加载中不渲染插槽、完成后展示插槽、覆盖层显示与关闭后保留内容、深色主题渲染）、ImagePreview 图片预览（缩略图 5 个、图库全部使用真实照片、preview=false 非按钮、点击打开查看器、图片加载完成、锁定 body 滚动、单图计数 1 / 1、Esc 关闭并还原焦点、图库定位、下一张切换、方向键翻页、放大到 125%、拖拽平移、旋转 90°、重置视图、点击舞台空白关闭、open(2) 程序化打开、关闭按钮、深色主题深色遮罩）、菜单焦点与 Esc 还原、弹窗焦点与 Esc 还原、Toast、开关、分段控件（滑块对齐选中项、切换时左右移动、可选中）、复选框（按下只收缩方框本体、勾选时方框弹性回弹、回弹归位且无位移、取消勾选同样回弹、reduced-motion 下无缩放动画）、Icon 图标页（全量 2229 个条目、默认每页 60 个并显示第 1 / 38 页、上一页在首页禁用、翻到下一页内容不重叠、跳转末页只剩 9 个并含语义别名、翻回上一页、搜索 command 只剩 1 个并隐藏分页、清空搜索回到第一页、空状态、切换每页 120 个为 19 页并可切回 60 个；点击图标打开详情弹窗、112px 放大预览、切换到强调蓝实时改色、一键复制 SVG 且描边为当前颜色并剥离内部属性、复制后 Toast 提示、自定义颜色 #ff00aa 生效、Esc 关闭并还原焦点到触发图标）、四类图表文档页交互、旧深链回退首页、900px 收起到 rail、700px 变抽屉、遮罩关闭、控制台零错误。
