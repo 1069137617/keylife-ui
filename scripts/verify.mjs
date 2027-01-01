@@ -504,7 +504,7 @@ try {
   await page.waitForTimeout(120)
   await rtArea.evaluate((el) => {
     const data = new DataTransfer()
-    data.setData('text/html', '<b>拖入</b>')
+    data.setData('text/html', '<b>拖入</b><script>window.__drop=1</script>')
     data.setData('text/plain', '拖入文本')
     el.dispatchEvent(
       new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data, clientX: 0, clientY: 0 }),
@@ -512,10 +512,8 @@ try {
   })
   await page.waitForTimeout(120)
   check(
-    '拖入富文本只保留纯文本',
-    await rtArea.evaluate(
-      (el) => el.innerHTML.includes('拖入文本') && !/<(b|strong|i|em)>/i.test(el.innerHTML),
-    ),
+    '拖入富文本保留格式并剥掉脚本',
+    await rtArea.evaluate((el) => /<b>拖入<\/b>/.test(el.innerHTML) && !/<script/i.test(el.innerHTML)),
   )
   await rtArea.click()
   await page.keyboard.press('Control+A')
@@ -524,6 +522,66 @@ try {
   await rt.locator('.k-richtext__btn[aria-label="行内代码"]').click()
   await page.waitForTimeout(120)
   check('空编辑器插入行内代码后仍算空', (await rt.locator('.k-richtext__placeholder').count()) === 1)
+  await rtArea.click()
+  await page.keyboard.press('Control+A')
+  await page.keyboard.press('Backspace')
+  await page.waitForTimeout(120)
+  await page.keyboard.type('# 标题')
+  await page.waitForTimeout(120)
+  check(
+    '行首输入 # 加空格变成标题',
+    await rtArea.evaluate((el) => /<h1/i.test(el.innerHTML) && (el.textContent ?? '').includes('标题')),
+  )
+  await page.keyboard.press('Control+A')
+  await page.keyboard.press('Backspace')
+  await rtArea.evaluate((el) => {
+    const data = new DataTransfer()
+    data.setData('text/html', '<b>粘贴</b><span style="color: red">红字</span><script>window.__pasted=1</script>')
+    data.setData('text/plain', '粘贴红字')
+    el.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data }))
+  })
+  await page.waitForTimeout(120)
+  check(
+    '粘贴保留粗体并去掉样式与脚本',
+    await rtArea.evaluate(
+      (el) => /<b>粘贴<\/b>/.test(el.innerHTML) && !/<script|style=/i.test(el.innerHTML),
+    ),
+  )
+  await rtArea.click()
+  await page.keyboard.press('Control+A')
+  await page.keyboard.press('Backspace')
+  await rt.locator('.k-richtext__btn[aria-label="插入图片"]').click()
+  await page.locator('.k-modal').waitFor({ state: 'visible' })
+  await page.locator('.k-modal input').first().fill('https://example.com/photo.jpg')
+  await page.locator('.k-modal').getByRole('button', { name: '确定' }).click()
+  await page.waitForTimeout(200)
+  check(
+    '插入图片生成 img 标签',
+    await rtArea.evaluate((el) => /<img[^>]+src="https:\/\/example\.com\/photo\.jpg"/.test(el.innerHTML)),
+  )
+  await rtArea.click()
+  await rt.locator('.k-richtext__btn[aria-label="插入表格"]').click()
+  await page.waitForTimeout(120)
+  await rtArea.locator('td').first().click()
+  await page.waitForTimeout(120)
+  check(
+    '光标进入表格后出现表格菜单按钮',
+    (await rt.locator('.k-richtext__btn[aria-label="表格操作"]').count()) === 1,
+  )
+  await rt.locator('.k-richtext__btn[aria-label="表格操作"]').click()
+  await page.waitForTimeout(120)
+  await page.locator('.k-menu .k-menu-item').filter({ hasText: '下方插入行' }).click()
+  await page.waitForTimeout(120)
+  check('表格菜单可以插入行', (await rtArea.locator('tr').count()) === 4)
+  const rtLimited = page.locator('.doc__demo .k-richtext').nth(3)
+  await rtLimited.locator('.k-richtext__area').click()
+  await page.keyboard.type('abcdefghijklmnopqrstuvwxyz')
+  await page.waitForTimeout(120)
+  check(
+    '超过字数上限时保留上一次内容',
+    (await rtLimited.locator('.k-richtext__area').innerText()).trim() === 'abcdefghijklmnopqrst' &&
+      (await rtLimited.locator('.k-richtext__count').innerText()).trim() === '20 / 20',
+  )
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })

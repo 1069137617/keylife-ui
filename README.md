@@ -152,7 +152,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build` | 类型检查 + 构建文档站 |
 | `npm run build:lib` | 构建组件库产物到 `dist/`（`index.js` / `style.css` / 类型声明） |
 | `npm run typecheck` | 仅类型检查（`vue-tsc --noEmit`） |
-| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 192 项） |
+| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 198 项） |
 | `npm run icons:sync` | 重新读取 `@lucide/vue`，生成全量图标目录 `icons.generated.ts` |
 
 目录速览：

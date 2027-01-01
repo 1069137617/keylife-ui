@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useTemplateRef } from 'vue'
+import { computed, useId, useTemplateRef } from 'vue'
 
 const model = defineModel<string>({ default: '' })
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     invalid?: boolean
     disabled?: boolean
@@ -28,6 +28,13 @@ withDefaults(
   },
 )
 
+const autoId = useId()
+const baseId = computed(() => props.id || `k-input-${autoId}`)
+const hintId = computed(() => `${baseId.value}-hint`)
+const errorId = computed(() => `${baseId.value}-error`)
+/* hint 不会自己播报，靠 aria-describedby 挂到输入框上；error 另有 role="alert" */
+const describedBy = computed(() => (props.error ? errorId.value : props.hint ? hintId.value : undefined))
+
 const input = useTemplateRef<HTMLInputElement>('input')
 
 function focus() {
@@ -48,6 +55,7 @@ defineExpose({ focus })
         class="k-field__input"
         :type="type"
         :aria-invalid="invalid || error ? true : undefined"
+        :aria-describedby="describedBy"
         :disabled="disabled"
         :placeholder="placeholder"
       />
@@ -61,8 +69,8 @@ defineExpose({ focus })
         <span aria-hidden="true">×</span>
       </button>
     </div>
-    <p v-if="error" class="k-field__error" role="alert">{{ error }}</p>
-    <p v-else-if="hint" class="k-field__hint">{{ hint }}</p>
+    <p v-if="error" :id="errorId" class="k-field__error" role="alert">{{ error }}</p>
+    <p v-else-if="hint" :id="hintId" class="k-field__hint">{{ hint }}</p>
   </div>
 </template>
 

@@ -1179,6 +1179,8 @@ const content = ref('')
       { name: 'readonly', type: 'boolean', default: 'false', description: '只读：可选中复制，不可编辑' },
       { name: 'minHeight', type: 'number', default: '160', description: '编辑区最小高度（px）' },
       { name: 'toolbar', type: 'boolean', default: 'true', description: '是否显示工具栏' },
+      { name: 'maxLength', type: 'number', default: '0', description: '字数上限，0 表示不限；超出时保留上一次的内容' },
+      { name: 'showCount', type: 'boolean', default: 'false', description: '显示字数统计；设置 maxLength 时自动显示' },
       { name: 'id', type: 'string', default: "''", description: '标签与编辑区的 id 关联，不传自动生成' },
     ],
     events: [
@@ -1198,9 +1200,9 @@ const content = ref('')
     notes: [
       '编辑和预览共用一套排版，写的时候看到的样子就是最终效果。',
       '工具栏按钮按下时不抢焦点，选区不会丢；不可编辑时按钮全部禁用。',
-      '粘贴和拖入只保留纯文本，外部的字体、颜色与结构不会带进编辑器。',
-      '链接用弹窗输入地址；预览是只读渲染，切换后不能编辑。',
-      '撤销、重做沿用浏览器的 Ctrl+Z / Ctrl+Shift+Z。',
+      '粘贴和拖入保留粗体、列表、链接等常见格式，样式和脚本会被去掉。',
+      '图片用地址插入；光标在表格里时工具栏出现表格菜单，可以增删行列。',
+      '行首输入 #、>、-、1. 或 ``` 再加空格切换段落样式；预览只读。',
     ],
   },
   {
