@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
   padding: 0 var(--kl-space-6);
   border-radius: var(--kl-radius-sm) var(--kl-radius-sm) 0 0;
   background: transparent;
-  color: var(--kl-fg-3);
+  color: var(--kl-fg-2);
   font: var(--kl-type-13-strong);
   font-weight: 500;
   white-space: nowrap;

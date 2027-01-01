@@ -28,9 +28,9 @@ function reset() {
       <KProgress variant="ring" :value="30" :size="72" tone="warn" label="配额" show-value />
     </div>
 
-    <KProgress :value="40" tone="ok" label="成功" show-value />
-    <KProgress :value="55" tone="warn" label="警告" show-value />
-    <KProgress :value="80" tone="danger" label="危险" show-value />
+    <KProgress :value="40" tone="ok" label="正常" show-value />
+    <KProgress :value="55" tone="warn" label="预警" show-value />
+    <KProgress :value="80" tone="danger" label="超限" show-value />
 
     <KProgress indeterminate label="正在同步" />
     <div class="demo-row">

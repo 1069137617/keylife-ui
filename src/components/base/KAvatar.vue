@@ -73,6 +73,7 @@ const iconSize = computed(() => Math.max(12, Math.round(props.size * 0.5)))
 
 <style scoped>
 .k-avatar {
+  position: relative;
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -86,6 +87,16 @@ const iconSize = computed(() => Math.max(12, Math.round(props.size * 0.5)))
   user-select: none;
 }
 
+/* 图片和浅色底在白色页面上容易糊成一片，加一圈发丝线定界 */
+.k-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--kl-hairline) var(--kl-line-2);
+  pointer-events: none;
+}
+
 .k-avatar__img {
   width: 100%;
   height: 100%;
@@ -94,7 +105,7 @@ const iconSize = computed(() => Math.max(12, Math.round(props.size * 0.5)))
 
 .k-avatar__initials {
   font: var(--kl-type-12-strong);
-  font-size: calc(var(--k-avatar-size) * 0.38);
+  font-size: max(10px, calc(var(--k-avatar-size) * 0.38));
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;

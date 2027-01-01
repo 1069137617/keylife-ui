@@ -68,16 +68,16 @@ withDefaults(
   width: var(--kl-space-10);
 }
 
+/* 竖线直接画在根元素上：子元素在列方向拿不到高度，用背景更稳 */
 .k-divider--vertical {
   flex: none;
   align-self: stretch;
   width: var(--kl-hairline);
   min-height: 1em;
+  background: var(--kl-line-2);
 }
 
 .k-divider--vertical .k-divider__line {
-  width: 100%;
-  height: auto;
-  flex: 1 1 0;
+  display: none;
 }
 </style>

@@ -75,7 +75,8 @@ const text = computed(() => {
   border-radius: var(--kl-radius-round);
   corner-shape: round;
   background: var(--kl-danger);
-  color: var(--kl-fg-inverse);
+  /* 深色主题下状态色会提亮，用 ink 前景取反（与主按钮同一套做法）保证对比度 */
+  color: var(--kl-ink-foreground);
   font: var(--kl-type-11-strong);
   line-height: 14px;
   font-variant-numeric: tabular-nums;
@@ -88,10 +89,13 @@ const text = computed(() => {
   background: var(--kl-accent);
 }
 
+/* 红点是正圆，不跟随圆角档位变方 */
 .k-badge.is-dot {
   width: 8px;
   min-width: 8px;
   height: 8px;
   padding: 0;
+  border-radius: 50%;
+  corner-shape: round;
 }
 </style>

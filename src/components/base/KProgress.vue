@@ -55,6 +55,9 @@ const percentText = computed(() => `${Math.round(percent.value)}%`)
 const radius = computed(() => (props.size - props.thickness) / 2)
 const circumference = computed(() => 2 * Math.PI * radius.value)
 const dashOffset = computed(() => circumference.value * (1 - percent.value / 100))
+
+/** 0% 用平头线帽：圆头会在起点留下一个小圆点，看起来像进度不为零 */
+const capStyle = computed(() => (props.indeterminate || percent.value > 0 ? 'round' : 'butt'))
 </script>
 
 <template>
@@ -107,7 +110,7 @@ const dashOffset = computed(() => circumference.value * (1 - percent.value / 100
           :r="radius"
           fill="none"
           :stroke-width="thickness"
-          stroke-linecap="round"
+          :stroke-linecap="capStyle"
           :stroke-dasharray="circumference"
           :stroke-dashoffset="indeterminate ? circumference * 0.75 : dashOffset"
           :transform="`rotate(-90 ${size / 2} ${size / 2})`"

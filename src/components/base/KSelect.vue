@@ -190,6 +190,8 @@ defineExpose({ focus: focusTrigger })
 }
 
 .k-select__trigger {
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
   height: 100%;

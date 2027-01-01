@@ -2,8 +2,8 @@
 src/components/base/KAlert.vue
 组件：内联提示（KAlert）
 职责：
-- tone 四档（info / success / warn / danger），左侧图标、标题、默认插槽描述与可选的关闭按钮
-- 底色与图标色只取语义令牌（--kl-accent-soft / --kl-ok-soft / --kl-warn-soft / --kl-danger-wash）
+- tone 四档（info / success / warn / danger），图标、标题、默认插槽描述与可选的关闭按钮
+- 颜色克制：底色是「表面色 + 6% 色调」的极浅染色，描边是 22% 色调的发丝线，图标承载状态色；正文保持中性
 - danger 档用 role="alert"，其余不抢读屏
 -->
 <script setup lang="ts">
@@ -71,52 +71,41 @@ const iconName = computed(() => props.icon ?? DEFAULT_ICONS[props.tone])
 
 <style scoped>
 .k-alert {
+  --k-alert-tone: var(--kl-accent);
+  --k-alert-icon: var(--kl-accent);
+
   display: flex;
   align-items: flex-start;
   gap: var(--kl-space-5);
   min-width: 0;
-  padding: var(--kl-space-5) var(--kl-space-6);
+  padding: var(--kl-space-6);
+  border: var(--kl-hairline) solid color-mix(in srgb, var(--k-alert-tone) 30%, transparent);
   border-radius: var(--kl-radius-md);
+  background: color-mix(in srgb, var(--k-alert-tone) 10%, var(--kl-bg-surface));
   color: var(--kl-fg-1);
 }
 
-.k-alert--info {
-  background: var(--kl-accent-soft);
-}
-
 .k-alert--success {
-  background: var(--kl-ok-soft);
+  --k-alert-tone: var(--kl-ok);
+  --k-alert-icon: var(--kl-ok);
 }
 
 .k-alert--warn {
-  background: var(--kl-warn-soft);
+  --k-alert-tone: var(--kl-warn);
+  --k-alert-icon: var(--kl-warn-text);
 }
 
 .k-alert--danger {
-  background: var(--kl-danger-wash);
+  --k-alert-tone: var(--kl-danger);
+  --k-alert-icon: var(--kl-danger);
 }
 
 .k-alert__icon {
   display: inline-flex;
-  flex: none;
   align-items: center;
+  flex: none;
   height: 20px;
-}
-
-.k-alert--info .k-alert__icon {
-  color: var(--kl-accent);
-}
-
-.k-alert--success .k-alert__icon {
-  color: var(--kl-ok);
-}
-
-.k-alert--warn .k-alert__icon {
-  color: var(--kl-warn-text);
-}
-
-.k-alert--danger .k-alert__icon {
-  color: var(--kl-danger);
+  color: var(--k-alert-icon);
 }
 
 .k-alert__content {
@@ -129,7 +118,7 @@ const iconName = computed(() => props.icon ?? DEFAULT_ICONS[props.tone])
 
 .k-alert__title {
   margin: 0;
-  font: var(--kl-type-13-strong);
+  font: var(--kl-type-14-strong);
   font-weight: 600;
 }
 
