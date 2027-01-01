@@ -1,0 +1,6 @@
+{
+	"version": "0.2.1",
+	"date": "2027-01-01",
+	"en": "## New Features\n\n- Add `KDivider`: horizontal and vertical divider, optional label with start / center / end alignment.\n- Add `KAlert`: inline notice with four tones, optional icon, title and close button.\n- Add `KAvatar`: image or initials, falls back to initials when the image fails to load.\n- Add `KBadge`: numeric badge, dot mode and max overflow (99+).\n- Add `KEmpty`: empty state with icon, title, description and action slot.\n- Add `KTabs`: tab bar with sliding indicator, keyboard navigation and disabled tabs.\n- Add `KSelect`: single select dropdown with clearable, disabled, error and hint.\n- Add `KProgress`: bar and ring shapes, determinate and indeterminate states.\n\n## Improvements\n\n- Documentation site: 8 new component pages with live demos, API tables and design notes.\n- Interaction checks: cover the 8 new components (27 new checks, 178 total).",
+	"zh-CN": "## 新功能\n\n- 新增 `KDivider` 分割线：水平 / 垂直，水平方向可带文案并支持左中右对齐。\n- 新增 `KAlert` 提示条：四档色调，可带图标、标题与关闭按钮。\n- 新增 `KAvatar` 头像：支持图片与姓名缩写，图片加载失败自动回退。\n- 新增 `KBadge` 徽标：数字徽标、红点与超出上限的 99+。\n- 新增 `KEmpty` 空状态：图标、标题、说明与操作区。\n- 新增 `KTabs` 标签页：选中指示条滑动、键盘切换与禁用标签。\n- 新增 `KSelect` 选择器：单选下拉，支持清空、禁用、错误与提示文案。\n- 新增 `KProgress` 进度条：横条与圆环，支持确定与不确定进度。\n\n## 改进\n\n- 文档站新增 8 个组件文档页（实时预览、API 表格与设计要点）。\n- 交互验收覆盖 8 个新组件，新增 27 项检查（共 178 项）。"
+}

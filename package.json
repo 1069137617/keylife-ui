@@ -1,6 +1,6 @@
 {
   "name": "keylife-ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "KeyLife UI — a Vue 3 component set in an ink-and-hairline design language",
