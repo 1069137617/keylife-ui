@@ -1,0 +1,45 @@
+/* 演示区通用布局工具类（仅预览站使用） */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.demo-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-note {
+  margin: 0;
+  font: var(--kl-type-13);
+  color: var(--kl-fg-2);
+}
+
+.demo-frame {
+  height: 380px;
+  overflow: hidden;
+  border-radius: var(--kl-radius-lg);
+  border: var(--kl-hairline) solid var(--kl-line-2);
+  background: var(--kl-bg-app);
+}
+
+@media (max-width: 640px) {
+  .demo-grid,
+  .demo-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

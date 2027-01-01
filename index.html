@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/logo-128.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/logo-128.png" />
+    <title>KeyLife UI · 组件与预览</title>
+    <script>
+      // 首屏主题：避免明暗切换闪烁。与 useTheme 共用同一个存储键。
+      ;(() => {
+        const stored = localStorage.getItem('keylife.theme')
+        const pref = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system'
+        const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        const root = document.documentElement
+        root.dataset.klTheme = dark ? 'dark' : 'light'
+        root.dataset.klThemeSource = pref
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

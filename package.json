@@ -42,8 +42,12 @@
     "**/*.css"
   ],
   "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
     "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
     "prepublishOnly": "npm run build:lib",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs",
     "icons:sync": "node scripts/generate-icons.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
@@ -55,6 +59,7 @@
     "@lucide/vue": "^1.96.0",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.0.1",
+    "playwright-core": "^1.66.1",
     "typescript": "~5.9.3",
     "vite": "^7.1.9",
     "vue": "^3.5.22",

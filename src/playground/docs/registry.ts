@@ -1,0 +1,1099 @@
+import type { Component } from 'vue'
+import type { IconName } from '@/components/base'
+import AppFrameDemo from '@/playground/demos/AppFrameDemo.vue'
+import BarChartDemo from '@/playground/demos/BarChartDemo.vue'
+import ButtonDemo from '@/playground/demos/ButtonDemo.vue'
+import CheckboxDemo from '@/playground/demos/CheckboxDemo.vue'
+import CodeBlockDemo from '@/playground/demos/CodeBlockDemo.vue'
+import DonutChartDemo from '@/playground/demos/DonutChartDemo.vue'
+import IconDemo from '@/playground/demos/IconDemo.vue'
+import ImagePreviewDemo from '@/playground/demos/ImagePreviewDemo.vue'
+import InputDemo from '@/playground/demos/InputDemo.vue'
+import LineChartDemo from '@/playground/demos/LineChartDemo.vue'
+import MenuDemo from '@/playground/demos/MenuDemo.vue'
+import ModalDemo from '@/playground/demos/ModalDemo.vue'
+import OtpDemo from '@/playground/demos/OtpDemo.vue'
+import PreloadDemo from '@/playground/demos/PreloadDemo.vue'
+import QrCodeDemo from '@/playground/demos/QrCodeDemo.vue'
+import SegmentDemo from '@/playground/demos/SegmentDemo.vue'
+import SidebarDemo from '@/playground/demos/SidebarDemo.vue'
+import SidebarItemDemo from '@/playground/demos/SidebarItemDemo.vue'
+import SparklineDemo from '@/playground/demos/SparklineDemo.vue'
+import StateDotDemo from '@/playground/demos/StateDotDemo.vue'
+import SwitchDemo from '@/playground/demos/SwitchDemo.vue'
+import TagDemo from '@/playground/demos/TagDemo.vue'
+import ToastDemo from '@/playground/demos/ToastDemo.vue'
+import TooltipDemo from '@/playground/demos/TooltipDemo.vue'
+
+export type DocGroupId = 'base' | 'layout' | 'charts'
+
+export interface DocProp {
+  name: string
+  type: string
+  default?: string
+  description: string
+}
+
+export interface DocEvent {
+  name: string
+  payload?: string
+  description: string
+}
+
+export interface DocSlot {
+  name: string
+  description: string
+}
+
+export interface ComponentDoc {
+  id: string
+  /** 侧栏与页面标题，例如「Button 按钮」 */
+  name: string
+  /** 英文组件名 */
+  title: string
+  /** 中文别名 */
+  subtitle: string
+  group: DocGroupId
+  icon: IconName
+  description: string
+  demo: Component
+  usage: string
+  props?: DocProp[]
+  events?: DocEvent[]
+  slots?: DocSlot[]
+  notes?: string[]
+}
+
+export const DOC_GROUPS: { id: DocGroupId; label: string }[] = [
+  { id: 'base', label: '基础组件' },
+  { id: 'layout', label: '布局组件' },
+  { id: 'charts', label: '图表组件' },
+]
+
+export const DOCS: ComponentDoc[] = [
+  {
+    id: 'button',
+    name: 'Button 按钮',
+    title: 'Button',
+    subtitle: '按钮',
+    group: 'base',
+    icon: 'pointer',
+    description: '触发操作的基础控件。主按钮使用深色实底，强调色只用于链接、焦点与状态反馈。',
+    demo: ButtonDemo,
+    usage: `<script setup lang="ts">
+import { KButton, KIcon } from '@/components/base'
+</script>
+
+<template>
+  <KButton variant="primary">保存</KButton>
+  <KButton variant="outline" size="sm">取消</KButton>
+  <KButton variant="primary" loading>提交中</KButton>
+  <KButton variant="primary">
+    <template #leading><KIcon name="plus" :size="16" /></template>
+    新建
+  </KButton>
+</template>`,
+    props: [
+      { name: 'variant', type: "'primary' | 'ghost' | 'outline' | 'toolbar' | 'danger'", default: "'ghost'", description: '视觉变体' },
+      { name: 'size', type: "'md' | 'sm'", default: "'md'", description: '高度 36px / 28px' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用，不响应交互' },
+      { name: 'loading', type: 'boolean', default: 'false', description: '显示旋转弧并禁用点击' },
+      { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: '原生 button 类型' },
+      { name: 'block', type: 'boolean', default: 'false', description: '占满整行宽度' },
+    ],
+    events: [{ name: 'click', payload: 'MouseEvent', description: '点击按钮时触发' }],
+    slots: [
+      { name: 'default', description: '按钮文案' },
+      { name: 'leading', description: '文案前的图标' },
+      { name: 'trailing', description: '文案后的图标' },
+    ],
+    notes: [
+      '主按钮使用深色实底，蓝色只用于链接、焦点和状态反馈。',
+      '描边按钮用 0.5px 细线勾勒边界，不占用额外布局空间。',
+      '禁用与加载状态都会降低透明度，并且不响应悬停与按压。',
+    ],
+  },
+  {
+    id: 'input',
+    name: 'Input 输入框',
+    title: 'Input',
+    subtitle: '输入框',
+    group: 'base',
+    icon: 'text-input',
+    description: '单行输入框，带常驻标签、占位提示与错误反馈，交互状态清晰可辨。',
+    demo: InputDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KInput } from '@/components/base'
+
+const name = ref('')
+</script>
+
+<template>
+  <KInput
+    v-model="name"
+    label="显示名称"
+    placeholder="请输入名称"
+    hint="将显示在个人资料中"
+    clearable
+  />
+  <KInput v-model="name" label="邮箱" :invalid="true" error="邮箱格式不正确" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '输入值，支持 v-model' },
+      { name: 'label', type: 'string', default: "''", description: '常驻字段标签' },
+      { name: 'placeholder', type: 'string', default: "''", description: '占位提示，不能替代 label' },
+      { name: 'hint', type: 'string', default: "''", description: '辅助说明' },
+      { name: 'error', type: 'string', default: "''", description: '错误信息，存在时进入错误态' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '仅标红边框、不显示文案' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用输入' },
+      { name: 'clearable', type: 'boolean', default: 'false', description: '有内容时显示清空按钮' },
+      { name: 'type', type: 'string', default: "'text'", description: '原生 input 类型' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '输入变化时触发' }],
+    notes: [
+      '标签常驻显示，不依赖占位文字说明字段含义。',
+      '占位文字使用次级文字色并保持完全不透明，明暗主题下都清晰可读。',
+      '错误状态会标记输入框无效，并通过读屏播报错误信息，不只写在占位文字里。',
+    ],
+  },
+  {
+    id: 'otp',
+    name: 'OtpInput 验证码输入框',
+    title: 'OtpInput',
+    subtitle: '验证码输入框',
+    group: 'base',
+    icon: 'keyboard',
+    description: '分段式验证码输入框：默认 6 个框，可按需增加位数；可选择隐藏或显示已输入内容，支持整段粘贴与完成回调。',
+    demo: OtpDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KOtpInput } from '@/components/base'
+
+const code = ref('')
+const masked = ref(true)
+
+function onComplete(value: string) {
+  console.log('验证码填满：', value)
+}
+</script>
+
+<template>
+  <KOtpInput v-model="code" :length="6" :masked="masked" @complete="onComplete" />
+  <KOtpInput v-model="code" :length="8" :masked="false" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '验证码值，支持 v-model（仅保留数字）' },
+      { name: 'length', type: 'number', default: '6', description: '位数 / 框数，范围 1–12，可按需增加' },
+      { name: 'masked', type: 'boolean', default: 'false', description: '是否隐藏已输入内容（显示为圆点）' },
+      { name: 'showToggle', type: 'boolean', default: 'true', description: 'masked 模式下是否显示显示 / 隐藏切换按钮' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用输入' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '错误态描边' },
+      { name: 'ariaLabel', type: 'string', default: "'验证码'", description: '输入框的无障碍名称' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', description: '输入变化时触发，仅包含数字' },
+      { name: 'complete', payload: 'value: string', description: '填满全部位数时触发' },
+    ],
+    notes: [
+      '默认 6 位，可按 1–12 位调整；位数变化时输入框自动等分宽度，窄屏同步收窄间距。',
+      '内部使用单个隐藏输入框，支持整段粘贴与系统一次性验证码填充。',
+      '隐藏模式下以圆点显示，可用眼睛按钮临时查看；点击任意一格即可继续输入。',
+      '提供 focus() 与 clear() 方法；减弱动效模式下关闭光标闪烁与过渡。',
+    ],
+  },
+  {
+    id: 'qrcode',
+    name: 'QrCode 二维码',
+    title: 'QrCode',
+    subtitle: '二维码',
+    group: 'base',
+    icon: 'qr',
+    description: '原生二维码组件：输入任意文本即可实时编码为 SVG 二维码，自动选择最小版本，支持四档纠错等级、自定义尺寸与静区，并可导出 SVG。',
+    demo: QrCodeDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KQrCode } from '@/components/base'
+
+const url = ref('https://keylife.example/docs')
+</script>
+
+<template>
+  <!-- 默认 M 级纠错、160px、静区 4 个模块 -->
+  <KQrCode :value="url" :size="160" level="M" label="扫码访问文档" />
+
+  <!-- 高纠错等级，适合印刷或可能被遮挡的场景 -->
+  <KQrCode :value="url" :size="200" level="H" :margin="4" />
+</template>`,
+    props: [
+      { name: 'value', type: 'string', description: '要编码的内容（UTF-8 文本，支持中文）' },
+      { name: 'size', type: 'number', default: '160', description: '渲染尺寸（像素，正方形）' },
+      {
+        name: 'level',
+        type: "'L' | 'M' | 'Q' | 'H'",
+        default: "'M'",
+        description: '纠错等级：L 约 7%、M 约 15%、Q 约 25%、H 约 30% 可恢复',
+      },
+      { name: 'margin', type: 'number', default: '4', description: '静区宽度（模块数）' },
+      { name: 'label', type: 'string', default: "'二维码'", description: '无障碍名称' },
+    ],
+    notes: [
+      '纯前端原生编码，支持字节模式与 L / M / Q / H 四档纠错，不依赖第三方库。',
+      '自动选择能容纳内容的最小版本（1–10）；超出容量时显示错误提示，不渲染无法识别的二维码。',
+      '始终保持深码浅底，明暗主题下都不反转，确保扫描识别率。',
+      '支持自定义尺寸与静区；提供 svgString() 与 download()，可导出独立使用的 SVG。',
+    ],
+  },
+  {
+    id: 'switch',
+    name: 'Switch 开关',
+    title: 'Switch',
+    subtitle: '开关',
+    group: 'base',
+    icon: 'toggle',
+    description: '二元状态切换。胶囊形轨道搭配圆形滑块，开启态使用深色实底。',
+    demo: SwitchDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KSwitch } from '@/components/base'
+
+const enabled = ref(true)
+</script>
+
+<template>
+  <KSwitch v-model="enabled" label="启用通知" description="有新消息时提醒我" />
+  <KSwitch :model-value="false" label="禁用开关" disabled />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'boolean', default: 'false', description: '开启状态，支持 v-model' },
+      { name: 'label', type: 'string', default: "''", description: '主标签，同时作为 aria-label' },
+      { name: 'description', type: 'string', default: "''", description: '次级说明' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用，整体透明度 0.5' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'boolean', description: '切换时触发' }],
+    notes: [
+      '胶囊形轨道搭配圆形滑块，状态切换使用短时过渡。',
+      '开启态为深色轨道，关闭态为中性轨道；滑块颜色略亮于轨道，保持清晰。',
+      '支持键盘切换，焦点环始终清晰可见。',
+    ],
+  },
+  {
+    id: 'checkbox',
+    name: 'Checkbox 复选框',
+    title: 'Checkbox',
+    subtitle: '复选框',
+    group: 'base',
+    icon: 'square-check',
+    description: '基于原生 input 的复选框，保留系统可访问性，整行标签均可点击；方框在按下与勾选时收缩回弹。',
+    demo: CheckboxDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KCheckbox } from '@/components/base'
+
+const agree = ref(true)
+</script>
+
+<template>
+  <KCheckbox v-model="agree" label="记住我的选择" description="下次打开时自动恢复" />
+  <KCheckbox :model-value="false" label="禁用复选" disabled />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'boolean', default: 'false', description: '选中状态，支持 v-model' },
+      { name: 'label', type: 'string', default: "''", description: '主标签' },
+      { name: 'description', type: 'string', default: "''", description: '次级说明' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'boolean', description: '勾选变化时触发' }],
+    notes: [
+      '基于原生复选框，整行标签均可点击，并保留完整的键盘与读屏行为。',
+      '选中态为深色填充搭配反色对勾，状态变化不改变圆角。',
+      '按下时只收缩方框本体；勾选或取消时方框弹性回弹，标签文字保持不动。',
+      '减弱动效模式下关闭缩放与回弹动画。',
+    ],
+  },
+  {
+    id: 'tag',
+    name: 'Tag 标签',
+    title: 'Tag',
+    subtitle: '标签',
+    group: 'base',
+    icon: 'tag',
+    description: '只读状态标签，提供六种语义色调，用于列表与卡片中的轻量状态标记。',
+    demo: TagDemo,
+    usage: `<script setup lang="ts">
+import { KTag } from '@/components/base'
+</script>
+
+<template>
+  <KTag tone="neutral">默认</KTag>
+  <KTag tone="accent">进行中</KTag>
+  <KTag tone="success">已完成</KTag>
+  <KTag tone="warn">待确认</KTag>
+  <KTag tone="danger">失败</KTag>
+  <KTag tone="done" size="md">已归档</KTag>
+</template>`,
+    props: [
+      { name: 'tone', type: "'neutral' | 'accent' | 'success' | 'warn' | 'danger' | 'done'", default: "'neutral'", description: '语义色调' },
+      { name: 'size', type: "'sm' | 'md'", default: "'sm'", description: '高度 18px / 22px' },
+    ],
+    slots: [{ name: 'default', description: '标签内容' }],
+    notes: [
+      '只读的状态标签，不承担点击操作；需要交互时请使用按钮。',
+      '提供六种语义色调，统一为完整胶囊形，适用于列表与卡片中的轻量标记。',
+    ],
+  },
+  {
+    id: 'segment',
+    name: 'Segment 分段控件',
+    title: 'Segment',
+    subtitle: '分段控件',
+    group: 'base',
+    icon: 'columns',
+    description: '互斥选项的紧凑切换控件：选中指示块在选项之间平滑滑动，表面色与细描边突出当前选项。',
+    demo: SegmentDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KSegment, type KSegmentOption } from '@/components/base'
+
+const size = ref('md')
+const options: KSegmentOption[] = [
+  { label: '紧凑', value: 'sm' },
+  { label: '标准', value: 'md' },
+  { label: '宽松', value: 'lg' },
+]
+</script>
+
+<template>
+  <KSegment v-model="size" :options="options" aria-label="控件尺寸" />
+  <KSegment v-model="size" :options="options" size="sm" aria-label="小号分段" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '当前选中值，支持 v-model' },
+      { name: 'options', type: 'KSegmentOption[]', description: '{ label, value, disabled? } 列表' },
+      { name: 'size', type: "'md' | 'sm'", default: "'md'", description: '外高 42px / 34px' },
+      { name: 'ariaLabel', type: 'string', default: "'分段选择'", description: 'tablist 的无障碍名称' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '切换选项时触发' }],
+    notes: [
+      '选项互斥切换，选中指示块在选项之间左右滑动，宽度随文字长短平滑变化。',
+      '使用标签页语义并向读屏播报当前选中项，支持键盘切换。',
+      '字号缩放、选项变化或容器尺寸变化后，指示块会自动重新对齐。',
+      '按下时轻微收缩后回弹；减弱动效模式下关闭滑动动画。',
+    ],
+  },
+  {
+    id: 'menu',
+    name: 'Menu 菜单',
+    title: 'Menu',
+    subtitle: '菜单',
+    group: 'base',
+    icon: 'list',
+    description: '浮层菜单：半透明背景搭配柔和模糊、细描边与轻微投影，支持键盘方向键与 Esc 关闭。',
+    demo: MenuDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KButton, KMenu, KMenuItem } from '@/components/base'
+
+const anchor = ref<HTMLElement | null>(null)
+const open = ref(false)
+</script>
+
+<template>
+  <span ref="anchor">
+    <KButton :aria-expanded="open" aria-haspopup="menu" @click="open = !open">
+      打开菜单
+    </KButton>
+  </span>
+
+  <KMenu :open="open" :anchor="anchor" label="示例菜单" @close="open = false">
+    <KMenuItem icon="copy" shortcut="Ctrl+C" @select="open = false">复制</KMenuItem>
+    <KMenuItem icon="trash" danger @select="open = false">删除</KMenuItem>
+  </KMenu>
+</template>`,
+    props: [
+      { name: 'open', type: 'boolean', description: '是否显示菜单' },
+      { name: 'anchor', type: 'HTMLElement | null', description: '定位锚点元素' },
+      { name: 'minWidth', type: 'number', default: '160', description: '最小宽度（px）' },
+      { name: 'label', type: 'string', default: "'菜单'", description: 'role="menu" 的无障碍名称' },
+      { name: 'placement', type: "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'", default: "'bottom-start'", description: '首选展开方向，空间不足时翻转' },
+    ],
+    events: [{ name: 'close', description: '点击外部、滚动、窗口缩放或按 Esc 时触发' }],
+    slots: [{ name: 'default', description: '放置 KMenuItem' }],
+    notes: [
+      '点击触发按钮打开浮层，菜单跟随锚点元素定位。',
+      '打开后焦点进入第一项，方向键上下循环，Esc 关闭并将焦点还给触发按钮。',
+      '菜单项支持图标、快捷键、危险操作与禁用状态。',
+      '浮层带背景模糊与细描边；在弹窗内使用时需注意层级。',
+    ],
+  },
+  {
+    id: 'modal',
+    name: 'Modal 弹窗',
+    title: 'Modal',
+    subtitle: '弹窗',
+    group: 'base',
+    icon: 'window',
+    description: '模态对话框：遮罩不模糊背景，面板使用柔和阴影、大圆角与舒适的内容间距。',
+    demo: ModalDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KButton, KInput, KModal } from '@/components/base'
+
+const open = ref(false)
+const name = ref('')
+</script>
+
+<template>
+  <KButton variant="primary" @click="open = true">打开弹窗</KButton>
+
+  <KModal :open="open" title="重命名项目" description="修改后立即生效。" @close="open = false">
+    <KInput v-model="name" label="项目名称" placeholder="例如：KeyLife 设计系统" />
+    <template #footer>
+      <KButton variant="ghost" @click="open = false">取消</KButton>
+      <KButton variant="primary" @click="open = false">保存</KButton>
+    </template>
+  </KModal>
+</template>`,
+    props: [
+      { name: 'open', type: 'boolean', description: '是否显示弹窗' },
+      { name: 'title', type: 'string', default: "''", description: '标题，自动生成 aria-labelledby' },
+      { name: 'description', type: 'string', default: "''", description: '标题下的说明文字' },
+      { name: 'width', type: 'number', default: '380', description: '面板宽度上限（px）' },
+      { name: 'labelledBy', type: 'string', default: "''", description: '自定义标题元素 id' },
+      { name: 'closeOnMask', type: 'boolean', default: 'true', description: '点击遮罩是否关闭' },
+    ],
+    events: [{ name: 'close', description: '按 Esc、点击遮罩或关闭按钮时触发' }],
+    slots: [
+      { name: 'default', description: '弹窗内容' },
+      { name: 'header', description: '替换整个头部' },
+      { name: 'footer', description: '底部操作区' },
+    ],
+    notes: [
+      '打开时焦点进入弹窗，Tab 在内部循环；Esc 或关闭按钮均可关闭。',
+      '关闭后焦点回到触发元素，遮罩保持半透明且不模糊背景。',
+      '弹窗四周保留安全边距，内容较多时主体区域可滚动。',
+    ],
+  },
+  {
+    id: 'tooltip',
+    name: 'Tooltip 文字提示',
+    title: 'Tooltip',
+    subtitle: '文字提示',
+    group: 'base',
+    icon: 'message-circle',
+    description: '悬停或聚焦时出现的短提示，支持四个方向、快捷键标签与自动避让视口边界。',
+    demo: TooltipDemo,
+    usage: `<script setup lang="ts">
+import { KButton, KTooltip } from '@/components/base'
+</script>
+
+<template>
+  <KTooltip text="上方提示" placement="top">
+    <KButton variant="outline">悬停查看</KButton>
+  </KTooltip>
+  <KTooltip text="带快捷键的提示" shortcut="Ctrl+K">
+    <KButton variant="ghost">命令</KButton>
+  </KTooltip>
+</template>`,
+    props: [
+      { name: 'text', type: 'string', description: '提示文本' },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'", description: '优先方向' },
+      { name: 'shortcut', type: 'string', default: "''", description: '右侧快捷键文字，如 Ctrl+K' },
+      { name: 'delay', type: 'number', default: '150', description: '显示延迟（ms）' },
+    ],
+    slots: [{ name: 'default', description: '触发元素' }],
+    notes: [
+      '悬停或键盘聚焦时显示，延迟约 150ms 出现，移出后立即隐藏。',
+      '支持上、下、左、右四个方向，并自动避让视口边缘。',
+      '提示层不拦截鼠标事件；键盘用户聚焦时同样可以读到提示。',
+    ],
+  },
+  {
+    id: 'toast',
+    name: 'Toast 消息提示',
+    title: 'Toast',
+    subtitle: '消息提示',
+    group: 'base',
+    icon: 'bell',
+    description: '短暂出现的全局反馈，3 秒停留后 1 秒淡出，可附带一个操作按钮。',
+    demo: ToastDemo,
+    usage: `<script setup lang="ts">
+import { KButton } from '@/components/base'
+import { useToast } from '@/composables/useToast'
+
+const { show } = useToast()
+</script>
+
+<template>
+  <KButton @click="show('设置已保存')">普通提示</KButton>
+  <KButton
+    @click="show({ message: '已删除 1 条记录', actionLabel: '撤销', onAction: () => show('已撤销') })"
+  >
+    带操作
+  </KButton>
+  <KToast />
+</template>`,
+    props: [
+      { name: 'message', type: 'string', description: '提示正文（传给 show 的参数）' },
+      { name: 'actionLabel', type: 'string', description: '可选操作按钮文案' },
+      { name: 'onAction', type: '() => void', description: '点击操作按钮时回调' },
+      { name: 'duration', type: 'number', default: '3000', description: '停留时长（ms），之后淡出 1s' },
+    ],
+    events: [{ name: 'show / dismiss', payload: 'id: number', description: 'useToast 返回的方法' }],
+    notes: [
+      '全局提示容器，在应用根部放置一次即可。',
+      '支持普通消息与带一个操作按钮的消息，默认停留 3 秒后淡出。',
+      '最多同时显示 3 条，位于页面顶部居中。',
+    ],
+  },
+  {
+    id: 'icon',
+    name: 'Icon 图标',
+    title: 'Icon',
+    subtitle: '图标',
+    group: 'base',
+    icon: 'shapes',
+    description: '统一的图标出口，全量收录 @lucide/vue 的 2212 个规范图标（Lucide，ISC 许可），另附项目语义别名，可按官方 kebab-case 名称或语义名使用。',
+    demo: IconDemo,
+    usage: `<script setup lang="ts">
+import { KIcon } from '@/components/base'
+</script>
+
+<template>
+  <KIcon name="chart" :size="16" />
+  <KIcon name="arrow-right" :size="20" :stroke-width="1.75" />
+</template>`,
+    props: [
+      { name: 'name', type: 'IconName', description: "Lucide 官方 kebab-case 名称（如 'arrow-right'、'house'、'command'）或语义别名（如 'home'、'chart'）" },
+      { name: 'size', type: 'number | string', default: '16', description: '宽高，数字按 px 处理' },
+      { name: 'strokeWidth', type: 'number', default: '1.5', description: '线宽' },
+    ],
+    notes: [
+      '图标来自 Lucide（ISC），部分源自 Feather（MIT）；升级图标库后运行 npm run icons:sync 重新生成目录。',
+      '全量收录 2212 个规范图标，按官方 kebab-case 名称使用，如 arrow-right、command；另有 home、close、spark 等语义别名。',
+      '图标页按名称顺序分页展示，默认每页 60 个，可切换 120 或 240 个；搜索会即时过滤并回到第一页。',
+      '点击图标打开详情弹窗，可放大预览、切换预设或自定义颜色，并一键复制当前颜色的 SVG。',
+      '图标默认对读屏隐藏，含义由相邻文字或无障碍标签提供。',
+    ],
+  },
+  {
+    id: 'statedot',
+    name: 'StateDot 状态指示点',
+    title: 'StateDot',
+    subtitle: '状态指示点',
+    group: 'base',
+    icon: 'circle-dot',
+    description: '用小型指示点表达任务状态：空闲、进行中、完成与错误；step 模式用于步骤条。',
+    demo: StateDotDemo,
+    usage: `<script setup lang="ts">
+import { KStateDot } from '@/components/base'
+</script>
+
+<template>
+  <KStateDot state="running" />
+  <KStateDot state="done" step />
+  <KStateDot state="idle" step />
+</template>`,
+    props: [
+      { name: 'state', type: "'idle' | 'running' | 'done' | 'error'", default: "'idle'", description: '状态' },
+      { name: 'step', type: 'boolean', default: 'false', description: '步骤样式：14px 描边圆，完成时实心勾' },
+    ],
+    notes: [
+      '用小型圆点表达空闲、进行中、完成与错误四种状态。',
+      '进行中状态显示旋转弧线；减弱动效模式下降低旋转速度。',
+      'step 模式以圆形节点与连接线呈现步骤进度。',
+      '仅作装饰元素，状态含义由相邻文字承担。',
+    ],
+  },
+  {
+    id: 'codeblock',
+    name: 'CodeBlock 代码块',
+    title: 'CodeBlock',
+    subtitle: '代码块',
+    group: 'base',
+    icon: 'code-block',
+    description: '带标题栏、行号与一键复制的代码展示块；支持多语言高亮，也可在自动模式下识别 Vue、TypeScript、JSON、CSS、Shell、Python 等语言。',
+    demo: CodeBlockDemo,
+    usage: `<script setup lang="ts">
+import { KCodeBlock } from '@/components/base'
+
+const code = [
+  'export function greet(name: string) {',
+  '  return "Hello, " + name',
+  '}',
+].join('\\n')
+</script>
+
+<template>
+  <!-- 自动识别：根据内容特征推断为 TypeScript -->
+  <KCodeBlock :code="code" />
+
+  <!-- 手动指定语言与文件名 -->
+  <KCodeBlock :code="code" language="ts" filename="greet.ts" />
+</template>`,
+    props: [
+      { name: 'code', type: 'string', description: '代码文本' },
+      {
+        name: 'language',
+        type: 'string',
+        default: "'auto'",
+        description:
+          "语言 id 或别名（vue / ts / js / html / css / json / bash / powershell / python / sql / yaml / markdown / text）；'auto' 或不传时自动识别",
+      },
+      { name: 'filename', type: 'string', default: "''", description: '文件名，优先于 language 显示' },
+      { name: 'showLineNumbers', type: 'boolean', default: 'true', description: '是否显示行号槽' },
+    ],
+    notes: [
+      '支持代码高亮、行号、文件名与一键复制；复制后按钮切换为「已复制」并显示对勾。',
+      '默认自动识别语言，也可手动指定语言或别名；无法判断时按纯文本展示。',
+      '使用原生高亮引擎，不依赖第三方库；颜色全部来自语义令牌，自动跟随明暗主题。',
+      '标题栏在自动识别时显示「语言 · 自动识别」，传入文件名时优先显示文件名。',
+    ],
+  },
+  {
+    id: 'preload',
+    name: 'Preload 预加载',
+    title: 'Preload',
+    subtitle: '预加载',
+    group: 'base',
+    icon: 'loader',
+    description: '预加载占位组件：提供骨架屏、旋转指示与进度条三种形态；loading 为 false 时展示默认插槽内容，也可作为覆盖层叠加在内容上方。',
+    demo: PreloadDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KPreload } from '@/components/base'
+
+const loading = ref(true)
+const progress = ref(40)
+</script>
+
+<template>
+  <!-- 骨架屏：加载中显示占位，完成后展示内容 -->
+  <KPreload :loading="loading" variant="skeleton" :rows="3" avatar label="正在加载列表">
+    <YourContent />
+  </KPreload>
+
+  <!-- 旋转指示 -->
+  <KPreload variant="spinner" label="正在同步数据" />
+
+  <!-- 进度条：传 progress 为确定进度，不传为不确定进度 -->
+  <KPreload variant="bar" :progress="progress" label="正在上传文件" />
+
+  <!-- 覆盖层：父容器需要 position: relative -->
+  <KPreload overlay :loading="loading" variant="spinner" label="正在保存更改">
+    <YourCard />
+  </KPreload>
+</template>`,
+    props: [
+      {
+        name: 'variant',
+        type: "'skeleton' | 'spinner' | 'bar'",
+        default: "'skeleton'",
+        description: '形态：骨架屏 / 旋转指示 / 进度条',
+      },
+      { name: 'loading', type: 'boolean', default: 'true', description: '是否加载中；为 false 时渲染默认插槽内容' },
+      {
+        name: 'label',
+        type: 'string',
+        default: "'正在加载'",
+        description: '无障碍名称，同时作为旋转指示与进度条的可见文案',
+      },
+      { name: 'rows', type: 'number', default: '3', description: '骨架屏文本行数（1–10）' },
+      { name: 'avatar', type: 'boolean', default: 'false', description: '骨架屏是否显示头像占位' },
+      { name: 'size', type: 'number', default: '20', description: '旋转指示尺寸（像素）' },
+      {
+        name: 'progress',
+        type: 'number | null',
+        default: 'null',
+        description: '进度条百分比 0–100；null 表示不确定进度',
+      },
+      { name: 'overlay', type: 'boolean', default: 'false', description: '覆盖层模式：绝对定位覆盖在父容器上方' },
+    ],
+    slots: [
+      { name: 'default', description: '加载完成后展示的内容（overlay 模式下始终保留在下方）' },
+    ],
+    notes: [
+      '提供骨架屏、旋转指示与进度条三种加载形态。',
+      '加载中不渲染插槽内容；loading 为 false 时展示实际内容。',
+      '进度条支持确定进度（0–100）与不确定进度（null）。',
+      '覆盖层模式在父容器上方叠加指示器，原有内容保留在下方。',
+      '通过 status 与 progressbar 语义播报加载状态；减弱动效模式下关闭全部动画。',
+    ],
+  },
+  {
+    id: 'imagepreview',
+    name: 'ImagePreview 图片预览',
+    title: 'ImagePreview',
+    subtitle: '图片预览',
+    group: 'base',
+    icon: 'image',
+    description: '图片预览组件：点击缩略图打开全屏查看器，支持缩放、拖拽平移、旋转与重置；传入 images 即可作为图库左右切换，支持键盘操作、焦点陷阱与滚动锁定。',
+    demo: ImagePreviewDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KImagePreview, type PreviewImage } from '@/components/base'
+
+const images: PreviewImage[] = [
+  {
+    src: '/gallery/lake-helen.jpg',
+    alt: 'Lake Helen 雪山冰湖风景照',
+    caption: 'Lake Helen · 拉森火山国家公园（2022 年 6 月）',
+  },
+  {
+    src: '/gallery/yosemite-sunset.jpg',
+    alt: 'Yosemite 山谷日落风景照',
+    caption: 'Yosemite Sunset · 优胜美地山谷（Rennett Stowe 摄）',
+  },
+]
+
+const open = ref(false)
+</script>
+
+<template>
+  <!-- 单图预览 -->
+  <KImagePreview :src="images[0].src" :alt="images[0].alt" :caption="images[0].caption" />
+
+  <!-- 图库：点击缩略图定位到对应图片，可用方向键或按钮翻页 -->
+  <KImagePreview :src="images[0].src" :images="images" alt="风景照" v-model:open="open" />
+</template>`,
+    props: [
+      { name: 'src', type: 'string', description: '缩略图地址（必填）' },
+      {
+        name: 'alt',
+        type: 'string',
+        default: "''",
+        description: '替代文本，同时用于预览按钮与查看器的无障碍名称',
+      },
+      { name: 'caption', type: 'string', default: "''", description: '单图预览时查看器底部的说明文字' },
+      {
+        name: 'images',
+        type: 'PreviewImage[]',
+        default: '[]',
+        description: '图库列表 { src, alt?, caption? }；提供后查看器可左右切换',
+      },
+      {
+        name: 'initialIndex',
+        type: 'number',
+        default: '0',
+        description: 'src 不在 images 中时的初始下标',
+      },
+      {
+        name: 'preview',
+        type: 'boolean',
+        default: 'true',
+        description: '是否允许点击预览；false 时仅展示图片',
+      },
+      { name: 'open', type: 'boolean', default: 'false', description: '查看器开关，支持 v-model:open' },
+    ],
+    events: [
+      { name: 'update:open', payload: 'open: boolean', description: '查看器打开或关闭' },
+      {
+        name: 'change',
+        payload: 'index: number',
+        description: '查看器当前图片下标变化（翻页或程序化打开）',
+      },
+    ],
+    notes: [
+      '点击缩略图打开全屏查看器，支持单图预览与多图图库。',
+      '支持按钮与滚轮缩放（50%–400%）、放大后拖拽平移、旋转 90° 与重置视图；图库可左右切换并显示计数。',
+      '键盘支持 Esc 关闭、← / → 翻页、+ / - 缩放、0 重置与 Tab 焦点陷阱。',
+      '打开时锁定页面滚动，关闭后还原焦点与滚动位置；加载失败时显示重试按钮。',
+      '查看器始终保持深色遮罩与白色控件，不随明暗主题反转。',
+      '演示图片均为真实摄影作品并附署名；照片类素材不得用自绘插画替代，许可见 THIRD-PARTY-NOTICES.md。',
+    ],
+  },
+  {
+    id: 'appframe',
+    name: 'AppFrame 应用框架',
+    title: 'AppFrame',
+    subtitle: '应用框架',
+    group: 'layout',
+    icon: 'layout',
+    description: '三栏网格布局：可折叠侧栏、自适应主内容区与可伸缩右栏，支持拖拽列宽与响应式抽屉。',
+    demo: AppFrameDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KAppFrame, KSidebar } from '@/components/layout'
+
+const collapsed = ref(false)
+const rightbarOpen = ref(false)
+</script>
+
+<template>
+  <KAppFrame
+    v-model:sidebar-collapsed="collapsed"
+    v-model:rightbar-open="rightbarOpen"
+    :initial-sidebar="280"
+    :initial-rightbar="340"
+  >
+    <template #sidebar="{ rail, toggle }">
+      <KSidebar :rail="rail" :groups="groups" @toggle="toggle(!collapsed)" />
+    </template>
+
+    <main>中栏内容</main>
+
+    <template #rightbar>右栏面板</template>
+  </KAppFrame>
+</template>`,
+    props: [
+      { name: 'initialSidebar', type: 'number', default: '280', description: '侧栏初始宽度，范围 264–420' },
+      { name: 'initialRightbar', type: 'number', default: '340', description: '右栏初始宽度，最小 300，上限视口 70%' },
+      { name: 'v-model:sidebarCollapsed', type: 'boolean', default: 'false', description: '侧栏是否收起为 rail / 抽屉' },
+      { name: 'v-model:rightbarOpen', type: 'boolean', default: 'false', description: '右栏是否打开' },
+    ],
+    slots: [
+      { name: 'sidebar', description: '侧栏内容；作用域参数 rail、collapsed、toggle(next)' },
+      { name: 'default', description: '中栏内容；作用域参数 toggleSidebar()' },
+      { name: 'rightbar', description: '右栏内容' },
+    ],
+    notes: [
+      '三栏布局：可折叠侧栏、自适应主内容区与可伸缩右栏。',
+      '侧栏支持完整展开、56px 图标轨道与小屏抽屉三种形态。',
+      '右栏展开与收起带平滑宽度过渡，收起动画结束后再卸载内容。',
+      '拖拽调整列宽时关闭过渡；小于 1024px 自动收起侧栏，小于 768px 改为抽屉。',
+    ],
+  },
+  {
+    id: 'sidebar',
+    name: 'Sidebar 侧栏',
+    title: 'Sidebar',
+    subtitle: '侧栏',
+    group: 'layout',
+    icon: 'panel-left',
+    description: '应用侧栏：品牌行、可折叠分组导航与底部设置入口，支持 56px 图标轨道形态。',
+    demo: SidebarDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KSidebar, type SidebarGroup } from '@/components/layout'
+
+const active = ref('overview')
+const groups: SidebarGroup[] = [
+  {
+    label: '基础组件',
+    collapsible: true,
+    defaultOpen: true,
+    entries: [
+      { id: 'overview', label: '总览', icon: 'spark' },
+      { id: 'button', label: 'Button 按钮', icon: 'pointer' },
+    ],
+  },
+]
+</script>
+
+<template>
+  <KSidebar :groups="groups" :active-id="active" logo="/logo.svg" @select="active = $event" />
+</template>`,
+    props: [
+      { name: 'brand', type: 'string', default: "'KeyLife'", description: '品牌名称' },
+      { name: 'logo', type: 'string', default: "''", description: '品牌图标地址；留空时显示内置几何标记' },
+      { name: 'groups', type: 'SidebarGroup[]', description: '分组导航；collapsible 控制分组标题可折叠，defaultOpen 控制初始展开' },
+      { name: 'activeId', type: 'string', default: "''", description: '当前选中条目 id' },
+      { name: 'rail', type: 'boolean', default: 'false', description: '56px 图标轨道形态' },
+      { name: 'settingsLabel', type: 'string', default: "'设置'", description: '底部设置入口文案' },
+    ],
+    events: [
+      { name: 'select', payload: 'id: string', description: '选择导航条目' },
+      { name: 'settings', description: '点击底部设置' },
+      { name: 'toggle', description: '点击品牌行的折叠按钮' },
+    ],
+    notes: [
+      '包含品牌行、可折叠分组导航与底部设置入口。',
+      '品牌行可传入自定义图标地址，留空时回退到内置几何标记。',
+      '支持完整侧栏与 56px 图标轨道两种宽度；轨道模式下隐藏分组标题，只保留图标。',
+      '分组折叠带过渡动画；选中项与悬停项使用同一种填充样式，不额外添加色条。',
+      '宽屏默认宽度 280px，可在 264–420px 间拖拽调整。',
+    ],
+  },
+  {
+    id: 'sidebaritem',
+    name: 'SidebarItem 侧栏项',
+    title: 'SidebarItem',
+    subtitle: '侧栏项',
+    group: 'layout',
+    icon: 'list-tree',
+    description: '侧栏与导航列表的通用条目：图标、标题与可选尾部信息，支持选中、禁用与仅图标形态。',
+    demo: SidebarItemDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KIcon } from '@/components/base'
+import { KSidebarItem } from '@/components/layout'
+
+const active = ref('a')
+</script>
+
+<template>
+  <KSidebarItem :active="active === 'a'" @select="active = 'a'">
+    <template #icon><KIcon name="book" :size="16" /></template>
+    组件文档整理
+    <template #trailing>昨天</template>
+  </KSidebarItem>
+  <KSidebarItem disabled>已禁用条目</KSidebarItem>
+</template>`,
+    props: [
+      { name: 'active', type: 'boolean', default: 'false', description: '选中态，带 aria-current="page"' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用' },
+      { name: 'rail', type: 'boolean', default: 'false', description: '只显示图标并居中' },
+      { name: 'iconOnly', type: 'boolean', default: 'false', description: '隐藏文字与尾部，仅保留图标' },
+    ],
+    events: [{ name: 'select', description: '点击条目时触发' }],
+    slots: [
+      { name: 'icon', description: '图标槽（16×20）' },
+      { name: 'default', description: '标题，超出省略' },
+      { name: 'trailing', description: '尾部时间或元信息' },
+    ],
+    notes: [
+      '侧栏与列表的通用条目：图标、标题与可选尾部信息。',
+      '支持选中、禁用与仅图标形态；长标题自动省略。',
+      '悬停效果仅在支持悬停的设备生效，触屏依赖点击反馈。',
+      '焦点环向内绘制，避免在裁切容器中被遮挡。',
+    ],
+  },
+  {
+    id: 'linechart',
+    name: 'LineChart 折线图',
+    title: 'LineChart',
+    subtitle: '折线图',
+    group: 'charts',
+    icon: 'chart',
+    description: '原生 SVG 折线图：面积渐变、网格与坐标刻度、数据点、悬停竖线与数值提示，宽度随容器响应式变化。',
+    demo: LineChartDemo,
+    usage: `<script setup lang="ts">
+import { KLineChart, type ChartPoint } from '@/components/charts'
+
+const data: ChartPoint[] = [
+  { label: '周一', value: 48 },
+  { label: '周二', value: 62 },
+  { label: '周三', value: 55 },
+]
+</script>
+
+<template>
+  <KLineChart :data="data" :height="240" tone="accent" label="专注时长趋势" />
+</template>`,
+    props: [
+      { name: 'data', type: 'ChartPoint[]', description: '{ label, value, tone? } 数据点' },
+      { name: 'height', type: 'number', default: '240', description: '图表高度（px）' },
+      { name: 'tone', type: 'ChartTone', default: "'accent'", description: 'accent / ok / warn / danger / done / neutral' },
+      { name: 'showArea', type: 'boolean', default: 'true', description: '是否绘制面积渐变' },
+      { name: 'showDots', type: 'boolean', default: 'true', description: '是否绘制数据点' },
+      { name: 'label', type: 'string', default: "'趋势图'", description: '无障碍名称前缀' },
+      { name: 'valueFormatter', type: '(value: number) => string', description: '自定义数值与刻度格式' },
+    ],
+    notes: [
+      '用原生 SVG 绘制折线、面积渐变与数据点，宽度随容器自适应，无需手动传宽。',
+      '悬停显示最近数据点与数值提示；触屏可横向滑动查看。',
+      '支持自定义高度、色调与数值格式；颜色取语义令牌，自动跟随明暗主题。',
+    ],
+  },
+  {
+    id: 'barchart',
+    name: 'BarChart 柱状图',
+    title: 'BarChart',
+    subtitle: '柱状图',
+    group: 'charts',
+    icon: 'chart-bar',
+    description: '原生 SVG 柱状图：自动计算坐标轴上界、圆角柱体、悬停高亮当前柱并淡化其余柱。',
+    demo: BarChartDemo,
+    usage: `<script setup lang="ts">
+import { KBarChart, type ChartPoint } from '@/components/charts'
+
+const data: ChartPoint[] = [
+  { label: '设计', value: 32 },
+  { label: '开发', value: 48 },
+  { label: '测试', value: 26 },
+]
+</script>
+
+<template>
+  <KBarChart :data="data" :height="240" tone="accent" label="各阶段任务完成数" />
+</template>`,
+    props: [
+      { name: 'data', type: 'ChartPoint[]', description: '{ label, value, tone? } 分类数据' },
+      { name: 'height', type: 'number', default: '240', description: '图表高度（px）' },
+      { name: 'tone', type: 'ChartTone', default: "'accent'", description: '默认色调；单项可覆盖' },
+      { name: 'label', type: 'string', default: "'柱状图'", description: '无障碍名称前缀' },
+      { name: 'valueFormatter', type: '(value: number) => string', description: '自定义数值与刻度格式' },
+    ],
+    notes: [
+      '柱体宽度随分类数量自适应，顶部使用统一圆角。',
+      '悬停时高亮当前柱并淡化其余柱，同时显示数值与分类提示。',
+      '分类较多时自动减少 X 轴标签，首尾标签始终显示。',
+      '无数据时显示「暂无数据」占位。',
+    ],
+  },
+  {
+    id: 'donutchart',
+    name: 'DonutChart 环形图',
+    title: 'DonutChart',
+    subtitle: '环形图',
+    group: 'charts',
+    icon: 'chart-pie',
+    description: '原生 SVG 环形占比图：扇区间留 2px 间隙，中心显示总计，右侧图例与扇区双向悬停联动。',
+    demo: DonutChartDemo,
+    usage: `<script setup lang="ts">
+import { KDonutChart, type ChartPoint } from '@/components/charts'
+
+const data: ChartPoint[] = [
+  { label: '已完成', value: 68, tone: 'ok' },
+  { label: '进行中', value: 32, tone: 'accent' },
+  { label: '待开始', value: 20, tone: 'neutral' },
+]
+</script>
+
+<template>
+  <KDonutChart :data="data" :size="172" :thickness="18" center-label="项任务" />
+</template>`,
+    props: [
+      { name: 'data', type: 'ChartPoint[]', description: '{ label, value, tone? } 分类数据' },
+      { name: 'size', type: 'number', default: '168', description: '环形直径（px）' },
+      { name: 'thickness', type: 'number', default: '18', description: '环宽（px）' },
+      { name: 'label', type: 'string', default: "'环形占比图'", description: '无障碍名称前缀' },
+      { name: 'centerLabel', type: 'string', default: "'总计'", description: '中心总计下方文案' },
+      { name: 'valueFormatter', type: '(value: number) => string', description: '自定义数值格式' },
+    ],
+    notes: [
+      '环形图展示占比，扇区之间保留 2px 间隙，中心可显示总计与说明。',
+      '右侧图例与扇区双向联动：悬停任一侧时对应扇区突出显示。',
+      '未指定色调时按固定顺序循环取色；无数据时显示「暂无数据」。',
+    ],
+  },
+  {
+    id: 'sparkline',
+    name: 'Sparkline 迷你趋势图',
+    title: 'Sparkline',
+    subtitle: '迷你趋势图',
+    group: 'charts',
+    icon: 'activity',
+    description: '没有坐标轴的轻量趋势线，适合放入指标卡；自适应容器宽度且线宽不随缩放变形。',
+    demo: SparklineDemo,
+    usage: `<script setup lang="ts">
+import { KSparkline } from '@/components/charts'
+
+const trend = [42, 50, 46, 58, 54, 70, 66]
+</script>
+
+<template>
+  <KSparkline :data="trend" :height="40" tone="accent" label="本周专注趋势" />
+</template>`,
+    props: [
+      { name: 'data', type: 'number[]', description: '数值序列' },
+      { name: 'height', type: 'number', default: '36', description: '高度（px）' },
+      { name: 'tone', type: 'ChartTone', default: "'accent'", description: '线条与渐变色调' },
+      { name: 'filled', type: 'boolean', default: 'true', description: '是否绘制底部渐变' },
+      { name: 'label', type: 'string', default: "'趋势'", description: '无障碍名称前缀' },
+    ],
+    notes: [
+      '无坐标轴的轻量趋势线，适合放入指标卡或列表行。',
+      '自适应容器宽度，线宽不随缩放变形；支持填充底色、指定高度与色调。',
+      '数据全等时自动绘制水平线；空数组显示「暂无数据」。',
+    ],
+  },
+]
+
+export const DOC_BY_ID: Record<string, ComponentDoc> = Object.fromEntries(
+  DOCS.map((doc) => [doc.id, doc]),
+)
+
+export function docsByGroup(group: DocGroupId): ComponentDoc[] {
+  return DOCS.filter((doc) => doc.group === group)
+}

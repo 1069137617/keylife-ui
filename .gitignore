@@ -1,4 +1,8 @@
 node_modules
 dist
+.preview
+.dsh-meow
 *.local
 .DS_Store
+# 站点 LOGO 源文件不入库（构建/开发时本地保留）
+public/logo.svg
