@@ -30,3 +30,12 @@ export interface PreviewImage {
 
 /** Markdown 编辑器的视图模式 */
 export type MarkdownEditorMode = 'edit' | 'split' | 'preview'
+
+/** 单选框组中的单个选项 */
+export interface KRadioOption {
+  label: string
+  value: string
+  /** 选项下方的补充说明 */
+  description?: string
+  disabled?: boolean
+}

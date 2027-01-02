@@ -43,7 +43,7 @@ try {
   check('页面标题', (await page.title()).includes('KeyLife UI'))
   check('默认浅色主题', (await page.getAttribute('html', 'data-kl-theme')) === 'light')
   check('宣传页首页渲染', (await title()) === '首页' && (await page.locator('.landing').count()) === 1)
-  check('组件目录包含 34 个入口', (await page.locator('.category__link').count()) === 34)
+  check('组件目录包含 39 个入口', (await page.locator('.category__link').count()) === 39)
   const iconLinks = await page.evaluate(() =>
     Array.from(
       document.querySelectorAll('head link[rel="icon"], head link[rel="apple-touch-icon"]'),
@@ -524,6 +524,155 @@ try {
     (await editor.locator('.k-md__preview pre[data-language="ts"] .k-md-tok--keyword').count()) >= 1,
   )
   await page.screenshot({ path: `${OUT}/verify-doc-markdown.png` })
+
+  // 5.0.5 单选框、滑块、数字输入、多行输入与日期选择器
+  await page.goto(`${BASE}/?page=radio&theme=light`, { waitUntil: 'networkidle' })
+  check('RadioGroup 独立页面', (await title()) === 'RadioGroup 单选框')
+  const radioOptions = page.locator('.doc__demo .k-radio-group .k-radio')
+  check(
+    '单选框渲染 3 个选项且含 1 个禁用项',
+    (await radioOptions.count()) === 3 &&
+      (await page.locator('.doc__demo .k-radio__native:disabled').count()) === 1,
+  )
+  const radioNote = page.locator('.doc__demo .demo-note')
+  await page.locator('.doc__demo .k-radio__native:checked').focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(120)
+  check('方向键切换到下一个单选项', (await radioNote.innerText()).includes('当前选择：加急'))
+  await page.locator('.doc__demo .k-radio').filter({ hasText: '普通' }).click()
+  await page.waitForTimeout(120)
+  check('点击选项更新单选值', (await radioNote.innerText()).includes('当前选择：普通'))
+
+  await page.goto(`${BASE}/?page=slider&theme=light`, { waitUntil: 'networkidle' })
+  check('Slider 独立页面', (await title()) === 'Slider 滑块')
+  const sliderInputs = page.locator('.doc__demo .k-slider__input')
+  check(
+    '滑块渲染 3 个实例且含禁用项',
+    (await sliderInputs.count()) === 3 &&
+      (await page.locator('.doc__demo .k-slider__input:disabled').count()) === 1,
+  )
+  const sliderNote = page.locator('.doc__demo .demo-note')
+  await sliderInputs.first().focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(120)
+  check('方向键增大滑块数值', (await sliderNote.innerText()).includes('当前音量 61%'))
+  await page.keyboard.press('End')
+  await page.waitForTimeout(120)
+  check('End 键跳到最大值', (await sliderNote.innerText()).includes('当前音量 100%'))
+  await page.keyboard.press('Home')
+  await page.waitForTimeout(120)
+  check('Home 键跳到最小值', (await sliderNote.innerText()).includes('当前音量 0%'))
+
+  await page.goto(`${BASE}/?page=numberinput&theme=light`, { waitUntil: 'networkidle' })
+  check('NumberInput 独立页面', (await title()) === 'NumberInput 数字输入框')
+  const numberFields = page.locator('.doc__demo .k-number')
+  const seatField = numberFields.first()
+  const seatInput = seatField.locator('.k-number__input')
+  const numberNote = page.locator('.doc__demo .demo-note')
+  check('数字输入渲染 2 个实例', (await numberFields.count()) === 2)
+  await seatField.getByRole('button', { name: '增加' }).click()
+  await page.waitForTimeout(120)
+  check('增加按钮按步长加一', (await numberNote.innerText()).includes('当前席位 3 位'))
+  await seatInput.fill('99')
+  await page.keyboard.press('Tab')
+  await page.waitForTimeout(120)
+  check(
+    '键入越界值在失焦后收敛到上界',
+    (await seatInput.inputValue()) === '20' && (await numberNote.innerText()).includes('当前席位 20 位'),
+  )
+  check('到达上限后增加按钮禁用', await seatField.getByRole('button', { name: '增加' }).isDisabled())
+  await seatInput.fill('abc')
+  await page.keyboard.press('Tab')
+  await page.waitForTimeout(120)
+  check('无法识别的内容恢复为原值', (await seatInput.inputValue()) === '20')
+  await seatInput.focus()
+  await page.keyboard.press('ArrowDown')
+  await page.waitForTimeout(120)
+  check('↓ 键按步长减小数值', (await numberNote.innerText()).includes('当前席位 19 位'))
+
+  await page.goto(`${BASE}/?page=textarea&theme=light`, { waitUntil: 'networkidle' })
+  check('Textarea 独立页面', (await title()) === 'Textarea 多行输入框')
+  const textareas = page.locator('.doc__demo .k-textarea__input')
+  check(
+    '多行输入渲染 2 个实例且含禁用项',
+    (await textareas.count()) === 2 &&
+      (await page.locator('.doc__demo .k-textarea__input:disabled').count()) === 1,
+  )
+  await textareas.first().fill('第一行\n第二行')
+  check('多行输入保留换行', (await textareas.first().inputValue()) === '第一行\n第二行')
+  check(
+    '字数统计随输入更新',
+    (await page.locator('.doc__demo .k-textarea__count').innerText()).replace(/\s+/g, '') === '7/200',
+  )
+  const shortHeight = await textareas.first().evaluate((el) => el.getBoundingClientRect().height)
+  await textareas.first().fill(Array.from({ length: 8 }, (_, index) => `第 ${index + 1} 行`).join('\n'))
+  await page.waitForTimeout(120)
+  const tallHeight = await textareas.first().evaluate((el) => el.getBoundingClientRect().height)
+  check('自动增高随内容变高', tallHeight > shortHeight, `${shortHeight} → ${tallHeight}`)
+
+  await page.goto(`${BASE}/?page=datepicker&theme=light`, { waitUntil: 'networkidle' })
+  check('DatePicker 独立页面', (await title()) === 'DatePicker 日期选择器')
+  const firstPicker = page.locator('.doc__demo .k-datepicker').first()
+  const firstTrigger = firstPicker.locator('.k-datepicker__trigger')
+  const datePanel = page.locator('.k-datepicker__panel')
+  check('日期选择器渲染 2 个实例', (await page.locator('.doc__demo .k-datepicker').count()) === 2)
+  await firstTrigger.click()
+  await datePanel.waitFor({ state: 'visible' })
+  check('点击输入框展开日历弹层', (await datePanel.count()) === 1)
+  check('日历固定显示 42 个日期格', (await datePanel.locator('.k-datepicker__day').count()) === 42)
+  const monthBefore = await datePanel.locator('.k-datepicker__title').innerText()
+  await datePanel.getByRole('button', { name: '下个月' }).click()
+  await page.waitForTimeout(150)
+  check('翻月按钮切换月份标题', (await datePanel.locator('.k-datepicker__title').innerText()) !== monthBefore)
+  const pickDay = datePanel.locator('.k-datepicker__day:not(.is-outside):not(:disabled)').nth(2)
+  const pickedDate = await pickDay.getAttribute('data-date')
+  await pickDay.click()
+  await page.waitForTimeout(200)
+  check(
+    '点选日期后回填并关闭日历',
+    (await datePanel.count()) === 0 &&
+      (await firstTrigger.locator('.k-datepicker__value').innerText()) === pickedDate,
+  )
+  check('演示文案显示所选日期', (await page.locator('.doc__demo .demo-note').innerText()).includes(pickedDate ?? '?'))
+  await firstTrigger.click()
+  await datePanel.waitFor({ state: 'visible' })
+  check(
+    '再次打开定位到已选日期所在月份',
+    (await datePanel.locator('.k-datepicker__day.is-selected').getAttribute('data-date')) === pickedDate,
+  )
+  const focusBefore = await page.evaluate(() => document.activeElement?.getAttribute('data-date') ?? '')
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(100)
+  const focusAfter = await page.evaluate(() => document.activeElement?.getAttribute('data-date') ?? '')
+  check('方向键在日期格间移动焦点', focusBefore !== '' && focusAfter !== '' && focusAfter !== focusBefore)
+  await page.screenshot({ path: `${OUT}/verify-doc-datepicker.png` })
+  await firstPicker.locator('.k-datepicker__clear').click()
+  await page.waitForTimeout(150)
+  check(
+    '清空按钮重置为占位提示',
+    (await datePanel.count()) === 0 && (await firstTrigger.locator('.k-datepicker__value').innerText()) === '请选择日期',
+  )
+  await firstTrigger.click()
+  await datePanel.waitFor({ state: 'visible' })
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(150)
+  check(
+    'Esc 关闭日历并把焦点还给输入框',
+    (await datePanel.count()) === 0 &&
+      (await page.evaluate(() => document.activeElement?.className ?? '')).includes('k-datepicker__trigger'),
+  )
+  const secondPicker = page.locator('.doc__demo .k-datepicker').nth(1)
+  await secondPicker.locator('.k-datepicker__trigger').click()
+  await datePanel.waitFor({ state: 'visible' })
+  check('早于最小日期的格子不可选', await datePanel.locator('.k-datepicker__day[data-date="2027-01-09"]').isDisabled())
+  check('范围内日期可选', !(await datePanel.locator('.k-datepicker__day[data-date="2027-01-10"]').isDisabled()))
+  await datePanel.getByRole('button', { name: '下个月' }).click()
+  await page.waitForTimeout(150)
+  check('晚于最大日期的格子不可选', await datePanel.locator('.k-datepicker__day[data-date="2027-02-11"]').isDisabled())
+  check('最大日期当天仍可选', !(await datePanel.locator('.k-datepicker__day[data-date="2027-02-10"]').isDisabled()))
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(150)
+  check('Esc 收起第二个日期弹层', (await datePanel.count()) === 0)
 
   // 5.1 验证码输入组件
   await page.goto(`${BASE}/?page=otp&theme=light`, { waitUntil: 'networkidle' })
