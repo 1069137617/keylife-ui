@@ -9,6 +9,7 @@ import ButtonDemo from '@/playground/demos/ButtonDemo.vue'
 import CardDemo from '@/playground/demos/CardDemo.vue'
 import CheckboxDemo from '@/playground/demos/CheckboxDemo.vue'
 import CodeBlockDemo from '@/playground/demos/CodeBlockDemo.vue'
+import DatePickerDemo from '@/playground/demos/DatePickerDemo.vue'
 import DividerDemo from '@/playground/demos/DividerDemo.vue'
 import DonutChartDemo from '@/playground/demos/DonutChartDemo.vue'
 import EmptyDemo from '@/playground/demos/EmptyDemo.vue'
@@ -19,20 +20,24 @@ import LineChartDemo from '@/playground/demos/LineChartDemo.vue'
 import MarkdownDemo from '@/playground/demos/MarkdownDemo.vue'
 import MenuDemo from '@/playground/demos/MenuDemo.vue'
 import ModalDemo from '@/playground/demos/ModalDemo.vue'
+import NumberInputDemo from '@/playground/demos/NumberInputDemo.vue'
 import OtpDemo from '@/playground/demos/OtpDemo.vue'
 import PreloadDemo from '@/playground/demos/PreloadDemo.vue'
 import ProgressDemo from '@/playground/demos/ProgressDemo.vue'
 import QrCodeDemo from '@/playground/demos/QrCodeDemo.vue'
+import RadioDemo from '@/playground/demos/RadioDemo.vue'
 import RichTextDemo from '@/playground/demos/RichTextDemo.vue'
 import SegmentDemo from '@/playground/demos/SegmentDemo.vue'
 import SelectDemo from '@/playground/demos/SelectDemo.vue'
 import SidebarDemo from '@/playground/demos/SidebarDemo.vue'
 import SidebarItemDemo from '@/playground/demos/SidebarItemDemo.vue'
+import SliderDemo from '@/playground/demos/SliderDemo.vue'
 import SparklineDemo from '@/playground/demos/SparklineDemo.vue'
 import StateDotDemo from '@/playground/demos/StateDotDemo.vue'
 import SwitchDemo from '@/playground/demos/SwitchDemo.vue'
 import TabsDemo from '@/playground/demos/TabsDemo.vue'
 import TagDemo from '@/playground/demos/TagDemo.vue'
+import TextareaDemo from '@/playground/demos/TextareaDemo.vue'
 import ToastDemo from '@/playground/demos/ToastDemo.vue'
 import TooltipDemo from '@/playground/demos/TooltipDemo.vue'
 
@@ -377,6 +382,236 @@ const agree = ref(true)
       '选中态为深色填充搭配反色对勾，状态变化不改变圆角。',
       '按下时只收缩方框本体；勾选或取消时方框弹性回弹，标签文字保持不动。',
       '减弱动效模式下关闭缩放与回弹动画。',
+    ],
+  },
+  {
+    id: 'radio',
+    name: 'RadioGroup 单选框',
+    title: 'RadioGroup',
+    subtitle: '单选框',
+    group: 'base',
+    icon: 'circle-dot',
+    description: '一组互斥的单选项，支持说明文字、整组或单项禁用，可横向或纵向排列。',
+    demo: RadioDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KRadioGroup } from '@/components/base'
+import type { KRadioOption } from '@/components/base'
+
+const plans: KRadioOption[] = [
+  { label: '普通', value: 'normal', description: '工作日 24 小时内处理' },
+  { label: '加急', value: 'urgent', description: '4 小时内响应' },
+]
+
+const priority = ref('normal')
+</script>
+
+<template>
+  <KRadioGroup v-model="priority" :options="plans" label="工单处理方式" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '当前选中项的 value，支持 v-model' },
+      {
+        name: 'options',
+        type: 'KRadioOption[]',
+        description: '选项数据：label、value、description、disabled',
+      },
+      { name: 'label', type: 'string', default: "''", description: '组标题，同时作为单选组的无障碍名称' },
+      {
+        name: 'direction',
+        type: "'horizontal' | 'vertical'",
+        default: "'horizontal'",
+        description: '排列方向：横向自动换行 / 纵向逐行排列',
+      },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '整组禁用' },
+      { name: 'name', type: 'string', default: "''", description: '原生分组名；不传时自动生成' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '选中项变化时触发' }],
+    notes: [
+      '每组只有一个选项处于选中状态，整行文字都可以点击。',
+      '每个选项可带一行说明，整组或单个选项都能禁用。',
+      '选中圆点以强调色标记，方向键可在可用选项间切换。',
+      '横向排列时自动换行，纵向适合选项较多或带说明的表单。',
+    ],
+  },
+  {
+    id: 'slider',
+    name: 'Slider 滑块',
+    title: 'Slider',
+    subtitle: '滑块',
+    group: 'base',
+    icon: 'sliders-horizontal',
+    description: '在固定区间内拖动取值，可设置步长与单位后缀，支持键盘微调与禁用状态。',
+    demo: SliderDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KSlider } from '@/components/base'
+
+const volume = ref(60)
+</script>
+
+<template>
+  <KSlider v-model="volume" label="提示音量" suffix="%" />
+  <KSlider v-model="volume" label="告警阈值" :min="0" :max="200" :step="5" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'number', default: '0', description: '当前数值，支持 v-model' },
+      { name: 'min', type: 'number', default: '0', description: '区间下限' },
+      { name: 'max', type: 'number', default: '100', description: '区间上限' },
+      { name: 'step', type: 'number', default: '1', description: '每次调整的步长' },
+      { name: 'label', type: 'string', default: "''", description: '滑块上方的标题，同时作为无障碍名称' },
+      { name: 'showValue', type: 'boolean', default: 'true', description: '是否在右上角显示当前值' },
+      { name: 'suffix', type: 'string', default: "''", description: '紧跟在数值后的单位后缀，如 %' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'number', description: '拖动或用键盘调整时触发' }],
+    notes: [
+      '已填充的一段使用强调色，滑块手柄为浅色圆点，明暗主题下都清晰可见。',
+      '拖动以外也可用方向键微调，Home 与 End 直接跳到区间两端。',
+      '右上角实时显示当前值与后缀单位，拖动时同步更新。',
+      '禁用时降低标题的可见度，并退出指针与键盘操作。',
+    ],
+  },
+  {
+    id: 'numberinput',
+    name: 'NumberInput 数字输入框',
+    title: 'NumberInput',
+    subtitle: '数字输入框',
+    group: 'base',
+    icon: 'hash',
+    description: '带步进按钮的数字输入框，可设定范围与步长，键入越界或无法识别的内容时自动收敛。',
+    demo: NumberInputDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KNumberInput } from '@/components/base'
+
+const seats = ref(2)
+</script>
+
+<template>
+  <KNumberInput v-model="seats" label="席位数量" :min="1" :max="20" />
+  <KNumberInput v-model="seats" label="自动保存间隔" :min="0.5" :max="10" :step="0.5" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'number', default: '0', description: '当前数值，支持 v-model' },
+      { name: 'min', type: 'number', description: '允许的最小值；不传时不设下限' },
+      { name: 'max', type: 'number', description: '允许的最大值；不传时不设上限' },
+      { name: 'step', type: 'number', default: '1', description: '每次增减的步长，其小数位数决定结算精度' },
+      { name: 'label', type: 'string', default: "''", description: '常驻字段标签' },
+      { name: 'placeholder', type: 'string', default: "''", description: '占位提示' },
+      { name: 'hint', type: 'string', default: "''", description: '辅助说明' },
+      { name: 'error', type: 'string', default: "''", description: '错误信息，存在时进入错误态' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '仅标红边框、不显示文案' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用输入与两侧按钮' },
+      { name: 'id', type: 'string', default: "''", description: '与标签关联的输入框 id；不传时自动生成' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'number', description: '结算后数值变化时触发' },
+      { name: 'focus', payload: 'FocusEvent', description: '输入框获得焦点时触发' },
+      { name: 'blur', payload: 'FocusEvent', description: '输入框失去焦点并结算后触发' },
+    ],
+    notes: [
+      '两侧按钮每次按步长增减，达到上下限后对应按钮禁用。',
+      '也可以直接键入数字，↑ ↓ 键按步长调整。',
+      '失去焦点或按回车时结算：越界值收敛到边界，无法识别的内容恢复为原值。',
+      '存在错误提示时边框转为警示色，并通过读屏播报。',
+    ],
+  },
+  {
+    id: 'textarea',
+    name: 'Textarea 多行输入框',
+    title: 'Textarea',
+    subtitle: '多行输入框',
+    group: 'base',
+    icon: 'text-cursor-input',
+    description: '多行文本输入，支持字数统计、上限控制与随内容自动增高，也可设为只读或禁用。',
+    demo: TextareaDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KTextarea } from '@/components/base'
+
+const detail = ref('')
+</script>
+
+<template>
+  <KTextarea
+    v-model="detail"
+    label="需求描述"
+    hint="会补充在任务详情页中"
+    :rows="4"
+    :maxlength="200"
+    show-count
+    auto-resize
+  />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: '输入文本，支持 v-model' },
+      { name: 'label', type: 'string', default: "''", description: '常驻字段标签' },
+      { name: 'placeholder', type: 'string', default: "''", description: '占位提示' },
+      { name: 'hint', type: 'string', default: "''", description: '辅助说明' },
+      { name: 'error', type: 'string', default: "''", description: '错误信息，存在时进入错误态' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '仅标红边框、不显示文案' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用输入' },
+      { name: 'readonly', type: 'boolean', default: 'false', description: '只读，仍可选中复制文字' },
+      { name: 'rows', type: 'number', default: '3', description: '初始可见行数' },
+      { name: 'maxlength', type: 'number', description: '最大字符数；不传时不限制' },
+      { name: 'showCount', type: 'boolean', default: 'false', description: '在右下角显示字数统计' },
+      { name: 'autoResize', type: 'boolean', default: 'false', description: '随内容自动增高，不出现内部滚动条' },
+      { name: 'id', type: 'string', default: "''", description: '与标签关联的输入框 id；不传时自动生成' },
+    ],
+    events: [{ name: 'update:modelValue', payload: 'string', description: '输入变化时触发' }],
+    notes: [
+      '默认显示三行，可调整初始行数，右下角仍可手工拖拽高度。',
+      '开启字数统计后实时显示已输入字数，设置上限时同时显示上限值。',
+      '开启自动增高后输入框随内容撑开，适合评论与描述类长文本。',
+      '错误信息显示在输入框下方，同时标记无效状态供读屏识别。',
+    ],
+  },
+  {
+    id: 'datepicker',
+    name: 'DatePicker 日期选择器',
+    title: 'DatePicker',
+    subtitle: '日期选择器',
+    group: 'base',
+    icon: 'calendar',
+    description: '按天选择日期，支持上月下月翻页、今天与清空，可限定可选范围；值为 YYYY-MM-DD 格式的字符串。',
+    demo: DatePickerDemo,
+    usage: `<script setup lang="ts">
+import { ref } from 'vue'
+import { KDatePicker } from '@/components/base'
+
+const date = ref('')
+</script>
+
+<template>
+  <KDatePicker v-model="date" label="上线日期" min="2027-01-01" max="2027-12-31" />
+</template>`,
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string',
+        default: "''",
+        description: '日期字符串 YYYY-MM-DD；空串表示未选择，支持 v-model',
+      },
+      { name: 'label', type: 'string', default: "''", description: '字段标签，同时作为日历弹层的无障碍名称' },
+      { name: 'placeholder', type: 'string', default: "'请选择日期'", description: '未选择时的占位提示' },
+      { name: 'min', type: 'string', default: "''", description: '最早可选日期（YYYY-MM-DD）' },
+      { name: 'max', type: 'string', default: "''", description: '最晚可选日期（YYYY-MM-DD）' },
+      { name: 'clearable', type: 'boolean', default: 'true', description: '有值时显示清空按钮' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: '禁用，不展开日历' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: '仅标红边框、不显示文案' },
+      { name: 'error', type: 'string', default: "''", description: '错误信息，存在时进入错误态' },
+      { name: 'hint', type: 'string', default: "''", description: '辅助说明' },
+      { name: 'id', type: 'string', default: "''", description: '与标签关联的触发器 id；不传时自动生成' },
+    ],
+    events: [
+      { name: 'update:modelValue', payload: 'string', description: '选定日期、清空或点「今天」后触发' },
+    ],
+    notes: [
+      '点击输入框展开月历，可在当前月前后翻页，周一为一周的开始。',
+      '选定日期后立即回填并收起；选中项以深色填充标出，今天的数字用强调色显示。',
+      '设置最早与最晚日期后，范围外的日期格不可点击；今天不在范围内时对应按钮同样禁用。',
+      '方向键可在日期格间移动焦点，Esc 收起日历并把焦点还给输入框。',
     ],
   },
   {

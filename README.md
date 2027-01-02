@@ -30,9 +30,9 @@
 
 KeyLife UI 是一套面向内容、工具与数据界面的 **Vue 3 组件库**，同时附带一个可交互的 **组件文档站**。
 
-- **36 个组件**：基础 29（卡片、按钮、输入框、验证码、二维码、开关、复选框、标签、分段控制、标签页、选择器、提示条、空状态、头像、徽标、分割线、进度、富文本、Markdown、菜单、弹窗、提示、轻提示、图标、状态点、代码块、加载占位、图片预览等）、布局 3（AppFrame、Sidebar、SidebarItem）、图表 4（LineChart、BarChart、DonutChart、Sparkline）。
+- **41 个组件**：基础 34（卡片、按钮、输入框、验证码、二维码、开关、复选框、单选框、滑块、数字输入框、多行输入框、日期选择器、标签、分段控制、标签页、选择器、提示条、空状态、头像、徽标、分割线、进度、富文本、Markdown 编辑器、菜单、弹窗、提示、轻提示、图标、状态点、代码块、加载占位、图片预览等）、布局 3（AppFrame、Sidebar、SidebarItem）、图表 4（LineChart、BarChart、DonutChart、Sparkline）。
 - **一套 `--kl-*` 设计令牌**：色阶 → 语义别名 → 明暗主题覆盖；组件只消费语义令牌，不写颜色字面量。
-- **零第三方 UI 依赖**：图表用原生 SVG 自绘，二维码编码、语法高亮、图片查看器都在仓库内实现；图标只通过官方 `@lucide/vue` 引入（2229 个条目）。
+- **零第三方 UI 依赖**：图表用原生 SVG 自绘，二维码编码、语法高亮、Markdown 渲染、图片查看器都在仓库内实现；图标只通过官方 `@lucide/vue` 引入（2229 个条目）。
 - **主题与可访问性**：浅色 / 深色 / 跟随系统，正文字号 10–22px 与圆角 100% / 50% / 0% 可调；焦点环常驻，浮层支持 Esc 关闭与焦点还原，动效在 `prefers-reduced-motion` 下降级。
 
 ## 设计语言
@@ -57,6 +57,10 @@ KeyLife UI 是一套面向内容、工具与数据界面的 **Vue 3 组件库**�
     <td width="50%"><img src="docs/assets/charts-light.png" alt="图表文档页：LineChart 折线图的悬停数值提示" /></td>
     <td width="50%"><img src="docs/assets/inspector-dark.png" alt="深色主题与调色盘：主题、字号与圆角切换" /></td>
   </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/datepicker-doc.png" alt="组件文档页：DatePicker 日期选择器的实时预览与日历弹层" /></td>
+    <td width="50%"><img src="docs/assets/radio-doc.png" alt="组件文档页：RadioGroup 单选框的实时预览" /></td>
+  </tr>
 </table>
 
 ## 组件
@@ -65,7 +69,7 @@ KeyLife UI 是一套面向内容、工具与数据界面的 **Vue 3 组件库**�
 
 | 分类 | 组件 |
 | --- | --- |
-| 基础（28） | `KCard` `KButton` `KInput` `KOtpInput` `KQrCode` `KSwitch` `KCheckbox` `KTag` `KSegment` `KMenu` `KMenuItem` `KModal` `KTooltip` `KToast` `KIcon` `KStateDot` `KCodeBlock` `KPreload` `KImagePreview` `KDivider` `KAlert` `KAvatar` `KBadge` `KEmpty` `KTabs` `KSelect` `KProgress` `KRichText` |
+| 基础（34） | `KCard` `KButton` `KInput` `KOtpInput` `KQrCode` `KSwitch` `KCheckbox` `KTag` `KSegment` `KMenu` `KMenuItem` `KModal` `KTooltip` `KToast` `KIcon` `KStateDot` `KCodeBlock` `KPreload` `KImagePreview` `KDivider` `KAlert` `KAvatar` `KBadge` `KEmpty` `KTabs` `KSelect` `KProgress` `KRichText` `KMarkdown` `KRadioGroup` `KSlider` `KNumberInput` `KTextarea` `KDatePicker` |
 | 布局（3） | `KAppFrame` `KSidebar` `KSidebarItem` |
 | 图表（4） | `KLineChart` `KBarChart` `KDonutChart` `KSparkline` |
 
@@ -139,7 +143,7 @@ const { radius, setRadius } = useRadius()
 npm run dev        # http://127.0.0.1:5173
 ```
 
-- 站点结构：宣传首页 `overview`、快速开始 `start`、设计令牌 `tokens`，以及 35 个组件文档页（`?page=card`、`?page=button` 等）。
+- 站点结构：宣传首页 `overview`、快速开始 `start`、设计令牌 `tokens`，以及 40 个组件文档页（`?page=card`、`?page=button` 等）。
 - 支持深链：`?page=<页面 id>` 与 `?theme=light|dark|system`（`theme` 只影响本次加载，不覆盖本地存储偏好）。
 - 侧栏是可折叠的分组导航，`< 1024px` 自动收起到 56px 图标栏，`< 768px` 变为带遮罩的抽屉；右上角「调色盘」可实时切换主题、字号与圆角。
 - 文档数据只在 `src/playground/docs/registry.ts` 维护一份：侧栏、首页组件目录与底部翻页都从它生成。
@@ -152,7 +156,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build` | 类型检查 + 构建文档站 |
 | `npm run build:lib` | 构建组件库产物到 `dist/`（`index.js` / `style.css` / 类型声明） |
 | `npm run typecheck` | 仅类型检查（`vue-tsc --noEmit`） |
-| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 210 项） |
+| `npm run verify` | 交互验收（Playwright Core + 本机 Edge，需先启动 dev server；当前 247 项） |
 | `npm run icons:sync` | 重新读取 `@lucide/vue`，生成全量图标目录 `icons.generated.ts` |
 
 目录速览：
@@ -161,7 +165,7 @@ npm run dev        # http://127.0.0.1:5173
 src/
 ├── styles/          # tokens.css（令牌唯一来源）、base.css、markdown.css
 ├── composables/     # useTheme / useTextSize / useRadius / useToast / useMediaQuery / useElementWidth
-├── components/      # base（19）/ layout（3）/ charts（4）
+├── components/      # base（33）/ layout（3）/ charts（4）
 ├── playground/      # 文档站：registry.ts、ComponentDoc.vue、demos/、pages/
 ├── App.vue          # 文档站外壳：侧栏 + 顶栏 + 内容区 + 调色盘
 └── main.ts
@@ -177,6 +181,7 @@ changelogs/          # 按版本的更新记录
 
 按版本记录在 [`changelogs/`](./changelogs/) 目录，每个版本一个 JSON 文件（`version` / `date` / `en` / `zh-CN`）。
 
+- [`v0.3.0`](./changelogs/v0.3.0.json)：新增 `KMarkdown` Markdown 编辑器，以及单选框、滑块、数字输入框、多行输入框、日期选择器 5 个表单组件
 - [`v0.2.1`](./changelogs/v0.2.1.json)：新增分割线、提示条、头像、徽标、空状态、标签页、选择器与进度条 8 个组件
 - [`v0.2.0`](./changelogs/v0.2.0.json)：新增 `KCard` 卡片组件、组件文档站与交互验收脚本
 - [`v0.1.0`](./changelogs/v0.1.0.json)：首版 25 个 Vue 3 组件与设计令牌
