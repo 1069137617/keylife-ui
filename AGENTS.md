@@ -23,7 +23,7 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
      npm.cmd run build          # vue-tsc --noEmit && vite build
 
 □ 2. 交互验收
-     npm.cmd run dev 运行中 → npm.cmd run verify → 190/190 全绿
+     npm.cmd run dev 运行中 → npm.cmd run verify → 227/227 全绿
 
 □ 3. 计数与文档同步
      组件数 / 文档条数 / verify 条数
@@ -56,7 +56,7 @@ KeyLife UI 的开发规范。适用于所有参与者：人类开发者与 AI �
 - **KeyLife UI**：Vue 3 + Vite + TypeScript 的原创组件库（`src/components/`），同时带一个组件文档 / 宣传站（`src/playground/` + `src/App.vue`）。
 - **视觉语言**：克制的主色、只用于表达状态的强调色、0.5px 发丝线、按角色分级的圆角、柔和分层阴影。
 - **独立实现**：全部设计令牌以 `--kl-*` 命名，组件以 `K*` 命名；设计令牌、组件与文档代码均在仓库内独立维护，不引用外部设计体系或风格指南的名义，不使用其专有命名。
-- **当前规模**：`src/components/` 下 35 个组件（base 28 / layout 3 / charts 4），`src/playground/docs/registry.ts` 中 34 条文档数据（`KMenuItem` 合并在 Menu 文档中说明）。
+- **当前规模**：`src/components/` 下 40 个组件（base 33 / layout 3 / charts 4），`src/playground/docs/registry.ts` 中 39 条文档数据（`KMenuItem` 合并在 Menu 文档中说明）。
 - **协作约定：有问题先问用户。** 需求不明确、设计取舍有分歧、可能影响既有约定或需要拍板的问题，先停下来向用户确认，不要自行假设；得到答复后再继续，并把结论落实到代码与文档。
 
 ---
@@ -309,7 +309,7 @@ KCard 提供封面、标题区、正文、底部操作区与描边 / 悬停 / �
 
 **[必须]** 提交前跑 `npm.cmd run build` 与 `npm.cmd run verify`，全部通过。
 
-- `npm.cmd run verify` 当前为 **190 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
+- `npm.cmd run verify` 当前为 **227 项**检查，需要 dev server 运行中；截图输出到 `.preview/`（已 gitignore）。
 - 验收脚本 `scripts/verify.mjs` 使用本机 Edge（可用 `KL_EDGE_PATH` 覆盖，`KL_BASE_URL` 覆盖地址），视口 1440×1000。
 
 **[必须]** 修复缺陷时补一个能复现原缺陷的检查（`scripts/verify.mjs` 的一条 `check`）。不补的话，这个缺陷迟早回来。
@@ -406,7 +406,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 
 - 路由是轻量查询参数，无 vue-router：`?page=<id>`、`?theme=light|dark|system`（`theme` 只影响本次加载，不覆盖本地存储偏好）。
 - 静态页 id：`overview`（宣传首页）、`start`（快速开始）、`tokens`（设计令牌）。
-- 组件页 id 即 `registry.ts` 中每条 `doc.id`：`card` `markdown` `button` `input` `otp` `qrcode` `switch` `checkbox` `tag` `segment` `menu` `modal` `tooltip` `toast` `icon` `statedot` `codeblock` `preload` `imagepreview` `divider` `alert` `avatar` `badge` `empty` `tabs` `select` `progress` `appframe` `sidebar` `sidebaritem` `linechart` `barchart` `donutchart` `sparkline`。
+- 组件页 id 即 `registry.ts` 中每条 `doc.id`：`card` `markdown` `radio` `slider` `numberinput` `textarea` `datepicker` `button` `input` `otp` `qrcode` `switch` `checkbox` `tag` `segment` `menu` `modal` `tooltip` `toast` `icon` `statedot` `codeblock` `preload` `imagepreview` `divider` `alert` `avatar` `badge` `empty` `tabs` `select` `progress` `appframe` `sidebar` `sidebaritem` `linechart` `barchart` `donutchart` `sparkline`。
 - 无效或已移除的 id（如旧的 `chat`、`controls`、`forms`、`charts`）回退到 `overview`。
 - Icon 图标页（`IconDemo.vue`）按每页 60 个分页渲染，可切换 120 / 240 个；搜索即时过滤并回到第一页，结果不足一页时隐藏分页；翻页后滚动回图标区顶部，末页禁用「下一页」并把焦点交给当前页码。点击任意图标用 `KModal` 打开详情弹窗：放大预览、预设（默认 / 强调 / 成功 / 警告 / 危险 / 紫色，全部取语义令牌）或原生取色器自定义颜色实时改色，底部「复制 SVG」按当前颜色重建一份干净的 24×24 SVG（默认色写 `currentColor`，其余写入当前主题下解析出的十六进制；剥离组件内部属性），复制成功后用 `useToast` 提示；剪贴板 API 不可用时回退到 `execCommand('copy')`。弹窗关闭（关闭按钮、遮罩或 Esc）后焦点回到触发图标。
 - `App.vue` 中 `selectPage(id)` 负责校验 id 并在 `nextTick` 后把 `.pg__scroll` 滚回顶部。
@@ -476,7 +476,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 5. 在 `src/playground/docs/registry.ts` 追加一条 `ComponentDoc`：`id`、`name`（如 `Card 卡片`）、`title`、`subtitle`、`group`、`icon`、`description`、`demo`、`usage`（可复制的完整 Vue 代码）、`props`、`events`、`slots`、`notes`。侧栏、首页目录、翻页会自动生效。
    - 命名：`title` 为 PascalCase 组件名；`subtitle` 为简短中文名（2–5 字，如「按钮」「卡片」「分段选择器」「文字提示」「消息提示」「迷你趋势图」）；`name` 为 `Title 中文名`。避免使用「工具提示」「轻提示」「侧栏行」这类生硬或缩写式叫法。
    - `notes`（设计要点）统一写成 3–5 条短句，每条聚焦一个维度，按「外观与结构 → 交互与反馈 → 可访问性 → 边界与降级」的顺序排列；使用用户能理解的中文描述，不写内部类名、CSS 属性名或 `--kl-*` 令牌名；单条不超过约 50 字，不重复 `description` 的原文。
-6. 若组件总数变化，更新 `src/playground/pages/OverviewPage.vue` 的 `stats`（当前「34 组件文档」），并同步 `README.md`、`RANDME.md`、本文件的组件数 / 文档条数 / verify 条数。
+6. 若组件总数变化，更新 `src/playground/pages/OverviewPage.vue` 的 `stats`（当前「39 组件文档」），并同步 `README.md`、`RANDME.md`、本文件的组件数 / 文档条数 / verify 条数。
 7. 同步更新 `README.md` 的页面表 / 目录结构 / 验收说明。
 8. 在 `scripts/verify.mjs` 为重要交互补检查；运行 `npm.cmd run build` 与 `npm.cmd run verify`，确保全绿。
 
@@ -487,7 +487,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 ## 十三、验收清单（提交前）
 
 - [ ] `npm.cmd run build` 通过（`vue-tsc` 无错误、Vite 构建成功）。
-- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 190 项）。
+- [ ] dev server 运行中，`npm.cmd run verify` 全部通过（当前 227 项）。
 - [ ] 浅色与深色主题下都检查过新界面（可加 `?theme=dark` 或点顶栏调色盘按钮切换）。
 - [ ] 无硬编码颜色、无组件内主题选择器、无 `!important`、无 1px 中性边框。
 - [ ] hover / active / selected / focus-visible / disabled / expanded 可区分；键盘可达；Esc 与焦点还原正常。
@@ -502,7 +502,7 @@ THIRD-PARTY-NOTICES.md      # Lucide ISC + Feather MIT 声明
 - 演示风景照片来自 Wikimedia Commons：`lake-helen.jpg`（Frank Schulenburg，CC BY-SA 4.0）、`yosemite-sunset.jpg`（Rennett Stowe，CC BY 2.0）、`moke-lake-milky-way.jpg`（Paul Stewart，CC0）；作者、来源与许可详见 `THIRD-PARTY-NOTICES.md`。
 - 设计与实现均为 KeyLife UI 独立完成，不依赖、不隶属任何外部设计体系。
 - 本项目以 **Apache License 2.0** 发布（[LICENSE](./LICENSE)，Copyright 2026 yinuoya）；项目介绍见 [RANDME.md](./RANDME.md)。第三方图标与照片仍遵循各自许可。
-- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.2.1`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
+- GitHub 仓库与 npm 发布：https://github.com/1069137617/keylife-ui（完整项目源码：组件库 + 预览宣传站；`public/logo.svg` 源文件不入库）、npm 包 `keylife-ui@0.3.0`。库构建用 `npm.cmd run build:lib`（`vite.lib.config.ts` + `tsconfig.lib.json`，入口 `src/library.ts`），不要提交 `dist/`、`node_modules/`、`.preview/`、`.narrafork/` 等已被 `.gitignore` 忽略的内容。
 
 ---
 
