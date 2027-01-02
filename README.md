@@ -181,6 +181,7 @@ changelogs/          # 按版本的更新记录
 
 按版本记录在 [`changelogs/`](./changelogs/) 目录，每个版本一个 JSON 文件（`version` / `date` / `en` / `zh-CN`）。
 
+- [`v0.4.0`](./changelogs/v0.4.0.json)：新增 `KRichText` 富文本编辑器，定稿提示条样式并打磨第一批组件细节
 - [`v0.3.0`](./changelogs/v0.3.0.json)：新增 `KMarkdown` Markdown 编辑器，以及单选框、滑块、数字输入框、多行输入框、日期选择器 5 个表单组件
 - [`v0.2.1`](./changelogs/v0.2.1.json)：新增分割线、提示条、头像、徽标、空状态、标签页、选择器与进度条 8 个组件
 - [`v0.2.0`](./changelogs/v0.2.0.json)：新增 `KCard` 卡片组件、组件文档站与交互验收脚本
