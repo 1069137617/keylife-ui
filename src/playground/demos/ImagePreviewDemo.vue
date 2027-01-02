@@ -2,19 +2,22 @@
 import { ref, useTemplateRef } from 'vue'
 import { KButton, KImagePreview, type PreviewImage } from '@/components/base'
 
+// 演示图片按部署基路径拼接（本地 / 为根，GitHub Pages 为 /keylife-ui/）
+const base = import.meta.env.BASE_URL
+
 const images: PreviewImage[] = [
   {
-    src: '/gallery/lake-helen.jpg',
+    src: `${base}gallery/lake-helen.jpg`,
     alt: 'Lake Helen 雪山冰湖风景照',
     caption: 'Lake Helen · 拉森火山国家公园（2022 年 6 月）',
   },
   {
-    src: '/gallery/yosemite-sunset.jpg',
+    src: `${base}gallery/yosemite-sunset.jpg`,
     alt: 'Yosemite 山谷日落风景照',
     caption: 'Yosemite Sunset · 优胜美地山谷（Rennett Stowe 摄）',
   },
   {
-    src: '/gallery/moke-lake-milky-way.jpg',
+    src: `${base}gallery/moke-lake-milky-way.jpg`,
     alt: 'Moke Lake 银河夜景风景照',
     caption: 'Moke Lake · 银河与山影（Paul Stewart 摄）',
   },

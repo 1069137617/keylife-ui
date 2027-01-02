@@ -10,6 +10,7 @@ export { default as KEmpty } from './KEmpty.vue'
 export { default as KIcon } from './KIcon.vue'
 export { default as KImagePreview } from './KImagePreview.vue'
 export { default as KInput } from './KInput.vue'
+export { default as KMarkdown } from './KMarkdown.vue'
 export { default as KMenu } from './KMenu.vue'
 export { default as KMenuItem } from './KMenuItem.vue'
 export { default as KModal } from './KModal.vue'
@@ -27,7 +28,8 @@ export { default as KTag } from './KTag.vue'
 export { default as KToast } from './KToast.vue'
 export { default as KTooltip } from './KTooltip.vue'
 export { ICONS, type IconName } from './icons'
-export type { KSegmentOption, KSelectOption, KTabItem, PreviewImage } from './types'
+export type { KSegmentOption, KSelectOption, KTabItem, MarkdownEditorMode, PreviewImage } from './types'
+export { renderMarkdown } from './markdown'
 export {
   AUTO_LANGUAGE,
   CODE_LANGUAGES,

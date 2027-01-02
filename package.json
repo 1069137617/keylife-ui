@@ -44,6 +44,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:pages": "vue-tsc --noEmit && vite build --base=/keylife-ui/",
     "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json",
     "prepublishOnly": "npm run build:lib",
     "preview": "vite preview",

@@ -5,6 +5,8 @@ import { KSidebar, type SidebarGroup } from '@/components/layout'
 
 const rail = ref(false)
 const active = ref('overview')
+// 品牌图标使用转换后的 PNG，并按部署基路径拼接
+const brandLogo = `${import.meta.env.BASE_URL}logo-128.png`
 const groups: SidebarGroup[] = [
   {
     label: '开始',
@@ -47,7 +49,7 @@ const groups: SidebarGroup[] = [
         :groups="groups"
         :active-id="active"
         :rail="rail"
-        logo="/logo.svg"
+        :logo="brandLogo"
         @select="active = $event"
         @toggle="rail = !rail"
       />
